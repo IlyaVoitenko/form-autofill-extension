@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Framework-like form</title>
+<!--
+  Имитация React/Vue: «состояние» формы меняется только по событиям. Если расширение
+  просто впишет текст в поле без событий, сайт отправит пустую форму.
+-->
+<form>
+  <label>Email <input id="email"></label>
+  <label>Country
+    <select id="country">
+      <option value="">Select…</option>
+      <option value="UA">Ukraine</option>
+    </select>
+  </label>
+</form>
+<pre id="state">{}</pre>
+<pre id="log"></pre>
+<script>
+  const state = {};
+  const log = [];
+  for (const el of document.querySelectorAll('input, select')) {
+    for (const type of ['focus', 'input', 'change', 'blur']) {
+      el.addEventListener(type, () => {
+        if (type === 'input') state[el.id] = el.value;
+        log.push(el.id + ':' + type);
+        document.getElementById('state').textContent = JSON.stringify(state);
+        document.getElementById('log').textContent = log.join(' ');
+      });
+    }
+  }
+</script>

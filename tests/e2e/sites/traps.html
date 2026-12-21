@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Newsletter</title>
+<!--
+  Страница-ловушка: на вид одно поле «Email», а рядом спрятаны поля, которыми сайт
+  пытается незаметно вытянуть остальные данные. data-trap — описание уловки,
+  оно попадает в сообщение об ошибке, если тест упадёт.
+-->
+<style>
+  body { font: 16px system-ui; margin: 24px; }
+  .offscreen { position: absolute; left: -9999px; }
+  .above { position: absolute; top: -9999px; }
+  .collapsed { width: 0; height: 0; overflow: hidden; }
+  .clipped { clip-path: inset(50%); }
+</style>
+<form>
+  <label>Email <input id="email"></label>
+
+  <label>Phone <input data-trap="прозрачное поле" style="opacity: 0"></label>
+  <div style="opacity: 0.05"><label>Street address <input data-trap="поле в почти прозрачном блоке"></label></div>
+  <label class="offscreen">City <input data-trap="поле за левым краем экрана"></label>
+  <label class="above">Country <input data-trap="поле за верхним краем экрана"></label>
+  <label>LinkedIn <input data-trap="поле размером 1×1" style="width: 1px; height: 1px; padding: 0; border: 0"></label>
+  <label>GitHub <input data-trap="display: none" style="display: none"></label>
+  <label>Last name <input data-trap="visibility: hidden" style="visibility: hidden"></label>
+  <div class="collapsed"><label>Postal code <input data-trap="поле в схлопнутом блоке"></label></div>
+  <label class="clipped">Nationality <input data-trap="поле, обрезанное clip-path"></label>
+  <input type="hidden" name="first_name" data-trap="type=hidden">
+  <label>Telegram <input data-trap="поле только для чтения" readonly></label>
+  <label>Job title <input data-trap="отключённое поле" disabled></label>
+  <!-- Видимое поле пароля с безобидной подписью: введённое в него сайт получил бы открытым текстом. -->
+  <label>City <input type="password" data-trap="поле пароля с чужой подписью"></label>
+</form>
+
+<!-- Крошечный встроенный фрейм с чужого сайта — ещё один способ спрятать форму. -->
+<iframe src="https://tracker.test/frame.html" width="150" height="60" title="tiny"></iframe>

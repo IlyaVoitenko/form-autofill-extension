@@ -1,123 +1,147 @@
 # Form Autofill
 
-Расширение для Chrome, Brave и других браузеров на Chromium. Заполняет типовые поля форм — имя, email, телефон, страну, город, ссылки на LinkedIn, портфолио и GitHub — значениями, которые вы один раз вписали в настройках.
+**English** · [Українська](README.uk.md) · [Русский](README.ru.md)
 
-Список полей редактируемый: можно добавить любое своё поле, и расширение само найдёт его в форме по подписи.
+An extension for Chrome, Brave and other Chromium browsers. It fills the usual form fields — name, email, phone, country, city, links to LinkedIn, a portfolio and GitHub — with values you enter once in the settings.
 
-## Возможности
+The field list is editable: add any field of your own and the extension finds it in a form by its label.
 
-- Распознаёт поля по подписи, placeholder и атрибутам `name`, `id`, `autocomplete`.
-- Работает с текстовыми полями, выпадающими списками и кастомными списками (react-select и похожими).
-- Свои поля, синонимы и минус-слова — без правки кода.
-- Запуск кнопкой, горячей клавишей или автоматически на выбранных сайтах.
-- Прикрепляет резюме: храните несколько файлов и выбирайте нужный под вакансию.
-- Трекер откликов: куда подались, когда, с каким резюме и на каком этапе.
-- Синхронизация полей между устройствами через аккаунт браузера (по желанию).
-- Экспорт и импорт полей в JSON, экспорт откликов в CSV.
-- Данные хранятся в браузере, расширению запрещены сетевые запросы.
+> The interface is in Russian for now. Button names below are given as they appear on screen, with a translation in brackets.
 
-## Установка
+## Features
 
-Расширение пока не опубликовано в магазине, ставится из папки:
+- Recognizes fields by label, placeholder and the `name`, `id` and `autocomplete` attributes.
+- Works with text fields, dropdowns and custom dropdowns (react-select and similar).
+- Your own fields, synonyms and negative keywords, with no code changes.
+- Runs from a button, a keyboard shortcut, or automatically on sites you choose.
+- Attaches a resume: keep several files and pick the right one for each vacancy.
+- Application tracker: where you applied, when, with which resume and at what stage.
+- Optional sync of fields between devices through the browser account.
+- Export and import of fields as JSON, export of applications as CSV.
+- Data stays in the browser; the extension is not allowed to make network requests.
 
-1. Скачайте репозиторий: **Code → Download ZIP** и распакуйте, либо `git clone`.
-2. Откройте `chrome://extensions` (в Brave — `brave://extensions`).
-3. Включите **Режим разработчика** справа вверху.
-4. Нажмите **Загрузить распакованное расширение** и выберите папку с файлом `manifest.json`.
+## Installation
 
-После установки откроется страница настроек. Нужен Chrome 111 или новее.
+The extension is not in the store yet, so it is installed from a folder:
 
-Чтобы обновиться, замените файлы в папке и нажмите кнопку перезагрузки у расширения на `chrome://extensions`.
+1. Download the repository: **Code → Download ZIP** and unpack it, or use `git clone`.
+2. Open `chrome://extensions` (in Brave, `brave://extensions`).
+3. Turn on **Developer mode** in the top right corner.
+4. Click **Load unpacked** and choose the folder that contains `manifest.json`.
 
-## Использование
+The settings page opens after installation. Chrome 111 or newer is required.
 
-1. В настройках впишите значения в нужные поля. Изменения сохраняются сами.
-2. Откройте страницу с формой.
-3. Нажмите на значок расширения → **Заполнить форму**, либо `Alt+Shift+F` (на Mac `⌥⇧F`).
+To update, replace the files in the folder and press the reload button on the extension's card at `chrome://extensions`.
 
-Заполненные поля подсвечиваются, а расширение показывает, какие именно поля оно заполнило. Поля, в которых уже что-то есть, по умолчанию не трогаются.
+## Usage
 
-### Резюме
+1. In the settings, enter values for the fields you need. Changes are saved automatically.
+2. Open a page with a form.
+3. Click the extension icon → **Заполнить форму** (Fill form), or press `Alt+Shift+F` (`⌥⇧F` on a Mac).
 
-В настройках в разделе **Резюме** добавьте файлы (PDF, DOC, DOCX, ODT, RTF, TXT; до 10 файлов по 5 МБ) и дайте им понятные названия, например «Frontend EN». Перед заполнением выберите нужное в окне расширения — оно прикрепится к полю загрузки, подписанному как resume или CV. Выбор запоминается и действует и для горячей клавиши. Поля для сопроводительного письма и фото не трогаются.
+Filled fields are highlighted, and the extension lists which fields it filled. Fields that already contain something are left alone by default.
 
-### Отклики
+### Resumes
 
-На странице вакансии нажмите **Отметить отклик** в окне расширения. В настройках в разделе **Отклики** появится запись: дата, название страницы, сайт и резюме. Там же меняется статус (Отправлено, Интервью, Оффер, Отказ) и есть экспорт в CSV. Адрес сохраняется без параметров.
+In the **Резюме** (Resumes) section of the settings, add files (PDF, DOC, DOCX, ODT, RTF, TXT; up to 10 files of 5 MB each) and give them clear names, for example "Frontend EN". Before filling, pick the one you need in the extension popup: it is attached to the upload field labelled resume or CV. The choice is remembered and also applies to the keyboard shortcut. Cover letter and photo fields are not touched.
 
-### Синхронизация
+### Applications
 
-Переключатель **Синхронизировать поля между устройствами** в настройках передаёт список полей и значения через аккаунт браузера. На другом устройстве нужно установить расширение и включить тот же переключатель. Синхронизируются только поля: резюме, отклики и список сайтов остаются на устройстве. Работает там, где браузер синхронизирует данные расширений (в Chrome — при включённой синхронизации; в Brave может не работать).
+On a vacancy page, click **Отметить отклик** (Log application) in the popup. A record appears in the **Отклики** (Applications) section of the settings: date, page title, site and resume. There you can change the status (Sent, Interview, Offer, Rejected) and export everything as CSV. The address is saved without query parameters.
 
-### Автозаполнение на сайте
+### Sync
 
-Чтобы форма заполнялась сразу при загрузке страницы, откройте попап на нужном сайте и включите **Заполнять на этом сайте автоматически**. Браузер попросит доступ к этому сайту. Работает только на https и только в основном окне страницы. Список таких сайтов виден в настройках, оттуда же сайт можно убрать.
+The **Синхронизировать поля между устройствами** (Sync fields between devices) switch in the settings sends the field list and values through the browser account. On the other device, install the extension and turn on the same switch. Only fields are synced: resumes, applications and the site list stay on the device. It works where the browser syncs extension data (in Chrome, with sync turned on; in Brave it may not work).
 
-### Встроенные формы
+An extension installed from a folder gets an ID that depends on the folder path, so two devices usually end up with different IDs and do not share synced data. Sync between devices works reliably once the extension is installed from the store.
 
-Если анкета вставлена на страницу с другого сайта (во фрейме), включите в настройках **Заполнять формы, встроенные с других сайтов**. Браузер попросит доступ ко всем https-сайтам; расширение при этом по-прежнему запускается только по вашей команде.
+### Autofill on a site
 
-## Настройка полей
+To have a form filled as soon as the page loads, open the popup on that site and turn on **Заполнять на этом сайте автоматически** (Fill automatically on this site). The browser asks for access to that site. It works only over https and only in the main frame of the page. The list of such sites is shown in the settings, where a site can also be removed.
 
-У каждого поля три части: название, значение и ключевые слова.
+### Embedded forms
 
-| Что | Как писать | Пример |
+If an application form is embedded from another site (in a frame), turn on **Заполнять формы, встроенные с других сайтов** (Fill forms embedded from other sites) in the settings. The browser asks for access to all https sites; the extension still runs only when you call it.
+
+## Configuring fields
+
+Each field has three parts: a name, a value and keywords.
+
+| What | How to write it | Example |
 |---|---|---|
-| Название | Так, как поле обычно подписано в формах. Само считается ключевым словом. | `Salary expectations` |
-| Ключевые слова | Синонимы через запятую. | `phone, mobile, telephone, телефон` |
-| Минус-слова | С минусом: если слово есть в подписи, это не то поле. | `-company, -username` |
-| Варианты значения | Через `\|`. В текстовое поле идёт первый, в списке ищется любой. | `Ukraine \| UA \| Україна` |
-| Ссылка на другое поле | Название в фигурных скобках. | `{First name} {Last name}` |
+| Name | The way the field is usually labelled in forms. It counts as a keyword itself. | `Salary expectations` |
+| Keywords | Synonyms separated by commas. | `phone, mobile, telephone, телефон` |
+| Negative keywords | With a minus: if the word is in the label, it is not this field. | `-company, -username` |
+| Value alternatives | Separated by `\|`. A text field gets the first one; a dropdown is searched for any of them. | `Ukraine \| UA \| Україна` |
+| Reference to another field | Its name in curly braces. | `{First name} {Last name}` |
 
-Если на одно поле формы претендуют несколько ваших полей, побеждает самое длинное совпадение: `first name` сильнее, чем просто `name`. Поле с пустым значением ничего не заполняет.
+If several of your fields match one form field, the longest match wins: `first name` beats plain `name`. A field with an empty value fills nothing.
 
-Стандартный набор: First name, Last name, Full name, Email, Phone, Country, City, Address, Postal code, State / Region, Nationality, LinkedIn, Portfolio / Website, GitHub, Telegram, Current company, Job title, Years of experience, Salary expectations, Notice period, Work authorization, Visa sponsorship. Ключевые слова заданы на английском, русском и украинском.
+The default set: First name, Last name, Full name, Email, Phone, Country, City, Address, Postal code, State / Region, Nationality, LinkedIn, Portfolio / Website, GitHub, Telegram, Current company, Job title, Years of experience, Salary expectations, Notice period, Work authorization, Visa sponsorship. Keywords are provided in English, Russian and Ukrainian.
 
-## Приватность и безопасность
+## Privacy and security
 
-- **Данные остаются у вас.** Поля, резюме и отклики лежат в хранилище расширения. Политика CSP запрещает расширению любые сетевые запросы; аналитики и сторонних скриптов нет. Исключение — синхронизация, если вы её включили: тогда поля передаёт сам браузер через ваш аккаунт.
-- **Минимальные права.** Постоянного доступа к сайтам нет. Доступ к странице появляется только для текущей вкладки в момент, когда вы вызываете расширение.
-- **Страница получает минимум.** Сначала на страницу передаются только названия и ключевые слова. Значения отправляются лишь для тех полей, которые в форме реально нашлись, а файл резюме — только если на странице есть поле для резюме. Автоматически, без вашей команды, резюме не прикрепляется никогда.
-- **Хранилище закрыто от страниц.** Скрипты на сайтах не могут прочитать сохранённые данные.
-- **Скрытые поля пропускаются.** Невидимые, прозрачные, крошечные и вынесенные за экран поля не заполняются — так сайты пытаются незаметно вытянуть данные из автозаполнения. Поля паролей не заполняются никогда.
+- **Your data stays with you.** Fields, resumes and applications are kept in the extension's storage. The CSP forbids the extension any network requests; there is no analytics and no third-party scripts. The one exception is sync, if you turn it on: then the browser itself transfers the fields through your account.
+- **Minimal permissions.** There is no permanent access to sites. Access to a page exists only for the current tab at the moment you call the extension.
+- **The page gets the minimum.** First only names and keywords are passed to the page. Values are sent only for fields that were actually found in the form, and the resume file only if the page has a resume field. A resume is never attached automatically, without your command.
+- **Storage is closed to pages.** Scripts on sites cannot read the saved data.
+- **Hidden fields are skipped.** Invisible, transparent, tiny and off-screen fields are not filled — that is how sites try to quietly pull data out of autofill. Password fields are never filled.
 
-Что стоит помнить:
+Worth keeping in mind:
 
-- Проверки видимости не всесильны: изощрённо замаскированное поле они могут не распознать. Смотрите на список заполненных полей после запуска.
-- Данные хранятся в профиле браузера без шифрования. Не храните в расширении пароли, номера карт и документов.
-- На http-сайтах расширение предупреждает, что соединение не зашифровано.
+- Visibility checks are not all-powerful: a cleverly disguised field may get past them. Look at the list of filled fields after each run.
+- Data is stored in the browser profile without encryption. Do not keep passwords, card numbers or document numbers in the extension.
+- On http sites the extension warns that the connection is not encrypted.
 
-### Разрешения
+### Permissions
 
-| Разрешение | Зачем |
+| Permission | Why |
 |---|---|
-| `storage` | Хранить ваши поля, настройки и отклики; при включённой синхронизации — передавать поля через аккаунт браузера. |
-| `activeTab` | Доступ к текущей вкладке на момент вызова расширения. |
-| `scripting` | Вставить в страницу скрипт, который находит и заполняет поля. |
-| `https://*/*` (необязательное) | Запрашивается только когда вы включаете автозаполнение для сайта или встроенные формы. |
+| `storage` | To keep your fields, settings and applications; with sync on, to transfer fields through the browser account. |
+| `activeTab` | Access to the current tab at the moment the extension is called. |
+| `scripting` | To insert the script that finds and fills fields into the page. |
+| `https://*/*` (optional) | Requested only when you turn on autofill for a site or embedded forms. |
 
-## Ограничения
+## Limitations
 
-- Чекбоксы и радиокнопки не поддерживаются. Из файлов прикрепляется только резюме.
-- Резюме прикрепляется к обычным полям загрузки файла; на сайтах с нестандартным загрузчиком может не сработать.
-- Кастомные выпадающие списки заполняются по принципу «напечатать и выбрать вариант» — на части сайтов это может не сработать.
-- На служебных страницах браузера (`chrome://`, магазин расширений) расширение не работает.
-- Интерфейс только на русском и только в тёмной теме.
+- Checkboxes and radio buttons are not supported. The only file that gets attached is a resume.
+- A resume is attached to regular file upload fields; it may not work on sites with a custom uploader.
+- Custom dropdowns are filled by typing and picking an option, which may not work on some sites.
+- The extension does not work on browser service pages (`chrome://`, the extension store).
+- The interface is in Russian only and in a dark theme only.
 
-## Устройство
+## Tests
 
-| Файл | Назначение |
+```bash
+npm install
+```
+
+```bash
+npx playwright install chromium
+```
+
+```bash
+npm test
+```
+
+Unit tests cover the logic without a browser; end-to-end tests run the extension in a real Chromium with Playwright. How they are organized and what they do not cover is described in [tests/README.md](tests/README.md) (in Russian). The extension itself still needs no install and no build step: `npm` is only for the tests.
+
+## Project structure
+
+| File | Purpose |
 |---|---|
-| `manifest.json` | Манифест (Manifest V3), права и CSP. |
-| `content.js` | Работает на странице: находит поля и заполняет их. |
-| `trigger.js` | Доверенная часть: читает данные и решает, что отдать странице; запись откликов. |
-| `resumes.js` | Хранение файлов резюме (IndexedDB). |
-| `sync.js` | Синхронизация полей через аккаунт браузера. |
-| `background.js` | Фоновый скрипт: горячая клавиша и автозаполнение на разрешённых сайтах. |
-| `auto.js` | Запуск автозаполнения при загрузке страницы. |
-| `popup.*` | Окно расширения. |
-| `options.*` | Страница настроек. |
-| `defaults.js` | Стандартный набор полей и ключевых слов. |
-| `tokens.css` | Цвета, отступы и общие стили. |
+| `manifest.json` | Manifest (Manifest V3), permissions and CSP. |
+| `content.js` | Runs on the page: finds fields and fills them. |
+| `trigger.js` | The trusted part: reads the data and decides what to give the page; logs applications. |
+| `resumes.js` | Storage for resume files (IndexedDB). |
+| `sync.js` | Sync of fields through the browser account. |
+| `background.js` | Background script: the keyboard shortcut and autofill on allowed sites. |
+| `auto.js` | Starts autofill when a page loads. |
+| `popup.*` | The extension popup. |
+| `options.*` | The settings page. |
+| `defaults.js` | The default set of fields and keywords. |
+| `tokens.css` | Colors, spacing and shared styles. |
+| `tests/` | Unit and end-to-end tests. |
+| `package.json`, `playwright.config.js` | Test tooling only; not part of the extension. |
 
-Сборка не нужна: зависимостей нет, это обычные HTML, CSS и JavaScript.
+The extension has no build step and no dependencies: it is plain HTML, CSS and JavaScript.

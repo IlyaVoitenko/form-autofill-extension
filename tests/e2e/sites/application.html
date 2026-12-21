@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Frontend Developer — Acme</title>
+<!--
+  Анкета, в которой каждое поле опознаётся по своему признаку: так одна страница
+  проверяет все способы, которыми расширение понимает, что от него хотят.
+-->
+<style>
+  body { font: 16px system-ui; max-width: 640px; margin: 24px auto; }
+  form > * { display: block; margin: 8px 0; }
+</style>
+<form>
+  <!-- подпись, связанная через for -->
+  <label for="fn">First name *</label>
+  <input id="fn">
+
+  <!-- подпись-обёртка -->
+  <label>Last name <input></label>
+
+  <!-- aria-label -->
+  <input aria-label="Email address">
+
+  <!-- aria-labelledby -->
+  <span id="phone-label">Phone number</span>
+  <input aria-labelledby="phone-label">
+
+  <!-- placeholder -->
+  <input placeholder="City you live in">
+
+  <!-- name в camelCase -->
+  <input name="linkedinProfile">
+
+  <!-- id в snake_case -->
+  <input id="portfolio_url">
+
+  <!-- autocomplete -->
+  <input autocomplete="postal-code">
+
+  <!-- data-testid -->
+  <input data-testid="github-url">
+
+  <!-- подписи нет: берётся текст ближайшего контейнера -->
+  <div><p>Salary expectations</p><input class="salary"></div>
+
+  <!-- многострочное поле -->
+  <label>Street address <textarea name="address"></textarea></label>
+
+  <!-- выпадающий список -->
+  <label>Country
+    <select name="country">
+      <option value="">Select…</option>
+      <option value="PL">Poland</option>
+      <option value="UA">Ukraine</option>
+      <option value="DE">Germany</option>
+    </select>
+  </label>
+
+  <!-- поля, которые трогать нельзя -->
+  <label>Password <input type="password" name="password"></label>
+  <label>Username <input name="username"></label>
+  <label>Company website <input name="companyWebsite"></label>
+  <label>Address line 2 <input name="address2"></label>
+  <label>How did you hear about us? (LinkedIn, GitHub, other) <input name="source"></label>
+  <label>Notice period <input name="notice" value="Already answered"></label>
+</form>

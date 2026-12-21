@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Backend Engineer — Globex</title>
+<!-- Поле загрузки обычно спрятано за красивой кнопкой, поэтому оно прозрачное. -->
+<style>
+  label { display: block; margin: 8px 0; }
+  .file { position: absolute; opacity: 0; width: 1px; height: 1px; }
+</style>
+<form>
+  <label>First name <input id="first"></label>
+  <!-- Поле для резюме намеренно не первое: расширение должно найти его по подписи, а не по порядку. -->
+  <label>Cover letter <input class="file" type="file" name="coverLetter"></label>
+  <label>Photo <input class="file" type="file" name="photo"></label>
+  <label>Resume/CV <span class="button">Upload</span> <input class="file" type="file" name="resume"></label>
+</form>

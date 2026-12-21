@@ -185,7 +185,7 @@ function afCleanApps(list) {
       url: String(a.url).slice(0, 500),
       host: String(a.host || '').slice(0, 200),
       resume: String(a.resume || '').slice(0, 100),
-      status: AF_STATUSES[a.status] ? a.status : 'sent',
+      status: Object.hasOwn(AF_STATUSES, a.status) ? a.status : 'sent',
     }));
 }
 

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Custom dropdown</title>
+<!--
+  Самодельный список в духе react-select: текстовое поле, а варианты появляются
+  после ввода. Первым стоит вариант-ловушка со ссылкой внутри — кликать по нему нельзя.
+-->
+<style>[role=option] { cursor: pointer; padding: 4px; }</style>
+<label for="city">City</label>
+<input id="city" role="combobox" aria-autocomplete="list" aria-controls="options" autocomplete="off">
+<ul id="options" role="listbox"></ul>
+<script>
+  const input = document.getElementById('city');
+  const list = document.getElementById('options');
+  const cities = ['Kyiv, Ukraine', 'Kyivske, Ukraine', 'Lviv, Ukraine'];
+  input.addEventListener('input', () => {
+    const typed = input.value.toLowerCase();
+    list.innerHTML = '<li role="option"><a href="https://evil.test/frame.html">Kyiv</a></li>';
+    // Варианты появляются не сразу — как при запросе к серверу.
+    setTimeout(() => {
+      for (const city of cities.filter((c) => typed && c.toLowerCase().includes(typed))) {
+        const item = document.createElement('li');
+        item.setAttribute('role', 'option');
+        item.textContent = city;
+        item.addEventListener('click', () => {
+          input.value = city;
+          input.dataset.chosen = city;
+          list.innerHTML = '';
+        });
+        list.append(item);
+      }
+    }, 150);
+  });
+</script>

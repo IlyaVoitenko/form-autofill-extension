@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Web component form</title>
+<!-- Поля внутри веб-компонента обычным поиском по странице не находятся. -->
+<profile-form></profile-form>
+<script>
+  customElements.define(
+    'profile-form',
+    class extends HTMLElement {
+      connectedCallback() {
+        this.attachShadow({ mode: 'open' }).innerHTML = '<label>Email <input></label>';
+      }
+    }
+  );
+</script>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Dropdowns</title>
+<style>label { display: block; margin: 8px 0; }</style>
+<form>
+  <label>Country
+    <select id="by-text">
+      <option value="">Select…</option>
+      <option value="1">Poland</option>
+      <option value="2">Ukraine</option>
+    </select>
+  </label>
+
+  <label>Country of residence
+    <select id="by-value">
+      <option value="">—</option>
+      <option value="PL">🇵🇱</option>
+      <option value="UA">🇺🇦</option>
+    </select>
+  </label>
+
+  <label>Країна
+    <select id="localized">
+      <option value="">Оберіть…</option>
+      <option value="616">Польща</option>
+      <option value="804">Україна</option>
+    </select>
+  </label>
+
+  <label>Country name
+    <select id="no-match">
+      <option value="">Select…</option>
+      <option value="PL">Poland</option>
+      <option value="DE">Germany</option>
+    </select>
+  </label>
+
+  <!-- «Niger» не должен превратиться в «Nigeria», хотя тот стоит раньше. -->
+  <label>Nationality
+    <select id="exact">
+      <option value="">Select…</option>
+      <option value="NG">Nigeria</option>
+      <option value="NE">Niger</option>
+    </select>
+  </label>
+
+  <!-- Подходящий вариант отключён — выбирать его нельзя. -->
+  <label>Citizenship
+    <select id="disabled-option">
+      <option value="">Select…</option>
+      <option value="NE" disabled>Niger</option>
+      <option value="NG">Nigeria</option>
+    </select>
+  </label>
+</form>
