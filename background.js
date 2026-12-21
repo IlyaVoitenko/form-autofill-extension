@@ -1,7 +1,21 @@
-importScripts('trigger.js');
+importScripts('resumes.js', 'trigger.js', 'sync.js');
 
 // Хранилище недоступно скриптам на страницах — только самому расширению.
 chrome.storage.local.setAccessLevel({ accessLevel: 'TRUSTED_CONTEXTS' }).catch(() => {});
+chrome.storage.sync.setAccessLevel({ accessLevel: 'TRUSTED_CONTEXTS' }).catch(() => {});
+
+// Поля изменились на другом устройстве — забираем их сюда (если синхронизация включена).
+async function applySync() {
+  try {
+    const { fields, settings } = await chrome.storage.local.get(['fields', 'settings']);
+    if (!settings || !settings.sync) return;
+    const remote = await afSyncPull();
+    if (!remote || !remote.length) return;
+    if (JSON.stringify(remote) !== JSON.stringify(fields)) await chrome.storage.local.set({ fields: remote });
+  } catch (e) {
+    // Синхронизация недоступна — работаем локально.
+  }
+}
 
 const AUTO_ID = 'af-auto';
 let syncing = Promise.resolve();
@@ -35,11 +49,15 @@ chrome.runtime.onInstalled.addListener((details) => {
   if (details.reason === 'install') chrome.runtime.openOptionsPage();
   syncAuto();
 });
-chrome.runtime.onStartup.addListener(syncAuto);
+chrome.runtime.onStartup.addListener(() => {
+  syncAuto();
+  applySync();
+});
 chrome.permissions.onAdded.addListener(syncAuto);
 chrome.permissions.onRemoved.addListener(syncAuto);
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area === 'local' && changes.settings) syncAuto();
+  if (area === 'sync' && changes.af_meta) applySync();
 });
 
 // Запросы от скрипта автозаполнения. Отвечаем только основному окну https-страницы
@@ -62,10 +80,8 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
 chrome.commands.onCommand.addListener(async (command, tab) => {
   if (command !== 'fill-form' || !tab || !tab.id) return;
   try {
-    const { count, labels } = await triggerFill(tab.id);
-    const message = count
-      ? 'Form Autofill: заполнено — ' + labels.join(', ')
-      : 'Form Autofill: подходящих пустых полей не найдено';
+    const text = afResultText(await triggerFill(tab.id));
+    const message = 'Form Autofill: ' + (text || 'подходящих пустых полей не найдено');
     await chrome.scripting.executeScript({
       target: { tabId: tab.id },
       func: (text) => window.__formAutofill && window.__formAutofill.toast(text),

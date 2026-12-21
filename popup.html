@@ -12,13 +12,21 @@
     <kbd>Alt Shift F</kbd>
   </div>
   <p id="site" class="site"></p>
+  <label id="resumeRow" class="field" hidden>
+    <span>Резюме</span>
+    <select id="resume"></select>
+  </label>
   <button id="fill" class="btn btn-primary">Заполнить форму</button>
   <label id="autoRow" class="auto" hidden>
     <span>Заполнять на этом сайте автоматически</span>
     <input type="checkbox" id="auto">
   </label>
-  <button id="options" class="btn">Настройки полей</button>
+  <div class="pair">
+    <button id="log" class="btn">Отметить отклик</button>
+    <button id="options" class="btn">Настройки</button>
+  </div>
   <p id="result" aria-live="polite"></p>
+  <script src="resumes.js"></script>
   <script src="trigger.js"></script>
   <script src="popup.js"></script>
 </body>

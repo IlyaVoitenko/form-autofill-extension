@@ -217,3 +217,74 @@ textarea:focus {
   .del { opacity: 1; }
   .help { grid-template-columns: 1fr; }
 }
+
+/* ---------- навигация, списки, отклики ---------- */
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+.nav-link {
+  padding: 4px 8px;
+  border-radius: var(--r-sm);
+  color: var(--ink-subtle);
+  font-size: 13px;
+  text-decoration: none;
+}
+.nav-link:hover { color: var(--ink); background: var(--surface-2); }
+.nav-link:focus-visible { outline: 2px solid var(--focus-ring); }
+.nav-hint { margin-left: var(--s-xs); }
+
+.foot-note { color: var(--ink-tertiary); font-size: 12px; max-width: 60ch; }
+
+.list { list-style: none; margin: 0; padding: 0; }
+.list li {
+  display: grid;
+  grid-template-columns: 1.4fr 1.6fr 32px;
+  gap: var(--s-xs);
+  align-items: center;
+  padding: var(--s-xs) var(--s-lg);
+}
+.list li + li { border-top: 1px solid var(--hairline); }
+.list li:hover { background: var(--surface-2); }
+.list li:hover input[type="text"] { border-color: var(--hairline); }
+.list li:hover .del { opacity: 1; }
+.list .meta { color: var(--ink-subtle); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.empty-row {
+  display: block !important;
+  padding: var(--s-lg) !important;
+  color: var(--ink-tertiary);
+  font-size: 13px;
+}
+.empty-row:hover { background: none !important; }
+
+.app-row {
+  display: grid;
+  grid-template-columns: 96px 2.4fr 1.2fr 132px 32px;
+  gap: var(--s-sm);
+  align-items: center;
+  padding: var(--s-xs) var(--s-lg);
+}
+.head.app-row span { padding-left: 0; }
+#appRows .app-row + .app-row { border-top: 1px solid var(--hairline); }
+#appRows .app-row:hover { background: var(--surface-2); }
+#appRows .app-row:hover .del { opacity: 1; }
+.app-date, .app-resume { color: var(--ink-subtle); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.app-title { min-width: 0; }
+.app-title a {
+  display: block;
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.app-title a:hover { color: var(--primary-hover); }
+.app-title small { color: var(--ink-tertiary); font-size: 12px; }
+
+@media (max-width: 760px) {
+  .nav-link { display: none; }
+  .list li { grid-template-columns: 1fr 32px; }
+  .list .meta { grid-column: 1; }
+  .head.app-row { display: none; }
+  .app-row { grid-template-columns: 1fr 32px; }
+  .app-row > * { grid-column: 1; }
+  .app-row > .del { grid-column: 2; grid-row: 1; }
+}

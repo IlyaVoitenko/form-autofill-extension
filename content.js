@@ -352,5 +352,45 @@
     return { count, done: [...done] };
   }
 
-  window.__formAutofill = { scan, fill, toast };
+  // ---------- резюме ----------
+
+  const RESUME_RE = / (resume|cv|curriculum vitae|резюме) /;
+  const NOT_RESUME_RE = / (cover letter|coverletter|cover|motivation|сопроводительное|photo|avatar|picture|portfolio) /;
+  let pendingFile = null;
+
+  // Ищет поле загрузки, явно подписанное как резюме. Такие поля обычно скрыты за
+  // красивой кнопкой, поэтому видимость здесь не проверяется — зато файл никогда
+  // не прикрепляется автоматически, только по команде пользователя.
+  function findResume() {
+    pendingFile = null;
+    if (window !== window.top && (window.innerWidth < 200 || window.innerHeight < 100)) return false;
+    for (const el of collect(document)) {
+      if (el.tagName !== 'INPUT' || el.type !== 'file') continue;
+      if (!el.isConnected || el.disabled || el.files.length) continue;
+      const text = signals(el)
+        .map((s) => s.text)
+        .join(' ');
+      if (NOT_RESUME_RE.test(text) || !RESUME_RE.test(text)) continue;
+      pendingFile = el;
+      return true;
+    }
+    return false;
+  }
+
+  function attach(file) {
+    const el = pendingFile;
+    pendingFile = null;
+    if (!el || !el.isConnected || !file || typeof file.b64 !== 'string') return false;
+    const binary = atob(file.b64);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    const transfer = new DataTransfer();
+    transfer.items.add(new File([bytes], String(file.name || 'resume').slice(0, 150), { type: String(file.type || '') }));
+    el.files = transfer.files;
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+    el.dispatchEvent(new Event('change', { bubbles: true }));
+    return el.files.length === 1;
+  }
+
+  window.__formAutofill = { scan, fill, toast, findResume, attach };
 })();

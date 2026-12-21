@@ -1,5 +1,8 @@
 // Стартовый набор полей. Значения пустые — их вы вписываете в настройках.
 // Ключевые слова: через запятую; с минусом — «если встретилось, это не то поле».
+// Увеличивайте при добавлении полей: новые поля подмешаются к уже сохранённым.
+const DEFAULTS_VERSION = 2;
+
 const DEFAULT_FIELDS = [
   {
     label: 'First name',
@@ -57,5 +60,74 @@ const DEFAULT_FIELDS = [
     label: 'GitHub',
     value: '',
     keywords: 'github, github profile, github url, -hear',
+  },
+  {
+    label: 'Address',
+    value: '',
+    keywords:
+      'address, street address, address line 1, street, address-line1, адрес, адреса, ' +
+      '-email, -mail, -web, -ip, -line 2, -line2',
+  },
+  {
+    label: 'Postal code',
+    value: '',
+    keywords:
+      'postal code, postcode, post code, zip, zip code, zipcode, postal, plz, code postal, ' +
+      'почтовый индекс, индекс, поштовий індекс, індекс',
+  },
+  {
+    label: 'State / Region',
+    value: '',
+    keywords: 'state, province, region, state province, county, address-level1, область, регион, регіон, -country',
+  },
+  {
+    label: 'Nationality',
+    value: '',
+    keywords: 'nationality, citizenship, гражданство, громадянство',
+  },
+  {
+    label: 'Current company',
+    value: '',
+    keywords:
+      'current company, current employer, company, company name, employer, organization, компания, компанія, ' +
+      '-website, -url, -site, -size, -linkedin',
+  },
+  {
+    label: 'Job title',
+    value: '',
+    keywords: 'job title, current title, current position, current role, должность, посада',
+  },
+  {
+    label: 'Years of experience',
+    value: '',
+    keywords: 'years of experience, total experience, years experience, опыт работы, досвід роботи',
+  },
+  {
+    label: 'Salary expectations',
+    value: '',
+    keywords:
+      'salary expectations, expected salary, desired salary, salary, compensation expectations, ' +
+      'ожидаемая зарплата, зарплатные ожидания, очікувана зарплата',
+  },
+  {
+    label: 'Notice period',
+    value: '',
+    keywords: 'notice period, availability, start date, earliest start date, when can you start',
+  },
+  {
+    label: 'Work authorization',
+    value: '',
+    keywords:
+      'work authorization, authorized to work, legally authorized, right to work, eligible to work, work permit',
+  },
+  {
+    label: 'Visa sponsorship',
+    value: '',
+    keywords: 'visa sponsorship, sponsorship, require sponsorship',
+  },
+  {
+    label: 'Telegram',
+    value: '',
+    keywords: 'telegram, telegram username, -hear',
   },
 ];

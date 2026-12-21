@@ -13,7 +13,11 @@
     <span class="nav-name">Form Autofill</span>
     <span id="status" aria-live="polite"></span>
     <span class="nav-spacer"></span>
-    <span class="nav-hint">Заполнить форму <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>F</kbd></span>
+    <a class="nav-link" href="#fields">Поля</a>
+    <a class="nav-link" href="#resumes">Резюме</a>
+    <a class="nav-link" href="#apps">Отклики</a>
+    <a class="nav-link" href="#behavior">Поведение</a>
+    <span class="nav-hint"><kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>F</kbd></span>
   </nav>
 
   <main>
@@ -24,7 +28,7 @@
       и то, что туда подставлять. Изменения сохраняются сами.
     </p>
 
-    <section class="card">
+    <section class="card" id="fields">
       <div class="card-head">
         <h2>Поля</h2>
         <span class="badge" id="count"></span>
@@ -46,7 +50,41 @@
       </div>
     </section>
 
-    <section class="card">
+    <section class="card" id="resumes">
+      <div class="card-head">
+        <h2>Резюме</h2>
+        <span class="badge" id="resumeCount"></span>
+      </div>
+      <ul id="resumeList" class="list"></ul>
+      <div class="table-foot">
+        <button id="addResume" class="btn btn-primary">Добавить файл</button>
+        <span class="foot-note">Нужное резюме выбирается в окне расширения перед заполнением. До 10 файлов по 5 МБ,
+          хранятся только на этом устройстве.</span>
+        <input id="resumeFile" type="file" accept=".pdf,.doc,.docx,.odt,.rtf,.txt" hidden>
+      </div>
+    </section>
+
+    <section class="card" id="apps">
+      <div class="card-head">
+        <h2>Отклики</h2>
+        <span class="badge" id="appCount"></span>
+      </div>
+      <div class="head app-row">
+        <span>Дата</span>
+        <span>Вакансия</span>
+        <span>Резюме</span>
+        <span>Статус</span>
+        <span></span>
+      </div>
+      <div id="appRows"></div>
+      <div class="table-foot">
+        <span class="foot-note">Отклик добавляется кнопкой «Отметить отклик» в окне расширения на странице вакансии.</span>
+        <span class="spacer"></span>
+        <button id="exportApps" class="btn">Экспорт в CSV</button>
+      </div>
+    </section>
+
+    <section class="card" id="behavior">
       <div class="card-head"><h2>Поведение</h2></div>
       <label class="setting">
         <span class="setting-text">
@@ -54,6 +92,14 @@
           <small>По умолчанию расширение трогает только пустые поля.</small>
         </span>
         <input type="checkbox" id="overwrite">
+      </label>
+      <label class="setting">
+        <span class="setting-text">
+          Синхронизировать поля между устройствами
+          <small>Через аккаунт браузера: список полей и значения появятся на других ваших устройствах,
+            где включена синхронизация расширений. Резюме, отклики и список сайтов остаются на этом устройстве.</small>
+        </span>
+        <input type="checkbox" id="sync">
       </label>
       <label class="setting">
         <span class="setting-text">
@@ -66,7 +112,8 @@
       <div class="setting sites">
         <span class="setting-text">
           Сайты с автозаполнением при загрузке
-          <small>Только здесь расширение работает без нажатия. На остальных сайтах оно ничего не делает, пока вы его не вызовете.</small>
+          <small>Только здесь расширение работает без нажатия. На остальных сайтах оно ничего не делает,
+            пока вы его не вызовете. Резюме автоматически не прикрепляется никогда.</small>
           <ul id="sites"></ul>
         </span>
       </div>
@@ -77,9 +124,9 @@
       <div class="card-body">
         <dl class="help">
           <div>
-            <dt>Данные не покидают браузер</dt>
-            <dd>Значения хранятся локально. Расширению запрещены любые сетевые запросы, в нём нет
-              аналитики и сторонних скриптов.</dd>
+            <dt>Данные остаются у вас</dt>
+            <dd>Всё хранится в браузере. Расширению запрещены сетевые запросы, в нём нет аналитики
+              и сторонних скриптов. Если включить синхронизацию, поля передаёт сам браузер через ваш аккаунт.</dd>
           </div>
           <div>
             <dt>Работает только по вашей команде</dt>
@@ -88,8 +135,8 @@
           </div>
           <div>
             <dt>Страница получает минимум</dt>
-            <dd>Сайту передаются значения лишь тех полей, что есть в его форме. К хранилищу расширения
-              у страниц доступа нет.</dd>
+            <dd>Сайту передаются значения лишь тех полей, что есть в его форме, а файл резюме — только
+              если на странице есть поле для резюме.</dd>
           </div>
           <div>
             <dt>Скрытые поля пропускаются</dt>
@@ -130,7 +177,9 @@
   </main>
 
   <script src="defaults.js"></script>
+  <script src="resumes.js"></script>
   <script src="trigger.js"></script>
+  <script src="sync.js"></script>
   <script src="options.js"></script>
 </body>
 </html>

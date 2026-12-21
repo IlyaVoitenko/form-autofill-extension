@@ -1,4 +1,4 @@
-body { width: 280px; padding: var(--s-md); }
+body { width: 300px; padding: var(--s-md); }
 .top { display: flex; align-items: center; gap: var(--s-xs); margin-bottom: var(--s-sm); }
 .top b { font-weight: 500; flex: 1; }
 .site {
@@ -27,7 +27,6 @@ body { width: 280px; padding: var(--s-md); }
   cursor: pointer;
 }
 .auto span { flex: 1; color: var(--ink-muted); }
-#options { margin-top: var(--s-xs); }
 #result {
   min-height: 17px;
   margin: var(--s-sm) 0 0;
@@ -37,3 +36,7 @@ body { width: 280px; padding: var(--s-md); }
   text-align: center;
 }
 #result.ok { color: var(--success); }
+.field { display: flex; align-items: center; gap: var(--s-sm); margin-bottom: var(--s-xs); font-size: 12px; color: var(--ink-subtle); }
+.field select { flex: 1; min-width: 0; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-xs); margin-top: var(--s-xs); }
+.pair .btn { margin: 0; padding: 8px 6px; font-size: 13px; white-space: nowrap; }

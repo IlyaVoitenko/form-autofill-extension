@@ -1,5 +1,21 @@
-// Доверенная часть (попап и фоновый скрипт): читает настройки и решает,
-// какие значения отдать странице. Сама страница к хранилищу доступа не имеет.
+// Доверенная часть (попап, настройки и фоновый скрипт): читает данные и решает,
+// что отдать странице. Сама страница к хранилищу доступа не имеет.
+
+const AF_MAX_FIELDS = 200;
+const AF_MAX_LEN = 2000;
+
+// Импорт, синхронизация и старые данные — всё проходит через эту чистку.
+function afCleanFields(list) {
+  if (!Array.isArray(list)) throw new Error('Ожидался список полей');
+  return list
+    .filter((f) => f && typeof f === 'object')
+    .slice(0, AF_MAX_FIELDS)
+    .map((f) => ({
+      label: String(f.label || '').slice(0, 200),
+      value: String(f.value || '').slice(0, AF_MAX_LEN),
+      keywords: String(f.keywords || '').slice(0, AF_MAX_LEN),
+    }));
+}
 
 function afValues(field, fields) {
   const byLabel = new Map(fields.map((f) => [String(f.label || '').trim().toLowerCase(), f]));
@@ -29,6 +45,12 @@ async function afLoad() {
   return { fields, settings, defs };
 }
 
+async function afPatchSettings(patch) {
+  const { settings } = await chrome.storage.local.get('settings');
+  const current = settings && typeof settings === 'object' ? settings : {};
+  await chrome.storage.local.set({ settings: { ...current, ...patch } });
+}
+
 // Значения только для тех полей, которые страница реально показала.
 function afPick(fields, need) {
   const values = {};
@@ -45,38 +67,78 @@ function afPick(fields, need) {
   return { values, labels };
 }
 
-async function triggerFill(tabId) {
+// Файл резюме уходит на страницу, только если на ней нашлось поле для резюме.
+async function afAttachResume(tabId, resumeId) {
+  const found = await chrome.scripting.executeScript({
+    target: { tabId, allFrames: true },
+    func: () => (window.__formAutofill ? window.__formAutofill.findResume() : false),
+  });
+  const hit = found.filter((r) => r.result === true).sort((a, b) => a.frameId - b.frameId)[0];
+  if (!hit) return null;
+  const record = await afResumes.get(resumeId);
+  if (!record) return null;
+  const [r] = await chrome.scripting.executeScript({
+    target: { tabId, frameIds: [hit.frameId] },
+    func: (file) => (window.__formAutofill ? window.__formAutofill.attach(file) : false),
+    args: [{ name: record.name, type: record.type, b64: afB64(record.data) }],
+  });
+  return r && r.result === true ? record.title : null;
+}
+
+// opts.resumeId: id резюме, '' — не прикреплять; не задан — берётся выбранное в попапе.
+async function triggerFill(tabId, opts) {
   const { fields, settings, defs } = await afLoad();
-  if (!defs.some((d) => d.hasValue)) return { count: 0, labels: [] };
+  const resumeId = opts && typeof opts.resumeId === 'string' ? opts.resumeId : settings.resumeId || '';
+  const hasValues = defs.some((d) => d.hasValue);
+  const empty = { count: 0, labels: [], resume: null };
+  if (!hasValues && !resumeId) return empty;
 
   const target = { tabId, allFrames: true };
   await chrome.scripting.executeScript({ target, files: ['content.js'] });
-  const scans = await chrome.scripting.executeScript({
-    target,
-    func: (d, o) => (window.__formAutofill ? window.__formAutofill.scan(d, o) : []),
-    args: [defs, { overwrite: !!settings.overwrite }],
-  });
 
   let count = 0;
   const filled = new Set();
-  for (const s of scans) {
-    const { values } = afPick(fields, s.result);
-    if (!Object.keys(values).length) continue;
+  if (hasValues) {
+    const scans = await chrome.scripting.executeScript({
+      target,
+      func: (d, o) => (window.__formAutofill ? window.__formAutofill.scan(d, o) : []),
+      args: [defs, { overwrite: !!settings.overwrite }],
+    });
+    for (const s of scans) {
+      const { values } = afPick(fields, s.result);
+      if (!Object.keys(values).length) continue;
+      try {
+        const [r] = await chrome.scripting.executeScript({
+          target: { tabId, frameIds: [s.frameId] },
+          func: (v) => (window.__formAutofill ? window.__formAutofill.fill(v) : { count: 0, done: [] }),
+          args: [values],
+        });
+        const res = (r && r.result) || {};
+        count += Number(res.count) || 0;
+        for (const i of Array.isArray(res.done) ? res.done : []) filled.add(i);
+      } catch (e) {
+        // Фрейм успел перезагрузиться — пропускаем.
+      }
+    }
+  }
+
+  let resume = null;
+  if (resumeId) {
     try {
-      const [r] = await chrome.scripting.executeScript({
-        target: { tabId, frameIds: [s.frameId] },
-        func: (v) => (window.__formAutofill ? window.__formAutofill.fill(v) : { count: 0, done: [] }),
-        args: [values],
-      });
-      const res = (r && r.result) || {};
-      count += Number(res.count) || 0;
-      for (const i of Array.isArray(res.done) ? res.done : []) filled.add(i);
+      resume = await afAttachResume(tabId, resumeId);
     } catch (e) {
-      // Фрейм успел перезагрузиться — пропускаем.
+      resume = null;
     }
   }
   const labels = [...filled].map((i) => (fields[i] ? String(fields[i].label || '') : '')).filter(Boolean);
-  return { count, labels };
+  return { count, labels, resume };
+}
+
+function afResultText(result) {
+  const parts = [];
+  if (result.count) parts.push('заполнено — ' + result.labels.join(', '));
+  if (result.resume) parts.push('прикреплено резюме «' + result.resume + '»');
+  return parts.join('; ');
 }
 
 // ---------- сайты с автозаполнением ----------
@@ -101,8 +163,51 @@ async function afAllowedSites() {
 async function afSetSite(host, enabled) {
   if (!AF_HOST_RE.test(host)) return;
   const { settings } = await chrome.storage.local.get('settings');
-  const current = settings && typeof settings === 'object' ? settings : {};
-  const sites = afSiteList(current).filter((h) => h !== host);
+  const sites = afSiteList(settings).filter((h) => h !== host);
   if (enabled) sites.push(host);
-  await chrome.storage.local.set({ settings: { ...current, autoSites: sites } });
+  await afPatchSettings({ autoSites: sites });
+}
+
+// ---------- отклики ----------
+
+const AF_MAX_APPS = 500;
+const AF_STATUSES = { sent: 'Отправлено', interview: 'Интервью', offer: 'Оффер', rejected: 'Отказ' };
+
+function afCleanApps(list) {
+  if (!Array.isArray(list)) return [];
+  return list
+    .filter((a) => a && typeof a === 'object' && /^https?:\/\//.test(String(a.url || '')))
+    .slice(0, AF_MAX_APPS)
+    .map((a) => ({
+      id: String(a.id || '').slice(0, 64),
+      ts: Number(a.ts) || 0,
+      title: String(a.title || '').slice(0, 200),
+      url: String(a.url).slice(0, 500),
+      host: String(a.host || '').slice(0, 200),
+      resume: String(a.resume || '').slice(0, 100),
+      status: AF_STATUSES[a.status] ? a.status : 'sent',
+    }));
+}
+
+async function afApps() {
+  const { apps } = await chrome.storage.local.get('apps');
+  return afCleanApps(apps);
+}
+
+// Адрес сохраняется без параметров и якоря: в них бывают личные токены.
+async function afLogApp(tab, resumeTitle) {
+  const url = new URL(tab.url);
+  if (!/^https?:$/.test(url.protocol)) throw new Error('служебная страница');
+  const clean = url.origin + url.pathname;
+  const apps = (await afApps()).filter((a) => a.url !== clean);
+  apps.unshift({
+    id: crypto.randomUUID(),
+    ts: Date.now(),
+    title: String(tab.title || url.hostname).slice(0, 200),
+    url: clean,
+    host: url.hostname,
+    resume: String(resumeTitle || '').slice(0, 100),
+    status: 'sent',
+  });
+  await chrome.storage.local.set({ apps: apps.slice(0, AF_MAX_APPS) });
 }

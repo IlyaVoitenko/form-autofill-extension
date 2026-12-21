@@ -1,14 +1,35 @@
-const rowsEl = document.getElementById('rows');
-const statusEl = document.getElementById('status');
-const overwriteEl = document.getElementById('overwrite');
-const framesEl = document.getElementById('frames');
-const sitesEl = document.getElementById('sites');
-const fileEl = document.getElementById('file');
-const countEl = document.getElementById('count');
+const $ = (id) => document.getElementById(id);
+const rowsEl = $('rows');
+const statusEl = $('status');
+const overwriteEl = $('overwrite');
+const syncEl = $('sync');
+const framesEl = $('frames');
+const sitesEl = $('sites');
+const fileEl = $('file');
+const countEl = $('count');
+const resumeListEl = $('resumeList');
+const resumeFileEl = $('resumeFile');
+const appRowsEl = $('appRows');
 
-const MAX_FIELDS = 200;
-const MAX_LEN = 2000;
 const ALL_HTTPS = { origins: ['https://*/*'] };
+
+let statusTimer;
+function flashStatus(text) {
+  statusEl.textContent = text;
+  clearTimeout(statusTimer);
+  statusTimer = setTimeout(() => (statusEl.textContent = ''), 1800);
+}
+
+function delButton(title, onClick) {
+  const del = document.createElement('button');
+  del.className = 'del';
+  del.textContent = '✕';
+  del.title = title;
+  del.addEventListener('click', onClick);
+  return del;
+}
+
+// ---------- поля ----------
 
 function updateCount() {
   const fields = readFields();
@@ -29,22 +50,18 @@ function addRow(field = { label: '', value: '', keywords: '' }) {
 
   const value = document.createElement('input');
   value.type = 'text';
-  value.maxLength = MAX_LEN;
+  value.maxLength = AF_MAX_LEN;
   value.placeholder = 'Ваше значение';
   value.value = field.value || '';
   value.dataset.key = 'value';
 
   const keywords = document.createElement('textarea');
-  keywords.maxLength = MAX_LEN;
+  keywords.maxLength = AF_MAX_LEN;
   keywords.placeholder = 'Необязательно: синонимы через запятую, -минус-слова';
   keywords.value = field.keywords || '';
   keywords.dataset.key = 'keywords';
 
-  const del = document.createElement('button');
-  del.className = 'del';
-  del.textContent = '✕';
-  del.title = 'Удалить поле';
-  del.addEventListener('click', () => {
+  const del = delButton('Удалить поле', () => {
     row.remove();
     updateCount();
     save();
@@ -71,19 +88,36 @@ function render(fields) {
   updateCount();
 }
 
-let statusTimer;
+let pushTimer;
+function schedulePush() {
+  clearTimeout(pushTimer);
+  // Редко и пачкой: у синхронизации браузера есть лимит на частоту записи.
+  pushTimer = setTimeout(async () => {
+    try {
+      await afSyncPush(readFields());
+      flashStatus('Синхронизировано');
+    } catch (e) {
+      flashStatus('Не синхронизировано: ' + e.message);
+    }
+  }, 3000);
+}
+
 async function save() {
-  // Настройки дополняем, а не перезаписываем: список сайтов меняется и из попапа.
+  // Настройки дополняем, а не перезаписываем: часть из них меняется из попапа.
   const { settings } = await chrome.storage.local.get('settings');
   const current = settings && typeof settings === 'object' ? settings : {};
   delete current.autoFill; // устаревшая глобальная настройка
   await chrome.storage.local.set({
     fields: readFields(),
-    settings: { ...current, overwrite: overwriteEl.checked },
+    settings: {
+      ...current,
+      overwrite: overwriteEl.checked,
+      sync: syncEl.checked,
+      defaultsVersion: DEFAULTS_VERSION,
+    },
   });
-  statusEl.textContent = 'Сохранено';
-  clearTimeout(statusTimer);
-  statusTimer = setTimeout(() => (statusEl.textContent = ''), 1500);
+  flashStatus('Сохранено');
+  if (syncEl.checked) schedulePush();
 }
 
 let saveTimer;
@@ -92,18 +126,142 @@ function scheduleSave() {
   saveTimer = setTimeout(save, 300);
 }
 
-// Импортируемый файл — недоверенные данные: только строки, с ограничением размера.
-function sanitize(list) {
-  if (!Array.isArray(list)) throw new Error('Ожидался список полей');
-  return list
-    .filter((f) => f && typeof f === 'object')
-    .slice(0, MAX_FIELDS)
-    .map((f) => ({
-      label: String(f.label || '').slice(0, 200),
-      value: String(f.value || '').slice(0, MAX_LEN),
-      keywords: String(f.keywords || '').slice(0, MAX_LEN),
-    }));
+// ---------- резюме ----------
+
+function formatSize(bytes) {
+  return bytes >= 1024 * 1024 ? (bytes / 1024 / 1024).toFixed(1) + ' МБ' : Math.max(1, Math.round(bytes / 1024)) + ' КБ';
 }
+
+async function renderResumes() {
+  const list = await afResumes.list();
+  $('resumeCount').textContent = String(list.length);
+  resumeListEl.textContent = '';
+  if (!list.length) {
+    const li = document.createElement('li');
+    li.className = 'empty-row';
+    li.textContent = 'Пока нет файлов. Добавьте резюме — по одному под каждый тип вакансий.';
+    resumeListEl.append(li);
+    return;
+  }
+  for (const r of list) {
+    const li = document.createElement('li');
+    const title = document.createElement('input');
+    title.type = 'text';
+    title.maxLength = 100;
+    title.value = r.title;
+    title.title = 'Название, под которым резюме видно в окне расширения';
+    title.addEventListener('change', async () => {
+      await afResumes.rename(r.id, title.value);
+      flashStatus('Сохранено');
+    });
+    const meta = document.createElement('span');
+    meta.className = 'meta';
+    meta.textContent = r.name + ' · ' + formatSize(r.size);
+    const del = delButton('Удалить резюме', async () => {
+      if (!confirm('Удалить «' + r.title + '»?')) return;
+      await afResumes.remove(r.id);
+      renderResumes();
+    });
+    li.append(title, meta, del);
+    resumeListEl.append(li);
+  }
+}
+
+$('addResume').addEventListener('click', () => resumeFileEl.click());
+resumeFileEl.addEventListener('change', async () => {
+  const file = resumeFileEl.files[0];
+  resumeFileEl.value = '';
+  if (!file) return;
+  try {
+    await afResumes.add(file);
+    renderResumes();
+  } catch (e) {
+    alert('Не удалось добавить файл: ' + e.message);
+  }
+});
+
+// ---------- отклики ----------
+
+async function renderApps() {
+  const apps = await afApps();
+  $('appCount').textContent = String(apps.length);
+  appRowsEl.textContent = '';
+  if (!apps.length) {
+    const empty = document.createElement('div');
+    empty.className = 'empty-row';
+    empty.textContent = 'Пока пусто.';
+    appRowsEl.append(empty);
+    return;
+  }
+  for (const app of apps) {
+    const row = document.createElement('div');
+    row.className = 'app-row';
+
+    const date = document.createElement('span');
+    date.className = 'app-date';
+    date.textContent = new Date(app.ts).toLocaleDateString('ru-RU');
+
+    const title = document.createElement('span');
+    title.className = 'app-title';
+    const link = document.createElement('a');
+    link.href = app.url; // при сохранении проверено: только http(s)
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = app.title || app.host;
+    const host = document.createElement('small');
+    host.textContent = app.host;
+    title.append(link, host);
+
+    const resume = document.createElement('span');
+    resume.className = 'app-resume';
+    resume.textContent = app.resume || '—';
+
+    const status = document.createElement('select');
+    for (const [value, text] of Object.entries(AF_STATUSES)) {
+      const option = document.createElement('option');
+      option.value = value;
+      option.textContent = text;
+      status.append(option);
+    }
+    status.value = app.status;
+    status.addEventListener('change', async () => {
+      const list = await afApps();
+      const item = list.find((a) => a.id === app.id);
+      if (item) item.status = status.value;
+      await chrome.storage.local.set({ apps: list });
+    });
+
+    const del = delButton('Удалить отклик', async () => {
+      await chrome.storage.local.set({ apps: (await afApps()).filter((a) => a.id !== app.id) });
+    });
+
+    row.append(date, title, resume, status, del);
+    appRowsEl.append(row);
+  }
+}
+
+// Ячейки, начинающиеся с = + - @, в таблицах исполняются как формулы — обезвреживаем.
+function csvCell(value) {
+  let text = String(value == null ? '' : value);
+  if (/^[=+\-@\t\r]/.test(text)) text = "'" + text;
+  return '"' + text.replace(/"/g, '""') + '"';
+}
+
+function download(name, type, content) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([content], { type }));
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+$('exportApps').addEventListener('click', async () => {
+  const rows = [['Дата', 'Вакансия', 'Сайт', 'Ссылка', 'Резюме', 'Статус']];
+  for (const a of await afApps()) {
+    rows.push([new Date(a.ts).toISOString().slice(0, 10), a.title, a.host, a.url, a.resume, AF_STATUSES[a.status]]);
+  }
+  download('form-autofill-applications.csv', 'text/csv', '\ufeff' + rows.map((r) => r.map(csvCell).join(',')).join('\r\n'));
+});
 
 // ---------- сайты с автозаполнением ----------
 
@@ -122,11 +280,7 @@ async function renderSites() {
     const li = document.createElement('li');
     const name = document.createElement('span');
     name.textContent = host;
-    const del = document.createElement('button');
-    del.className = 'del';
-    del.textContent = '✕';
-    del.title = 'Убрать сайт';
-    del.addEventListener('click', async () => {
+    const del = delButton('Убрать сайт', async () => {
       await afSetSite(host, false);
       await chrome.permissions.remove({ origins: ['https://' + host + '/*'] }).catch(() => {});
       renderSites();
@@ -136,9 +290,7 @@ async function renderSites() {
   }
 }
 
-chrome.storage.onChanged.addListener((changes, area) => {
-  if (area === 'local' && changes.settings) renderSites();
-});
+// ---------- переключатели ----------
 
 framesEl.addEventListener('change', async () => {
   if (framesEl.checked) {
@@ -149,46 +301,66 @@ framesEl.addEventListener('change', async () => {
   }
 });
 
-// ---------- события ----------
+syncEl.addEventListener('change', async () => {
+  if (syncEl.checked) {
+    const remote = await afSyncPull().catch(() => null);
+    if (remote && remote.length && JSON.stringify(remote) !== JSON.stringify(readFields())) {
+      const useRemote = confirm(
+        'В аккаунте браузера уже есть сохранённые поля.\n\n' +
+          'OK — загрузить их на это устройство (текущие поля здесь будут заменены).\n' +
+          'Отмена — оставить поля этого устройства и отправить их в аккаунт.'
+      );
+      if (useRemote) render(remote);
+    }
+  }
+  save();
+});
+
+overwriteEl.addEventListener('change', save);
 
 rowsEl.addEventListener('input', () => {
   updateCount();
   scheduleSave();
 });
-overwriteEl.addEventListener('change', save);
 
-document.getElementById('add').addEventListener('click', () => {
-  if (rowsEl.children.length >= MAX_FIELDS) return;
+$('add').addEventListener('click', () => {
+  if (rowsEl.children.length >= AF_MAX_FIELDS) return;
   addRow().querySelector('input').focus();
   updateCount();
 });
 
-document.getElementById('reset').addEventListener('click', () => {
+$('reset').addEventListener('click', () => {
   if (!confirm('Заменить все поля стандартным набором? Ваши значения будут удалены.')) return;
   render(DEFAULT_FIELDS);
   save();
 });
 
-document.getElementById('export').addEventListener('click', () => {
-  const blob = new Blob([JSON.stringify(readFields(), null, 2)], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'form-autofill-fields.json';
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+$('export').addEventListener('click', () => {
+  download('form-autofill-fields.json', 'application/json', JSON.stringify(readFields(), null, 2));
 });
 
-document.getElementById('import').addEventListener('click', () => fileEl.click());
+$('import').addEventListener('click', () => fileEl.click());
 fileEl.addEventListener('change', async () => {
   const file = fileEl.files[0];
   fileEl.value = '';
   if (!file) return;
   try {
     if (file.size > 1024 * 1024) throw new Error('файл больше 1 МБ');
-    render(sanitize(JSON.parse(await file.text())));
+    render(afCleanFields(JSON.parse(await file.text())));
     save();
   } catch (e) {
     alert('Не удалось импортировать файл: ' + e.message);
+  }
+});
+
+// Изменения из попапа, с другого устройства или из другой вкладки настроек.
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area !== 'local') return;
+  if (changes.settings) renderSites();
+  if (changes.apps) renderApps();
+  if (changes.fields && Array.isArray(changes.fields.newValue)) {
+    const incoming = afCleanFields(changes.fields.newValue);
+    if (JSON.stringify(incoming) !== JSON.stringify(readFields())) render(incoming);
   }
 });
 
@@ -196,12 +368,26 @@ fileEl.addEventListener('change', async () => {
   const data = await chrome.storage.local.get(['fields', 'settings']);
   const settings = data.settings || {};
   overwriteEl.checked = !!settings.overwrite;
+  syncEl.checked = !!settings.sync;
   framesEl.checked = await chrome.permissions.contains(ALL_HTTPS);
   if (Array.isArray(data.fields)) {
-    render(sanitize(data.fields));
+    const fields = afCleanFields(data.fields);
+    // Вышли новые стандартные поля — добавляем те, которых у пользователя ещё нет.
+    if ((Number(settings.defaultsVersion) || 1) < DEFAULTS_VERSION) {
+      const have = new Set(fields.map((f) => f.label.trim().toLowerCase()));
+      for (const d of DEFAULT_FIELDS) {
+        if (!have.has(d.label.toLowerCase())) fields.push({ ...d });
+      }
+      render(fields);
+      save();
+    } else {
+      render(fields);
+    }
   } else {
     render(DEFAULT_FIELDS);
     save();
   }
   renderSites();
+  renderResumes();
+  renderApps();
 })();
