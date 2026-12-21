@@ -1,7 +1,14 @@
-// Распознаёт поля формы по подписи / name / id / placeholder / autocomplete
-// и подставляет значения из настроек расширения.
+// Внедряется в страницу только по действию пользователя (или на сайтах,
+// которые он сам добавил в автозаполнение). Работает в два шага:
+//   scan(defs)  — получает ТОЛЬКО названия и ключевые слова, без значений,
+//                 и сообщает, какие поля нашлись на странице;
+//   fill(values) — получает значения лишь для найденных полей.
+// Так страница никогда не получает данных больше, чем в неё вписывается.
 (() => {
   if (window.__formAutofill) return;
+
+  const MAX_CONTROLS = 400;
+  const MAX_DEFS = 300;
 
   // "firstName", "first_name", "First Name*" -> "first name"
   const norm = (s) =>
@@ -11,23 +18,11 @@
       .replace(/[^\p{L}\p{N}]+/gu, ' ')
       .trim();
 
-  // ---------- подготовка полей из настроек ----------
-
-  function prepare(fields) {
-    const byLabel = new Map(fields.map((f) => [norm(f.label), f]));
-    const resolve = (value) =>
-      String(value || '')
-        .replace(/\{([^}]+)\}/g, (whole, name) => {
-          const ref = byLabel.get(norm(name));
-          return ref ? String(ref.value || '').split('|')[0].trim() : whole;
-        })
-        .replace(/\s+/g, ' ')
-        .trim();
-
-    return fields.map((f) => {
+  function prepare(defs) {
+    return defs.slice(0, MAX_DEFS).map((d) => {
       const pos = [];
       const neg = [];
-      for (const raw of String(f.keywords || '').split(/[,\n]/)) {
+      for (const raw of String((d && d.keywords) || '').split(/[,\n]/)) {
         const k = raw.trim();
         if (!k) continue;
         if (k.startsWith('-')) {
@@ -38,17 +33,13 @@
           if (n) pos.push(n);
         }
       }
-      const labelKey = norm(f.label);
+      const labelKey = norm(d && d.label);
       if (labelKey && !pos.includes(labelKey)) pos.push(labelKey);
-      const values = resolve(f.value)
-        .split('|')
-        .map((v) => v.trim())
-        .filter(Boolean);
-      return { label: f.label, pos, neg, values };
+      return { pos, neg, hasValue: !!(d && d.hasValue) };
     });
   }
 
-  // ---------- сбор признаков поля ----------
+  // ---------- признаки поля ----------
 
   function textOf(node) {
     let s = '';
@@ -66,7 +57,7 @@
   function signals(el) {
     const out = [];
     const add = (text, w) => {
-      const n = norm(text);
+      const n = norm(String(text || '').slice(0, 400));
       if (n && n.length <= 300) out.push({ text: ' ' + n + ' ', w });
     };
 
@@ -86,7 +77,7 @@
     const labelledBy = el.getAttribute('aria-labelledby');
     if (labelledBy) {
       const root = el.getRootNode();
-      for (const id of labelledBy.split(/\s+/)) {
+      for (const id of labelledBy.split(/\s+/).slice(0, 5)) {
         const ref = root.getElementById ? root.getElementById(id) : null;
         if (ref) {
           add(textOf(ref), 3);
@@ -105,8 +96,7 @@
     if (el.type === 'email') add('email', 2);
     if (el.type === 'tel') add('phone', 2);
 
-    // Нет нормальной подписи — берём текст ближайшего контейнера,
-    // в котором это поле единственное.
+    // Нет подписи — берём текст ближайшего контейнера, где это поле единственное.
     if (!hasLabel) {
       let node = el.parentElement;
       for (let i = 0; i < 3 && node; i++, node = node.parentElement) {
@@ -123,11 +113,11 @@
 
   function match(el, prepared) {
     const sig = signals(el);
-    if (!sig.length) return null;
-    let best = null;
+    if (!sig.length) return -1;
+    let best = -1;
     let bestScore = 0;
-    for (const f of prepared) {
-      if (f.neg.some((k) => sig.some((s) => s.text.includes(' ' + k + ' ')))) continue;
+    prepared.forEach((f, i) => {
+      if (f.neg.some((k) => sig.some((s) => s.text.includes(' ' + k + ' ')))) return;
       let score = 0;
       for (const s of sig) {
         for (const k of f.pos) {
@@ -136,30 +126,67 @@
         }
       }
       if (score > bestScore) {
-        best = f;
+        best = i;
         bestScore = score;
       }
-    }
+    });
     return best;
   }
 
-  // ---------- поиск полей ----------
+  // ---------- какие поля вообще можно трогать ----------
 
   const TEXT_TYPES = new Set(['text', 'email', 'tel', 'url', 'search', 'number', 'textarea', 'select-one']);
 
   function collect(root, out = []) {
-    for (const el of root.querySelectorAll('input,textarea,select')) out.push(el);
+    for (const el of root.querySelectorAll('input,textarea,select')) {
+      if (out.length >= MAX_CONTROLS) return out;
+      out.push(el);
+    }
     for (const el of root.querySelectorAll('*')) {
+      if (out.length >= MAX_CONTROLS) return out;
       if (el.shadowRoot) collect(el.shadowRoot, out);
     }
     return out;
   }
 
-  function fillable(el) {
-    if (el.disabled || el.readOnly) return false;
-    if (!TEXT_TYPES.has(el.type)) return false;
-    if (!el.getClientRects().length) return false;
-    return getComputedStyle(el).visibility !== 'hidden';
+  // Защита от сбора данных через невидимые поля: заполняем только то,
+  // что человек реально видит на странице.
+  function visible(el) {
+    if (
+      el.checkVisibility &&
+      !el.checkVisibility({
+        checkOpacity: true,
+        checkVisibilityCSS: true,
+        opacityProperty: true,
+        visibilityProperty: true,
+      })
+    ) {
+      return false;
+    }
+    const r = el.getBoundingClientRect();
+    if (r.width < 12 || r.height < 8) return false;
+    // Вынесено за левый или верхний край документа.
+    if (r.right + window.scrollX <= 0 || r.bottom + window.scrollY <= 0) return false;
+
+    let opacity = 1;
+    for (let n = el; n && n.nodeType === 1; n = n.parentElement || n.getRootNode().host || null) {
+      const cs = getComputedStyle(n);
+      const o = parseFloat(cs.opacity);
+      opacity *= Number.isFinite(o) ? o : 1;
+      if (opacity < 0.2) return false;
+      if (n !== el && cs.overflow !== 'visible') {
+        const box = n.getBoundingClientRect();
+        if (box.width < 4 || box.height < 4) return false; // схлопнутый контейнер-обрезка
+      }
+      if (cs.clipPath && cs.clipPath !== 'none' && /inset\(\s*(50|100)%/.test(cs.clipPath)) return false;
+    }
+    return true;
+  }
+
+  function usable(el) {
+    if (!el.isConnected || el.disabled || el.readOnly) return false;
+    if (!TEXT_TYPES.has(el.type)) return false; // пароли, скрытые поля, файлы и т.п. не трогаем никогда
+    return visible(el);
   }
 
   function isEmpty(el) {
@@ -185,7 +212,6 @@
     return el.value !== '';
   }
 
-  // items: [{ node, texts: [...] }]; values — варианты в порядке приоритета
   function bestOption(items, values) {
     const prepared = items.map((it) => ({ node: it.node, texts: it.texts.map(norm).filter(Boolean) }));
     for (const raw of values) {
@@ -226,8 +252,8 @@
 
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-  // Кастомные выпадающие списки (react-select и т.п.): печатаем текст,
-  // ждём варианты и кликаем подходящий.
+  // Кастомные списки (react-select и т.п.): печатаем текст и кликаем подходящий вариант.
+  // Кликаем только по обычным пунктам списка — не по ссылкам и не по кнопкам отправки.
   async function fillCombo(el, values) {
     el.focus();
     setValue(el, values[0]);
@@ -237,8 +263,14 @@
     while (Date.now() < deadline && !option) {
       await sleep(120);
       const items = [...doc.querySelectorAll('[role="option"]')]
-        .filter((o) => o.getClientRects().length)
-        .map((o) => ({ node: o, texts: [o.textContent] }));
+        .slice(0, 300)
+        .filter(
+          (o) =>
+            o.getClientRects().length &&
+            !o.closest('a[href],button,input,[type=submit]') &&
+            !o.querySelector('a[href],[type=submit]')
+        )
+        .map((o) => ({ node: o, texts: [String(o.textContent).slice(0, 200)] }));
       option = bestOption(items, values);
     }
     if (option) {
@@ -261,64 +293,64 @@
 
   function toast(message) {
     const box = document.createElement('div');
-    box.textContent = message;
+    box.textContent = String(message).slice(0, 300);
     box.style.cssText =
-      'position:fixed;right:16px;bottom:16px;z-index:2147483647;padding:10px 14px;' +
+      'position:fixed;right:16px;bottom:16px;z-index:2147483647;max-width:360px;padding:10px 14px;' +
       'background:#141516;color:#f7f8f8;font:500 13px/1.4 Inter,system-ui,sans-serif;' +
       'border:1px solid #34343a;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.4);pointer-events:none';
     document.documentElement.appendChild(box);
-    setTimeout(() => box.remove(), 2500);
+    setTimeout(() => box.remove(), 3000);
   }
 
-  let running = null;
+  let pending = [];
 
-  async function doRun() {
-    const data = await chrome.storage.local.get(['fields', 'settings']);
-    const settings = data.settings || {};
-    const prepared = prepare(Array.isArray(data.fields) ? data.fields : []);
-    if (!prepared.some((f) => f.values.length)) return 0;
-
-    let filled = 0;
+  // Шаг 1. Возвращает индексы полей из настроек, для которых нашлось место на странице.
+  function scan(defs, opts) {
+    pending = [];
+    if (!Array.isArray(defs)) return [];
+    // Крошечный встроенный фрейм — типичный способ спрятать форму.
+    if (window !== window.top && (window.innerWidth < 200 || window.innerHeight < 100)) return [];
+    const overwrite = !!(opts && opts.overwrite);
+    const prepared = prepare(defs);
+    const need = new Set();
     for (const el of collect(document)) {
-      if (!fillable(el)) continue;
-      if (!settings.overwrite && !isEmpty(el)) continue;
-      const field = match(el, prepared);
-      // Поле с пустым значением тоже «забирает» совпадение — так можно
-      // запретить заполнять что-то лишнее.
-      if (!field || !field.values.length) continue;
+      if (!usable(el)) continue;
+      if (!overwrite && !isEmpty(el)) continue;
+      const index = match(el, prepared);
+      if (index < 0 || !prepared[index].hasValue) continue;
+      pending.push({ el, index });
+      need.add(index);
+    }
+    return [...need];
+  }
+
+  // Шаг 2. values: { индекс: [варианты значения] }.
+  async function fill(values) {
+    const items = pending;
+    pending = [];
+    const done = new Set();
+    let count = 0;
+    for (const { el, index } of items) {
+      const raw = values && values[index];
+      if (!Array.isArray(raw)) continue;
+      const list = raw.map((v) => String(v)).filter(Boolean);
+      if (!list.length || !usable(el)) continue; // страница могла измениться между шагами
       let ok = false;
       try {
-        if (el.tagName === 'SELECT') ok = fillSelect(el, field.values);
-        else if (isCombo(el)) ok = await fillCombo(el, field.values);
-        else ok = fillText(el, field.values[0]);
+        if (el.tagName === 'SELECT') ok = fillSelect(el, list);
+        else if (isCombo(el)) ok = await fillCombo(el, list);
+        else ok = fillText(el, list[0]);
       } catch (e) {
         ok = false;
       }
       if (ok) {
-        filled++;
+        count++;
+        done.add(index);
         flash(el);
       }
     }
-    return filled;
+    return { count, done: [...done] };
   }
 
-  function run() {
-    if (!running) {
-      running = doRun().finally(() => {
-        running = null;
-      });
-    }
-    return running;
-  }
-
-  window.__formAutofill = { run, toast };
-
-  // Автозаполнение при загрузке страницы (включается в настройках).
-  chrome.storage.local.get('settings').then(({ settings }) => {
-    if (!settings || !settings.autoFill) return;
-    setTimeout(async () => {
-      const n = await run();
-      if (n) toast('Form Autofill: заполнено полей — ' + n);
-    }, 1000);
-  });
+  window.__formAutofill = { scan, fill, toast };
 })();

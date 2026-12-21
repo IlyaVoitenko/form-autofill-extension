@@ -25,6 +25,7 @@
 
   --success: #27a644;
   --danger: #eb5757;
+  --warning: #f2c94c;
 
   --r-xs: 4px;
   --r-sm: 6px;
@@ -116,3 +117,34 @@ code, kbd {
   background: var(--surface-2);
   color: var(--ink-muted);
 }
+
+[hidden] { display: none !important; }
+
+/* ---------- переключатель ---------- */
+input[type="checkbox"] {
+  appearance: none;
+  flex: none;
+  width: 32px;
+  height: 18px;
+  margin: 0;
+  border-radius: var(--r-pill);
+  background: var(--hairline-strong);
+  position: relative;
+  cursor: pointer;
+  transition: background-color .15s;
+}
+input[type="checkbox"]::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--ink);
+  transition: transform .15s;
+}
+input[type="checkbox"]:checked { background: var(--primary); }
+input[type="checkbox"]:checked::after { transform: translateX(14px); }
+input[type="checkbox"]:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+
