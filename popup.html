@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <style>
+    :root { color-scheme: light dark; }
+    body { margin: 0; padding: 12px; width: 230px; font: 13px/1.4 system-ui, -apple-system, sans-serif; }
+    button { width: 100%; padding: 8px; border-radius: 6px; font: inherit; cursor: pointer; }
+    #fill { background: #1a7f5a; color: #fff; border: 1px solid #1a7f5a; font-weight: 600; }
+    #fill:disabled { opacity: .6; cursor: default; }
+    #options { margin-top: 6px; background: transparent; border: 1px solid #8884; color: inherit; }
+    #result { min-height: 18px; margin: 8px 0 0; text-align: center; opacity: .8; }
+  </style>
+</head>
+<body>
+  <button id="fill">Заполнить форму</button>
+  <button id="options">Настройки полей</button>
+  <p id="result"></p>
+  <script src="trigger.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
