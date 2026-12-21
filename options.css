@@ -1,90 +1,229 @@
-:root {
-  color-scheme: light dark;
-  --bg: #f6f7f9;
-  --card: #fff;
-  --text: #1f2328;
-  --muted: #656d76;
-  --border: #d0d7de;
-  --accent: #1a7f5a;
+/* ---------- верхняя панель ---------- */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: var(--s-sm);
+  padding: 0 var(--s-lg);
+  background: var(--canvas);
+  border-bottom: 1px solid var(--hairline);
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #16181c;
-    --card: #1f2328;
-    --text: #e6e8eb;
-    --muted: #9aa3ad;
-    --border: #3a4048;
-    --accent: #3fb984;
-  }
-}
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
-}
-main { max-width: 980px; margin: 0 auto; padding: 28px 20px 60px; }
-header { display: flex; align-items: baseline; gap: 14px; }
-h1 { font-size: 22px; margin: 0; }
-h2 { font-size: 15px; margin: 28px 0 10px; }
-#status { color: var(--accent); font-size: 13px; }
-.lead { color: var(--muted); max-width: 70ch; }
+.nav-name { font-weight: 500; }
+.nav-spacer { flex: 1; }
+.nav-hint { color: var(--ink-subtle); font-size: 12px; }
 
+#status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-subtle);
+  font-size: 12px;
+  opacity: 0;
+  transition: opacity .15s;
+}
+#status:not(:empty) { opacity: 1; }
+#status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--success);
+}
+
+/* ---------- страница ---------- */
+main {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: var(--s-xxl) var(--s-lg) 96px;
+}
+
+.eyebrow {
+  margin: 0 0 var(--s-xs);
+  color: var(--ink-subtle);
+  font: 500 13px/1.3 var(--font);
+  letter-spacing: .4px;
+  text-transform: uppercase;
+}
+h1 {
+  margin: 0;
+  font: 600 28px/1.2 var(--font);
+  letter-spacing: -.6px;
+}
+.lead {
+  margin: var(--s-sm) 0 var(--s-xl);
+  max-width: 62ch;
+  color: var(--ink-subtle);
+  font-size: 16px;
+  letter-spacing: -.05px;
+}
+
+/* ---------- карточки ---------- */
+.card {
+  background: var(--surface-1);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-lg);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .03);
+}
+.card + .card { margin-top: var(--s-lg); }
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: var(--s-xs);
+  padding: var(--s-md) var(--s-lg);
+  border-bottom: 1px solid var(--hairline);
+}
+.card-head h2 {
+  margin: 0;
+  font: 500 16px/1.3 var(--font);
+  letter-spacing: -.2px;
+}
+.card-body { padding: var(--s-lg); }
+
+/* ---------- таблица полей ---------- */
 .row {
   display: grid;
-  grid-template-columns: 1.1fr 1.6fr 2.4fr 34px;
-  gap: 8px;
+  grid-template-columns: 1.1fr 1.6fr 2.4fr 32px;
+  gap: var(--s-xs);
   align-items: start;
-  margin-bottom: 8px;
+  padding: var(--s-xs) var(--s-lg);
 }
-.head { color: var(--muted); font-size: 12px; margin-top: 20px; }
+#rows .row + .row { border-top: 1px solid var(--hairline); }
+#rows .row:hover { background: var(--surface-2); }
+.head {
+  padding-top: var(--s-sm);
+  padding-bottom: var(--s-sm);
+  border-bottom: 1px solid var(--hairline);
+  color: var(--ink-tertiary);
+  font: 500 12px/1.4 var(--font);
+  letter-spacing: .4px;
+  text-transform: uppercase;
+}
+.head span { padding-left: 13px; }
 
 input[type="text"], textarea {
   width: 100%;
-  padding: 7px 9px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: var(--card);
-  color: var(--text);
-  font: inherit;
-}
-textarea { resize: vertical; min-height: 34px; height: 34px; font-size: 13px; color: var(--muted); }
-textarea:focus { color: var(--text); height: 84px; }
-input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
-
-button {
   padding: 7px 12px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: var(--card);
-  color: var(--text);
-  font: inherit;
+  border: 1px solid transparent;
+  border-radius: var(--r-md);
+  background: transparent;
+  color: var(--ink);
+  font: 400 14px/1.5 var(--font);
+  transition: background-color .12s, border-color .12s;
+}
+input[type="text"]::placeholder, textarea::placeholder { color: var(--ink-tertiary); }
+.row:hover input[type="text"], .row:hover textarea { border-color: var(--hairline); }
+input[type="text"]:hover, textarea:hover { border-color: var(--hairline-strong) !important; }
+input[type="text"]:focus, textarea:focus {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 0;
+  border-color: var(--primary-focus) !important;
+  background: var(--canvas);
+}
+input[data-key="label"] { font-weight: 500; }
+textarea {
+  display: block;
+  height: 37px;
+  min-height: 37px;
+  resize: none;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--ink-subtle);
+  font-size: 13px;
+  line-height: 21px;
+}
+textarea:focus {
+  height: 96px;
+  overflow: auto;
+  white-space: normal;
+  color: var(--ink);
+}
+
+.del {
+  width: 32px;
+  height: 37px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-md);
+  background: transparent;
+  color: var(--ink-tertiary);
+  font-size: 13px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity .12s, color .12s, background-color .12s;
+}
+.row:hover .del, .del:focus-visible { opacity: 1; }
+.del:hover { color: var(--danger); background: var(--surface-3); }
+.del:focus-visible { outline: 2px solid var(--focus-ring); }
+
+.table-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-xs);
+  padding: var(--s-md) var(--s-lg);
+  border-top: 1px solid var(--hairline);
+}
+.table-foot .spacer { flex: 1; }
+
+/* ---------- переключатели ---------- */
+.setting {
+  display: flex;
+  align-items: center;
+  gap: var(--s-md);
+  padding: var(--s-md) var(--s-lg);
   cursor: pointer;
 }
-button:hover { border-color: var(--muted); }
-button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-button.del { padding: 7px 0; color: var(--muted); }
-button.del:hover { color: #d1242f; border-color: #d1242f; }
+.setting + .setting { border-top: 1px solid var(--hairline); }
+.setting-text { flex: 1; }
+.setting-text small { display: block; color: var(--ink-subtle); font-size: 12px; }
 
-.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-.check { display: flex; gap: 8px; align-items: center; margin: 6px 0; }
-.help ul { padding-left: 20px; color: var(--muted); max-width: 80ch; }
-.help li { margin: 6px 0; }
-.help b { color: var(--text); }
-code, kbd {
-  font: 12px ui-monospace, Menlo, monospace;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  padding: 1px 5px;
+input[type="checkbox"] {
+  appearance: none;
+  flex: none;
+  width: 32px;
+  height: 18px;
+  margin: 0;
+  border-radius: var(--r-pill);
+  background: var(--hairline-strong);
+  position: relative;
+  cursor: pointer;
+  transition: background-color .15s;
 }
+input[type="checkbox"]::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--ink);
+  transition: transform .15s;
+}
+input[type="checkbox"]:checked { background: var(--primary); }
+input[type="checkbox"]:checked::after { transform: translateX(14px); }
+input[type="checkbox"]:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 
-@media (max-width: 720px) {
+/* ---------- справка ---------- */
+.help {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--s-lg) var(--s-xl);
+  margin: 0;
+}
+.help dt { margin-bottom: var(--s-xxs); font-weight: 500; }
+.help dd { margin: 0; color: var(--ink-subtle); }
+
+@media (max-width: 760px) {
+  .nav-hint { display: none; }
   .head { display: none; }
-  .row { grid-template-columns: 1fr 34px; }
-  .row > :nth-child(1) { grid-column: 1; }
+  .row { grid-template-columns: 1fr 32px; }
   .row > :nth-child(2), .row > :nth-child(3) { grid-column: 1; }
   .row > :nth-child(4) { grid-column: 2; grid-row: 1; }
-  .row { padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .del { opacity: 1; }
+  .help { grid-template-columns: 1fr; }
 }

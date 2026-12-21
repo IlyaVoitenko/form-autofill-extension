@@ -10,10 +10,12 @@ fillBtn.addEventListener('click', async () => {
     return;
   }
   fillBtn.disabled = true;
+  resultEl.className = '';
   resultEl.textContent = 'Заполняю…';
   try {
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
     const count = await triggerFill(tab.id);
+    resultEl.className = count ? 'ok' : '';
     resultEl.textContent = count ? 'Заполнено полей: ' + count : 'Подходящих пустых полей нет';
   } catch (e) {
     resultEl.textContent = 'На этой странице расширение не работает';

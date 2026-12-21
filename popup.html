@@ -2,20 +2,34 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
+  <link rel="stylesheet" href="tokens.css">
   <style>
-    :root { color-scheme: light dark; }
-    body { margin: 0; padding: 12px; width: 230px; font: 13px/1.4 system-ui, -apple-system, sans-serif; }
-    button { width: 100%; padding: 8px; border-radius: 6px; font: inherit; cursor: pointer; }
-    #fill { background: #1a7f5a; color: #fff; border: 1px solid #1a7f5a; font-weight: 600; }
-    #fill:disabled { opacity: .6; cursor: default; }
-    #options { margin-top: 6px; background: transparent; border: 1px solid #8884; color: inherit; }
-    #result { min-height: 18px; margin: 8px 0 0; text-align: center; opacity: .8; }
+    body { width: 264px; padding: var(--s-md); }
+    .top { display: flex; align-items: center; gap: var(--s-xs); margin-bottom: var(--s-md); }
+    .top b { font-weight: 500; flex: 1; }
+    .btn { width: 100%; }
+    #fill { padding: 10px 14px; }
+    #options { margin-top: var(--s-xs); }
+    #result {
+      min-height: 17px;
+      margin: var(--s-sm) 0 0;
+      color: var(--ink-subtle);
+      font-size: 12px;
+      line-height: 1.4;
+      text-align: center;
+    }
+    #result.ok { color: var(--success); }
   </style>
 </head>
 <body>
-  <button id="fill">Заполнить форму</button>
-  <button id="options">Настройки полей</button>
-  <p id="result"></p>
+  <div class="top">
+    <span class="mark" aria-hidden="true"></span>
+    <b>Form Autofill</b>
+    <kbd>Alt Shift F</kbd>
+  </div>
+  <button id="fill" class="btn btn-primary">Заполнить форму</button>
+  <button id="options" class="btn">Настройки полей</button>
+  <p id="result" aria-live="polite"></p>
   <script src="trigger.js"></script>
   <script src="popup.js"></script>
 </body>

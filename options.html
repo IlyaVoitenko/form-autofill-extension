@@ -2,63 +2,94 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Form Autofill — настройки</title>
+  <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="options.css">
 </head>
 <body>
-  <main>
-    <header>
-      <h1>Form Autofill</h1>
-      <span id="status" aria-live="polite"></span>
-    </header>
+  <nav class="nav">
+    <span class="mark" aria-hidden="true"></span>
+    <span class="nav-name">Form Autofill</span>
+    <span id="status" aria-live="polite"></span>
+    <span class="nav-spacer"></span>
+    <span class="nav-hint">Заполнить форму <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>F</kbd></span>
+  </nav>
 
+  <main>
+    <p class="eyebrow">Настройки</p>
+    <h1>Ваши данные для форм</h1>
     <p class="lead">
-      Впишите свои значения. Чтобы добавить новое поле, нажмите «Добавить поле», дайте ему название
-      (как оно обычно подписано в формах) и значение. Изменения сохраняются сами.
+      Впишите значения один раз. Новое поле — это название, как оно обычно подписано в формах,
+      и то, что туда подставлять. Изменения сохраняются сами.
     </p>
 
-    <div class="head row">
-      <span>Название</span>
-      <span>Значение</span>
-      <span>Ключевые слова</span>
-      <span></span>
-    </div>
-    <div id="rows"></div>
+    <section class="card">
+      <div class="card-head">
+        <h2>Поля</h2>
+        <span class="badge" id="count"></span>
+      </div>
+      <div class="head row">
+        <span>Название</span>
+        <span>Значение</span>
+        <span>Ключевые слова</span>
+        <span></span>
+      </div>
+      <div id="rows"></div>
+      <div class="table-foot">
+        <button id="add" class="btn btn-primary">Добавить поле</button>
+        <span class="spacer"></span>
+        <button id="export" class="btn">Экспорт</button>
+        <button id="import" class="btn">Импорт</button>
+        <button id="reset" class="btn btn-ghost">Сбросить</button>
+        <input id="file" type="file" accept="application/json,.json" hidden>
+      </div>
+    </section>
 
-    <div class="actions">
-      <button id="add" class="primary">+ Добавить поле</button>
-      <button id="export">Экспорт</button>
-      <button id="import">Импорт</button>
-      <button id="reset">Сбросить к стандартным</button>
-      <input id="file" type="file" accept="application/json,.json" hidden>
-    </div>
-
-    <section>
-      <h2>Поведение</h2>
-      <label class="check">
+    <section class="card">
+      <div class="card-head"><h2>Поведение</h2></div>
+      <label class="setting">
+        <span class="setting-text">
+          Перезаписывать заполненные поля
+          <small>По умолчанию расширение трогает только пустые поля.</small>
+        </span>
         <input type="checkbox" id="overwrite">
-        Перезаписывать поля, в которых уже что-то есть
       </label>
-      <label class="check">
+      <label class="setting">
+        <span class="setting-text">
+          Заполнять при загрузке страницы
+          <small>Без нажатия кнопки и горячей клавиши.</small>
+        </span>
         <input type="checkbox" id="autoFill">
-        Заполнять автоматически при загрузке страницы (без нажатия)
       </label>
     </section>
 
-    <section class="help">
-      <h2>Как это работает</h2>
-      <ul>
-        <li><b>Ключевые слова</b> — через запятую. Расширение ищет их в подписи поля, placeholder,
-          атрибутах <code>name</code>, <code>id</code>, <code>autocomplete</code>. Название поля тоже
-          считается ключевым словом. Побеждает самое длинное совпадение.</li>
-        <li><b>Минус-слова</b>: <code>-company</code> означает «если в подписи есть company — это не моё поле».</li>
-        <li><b>Варианты значения</b> через <code>|</code>: <code>Ukraine | UA | Україна</code>. В текстовое
-          поле пойдёт первый вариант, в выпадающем списке ищется любой из них.</li>
-        <li><b>Ссылки на другие поля</b>: <code>{First name} {Last name}</code>.</li>
-        <li>Поле с пустым значением ничего не заполняет.</li>
-        <li>Запуск: кнопка расширения → «Заполнить», либо <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd>
-          (на Mac <kbd>⌥</kbd>+<kbd>⇧</kbd>+<kbd>F</kbd>).</li>
-      </ul>
+    <section class="card">
+      <div class="card-head"><h2>Как это работает</h2></div>
+      <div class="card-body">
+        <dl class="help">
+          <div>
+            <dt>Ключевые слова</dt>
+            <dd>Через запятую. Ищутся в подписи поля, placeholder и атрибутах <code>name</code>,
+              <code>id</code>, <code>autocomplete</code>. Название поля тоже считается. Побеждает самое
+              длинное совпадение.</dd>
+          </div>
+          <div>
+            <dt>Минус-слова</dt>
+            <dd><code>-company</code> значит: если в подписи есть company, это не моё поле.</dd>
+          </div>
+          <div>
+            <dt>Варианты значения</dt>
+            <dd><code>Ukraine | UA | Україна</code> — в текстовое поле пойдёт первый вариант,
+              в выпадающем списке ищется любой.</dd>
+          </div>
+          <div>
+            <dt>Ссылки на другие поля</dt>
+            <dd><code>{First name} {Last name}</code> подставит значения этих полей.
+              Поле с пустым значением ничего не заполняет.</dd>
+          </div>
+        </dl>
+      </div>
     </section>
   </main>
 

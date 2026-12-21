@@ -253,7 +253,7 @@
 
   function flash(el) {
     const prev = el.style.outline;
-    el.style.outline = '2px solid #22a06b';
+    el.style.outline = '2px solid #5e6ad2';
     setTimeout(() => {
       el.style.outline = prev;
     }, 1500);
@@ -264,8 +264,8 @@
     box.textContent = message;
     box.style.cssText =
       'position:fixed;right:16px;bottom:16px;z-index:2147483647;padding:10px 14px;' +
-      'background:#1f2328;color:#fff;font:13px/1.4 system-ui,sans-serif;border-radius:8px;' +
-      'box-shadow:0 4px 16px rgba(0,0,0,.3);pointer-events:none';
+      'background:#141516;color:#f7f8f8;font:500 13px/1.4 Inter,system-ui,sans-serif;' +
+      'border:1px solid #34343a;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.4);pointer-events:none';
     document.documentElement.appendChild(box);
     setTimeout(() => box.remove(), 2500);
   }

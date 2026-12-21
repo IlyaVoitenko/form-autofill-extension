@@ -3,6 +3,13 @@ const statusEl = document.getElementById('status');
 const overwriteEl = document.getElementById('overwrite');
 const autoFillEl = document.getElementById('autoFill');
 const fileEl = document.getElementById('file');
+const countEl = document.getElementById('count');
+
+function updateCount() {
+  const fields = readFields();
+  const filled = fields.filter((f) => f.value).length;
+  countEl.textContent = filled + ' из ' + fields.length + ' заполнено';
+}
 
 function addRow(field = { label: '', value: '', keywords: '' }) {
   const row = document.createElement('div');
@@ -31,6 +38,7 @@ function addRow(field = { label: '', value: '', keywords: '' }) {
   del.title = 'Удалить поле';
   del.addEventListener('click', () => {
     row.remove();
+    updateCount();
     save();
   });
 
@@ -52,6 +60,7 @@ function readFields() {
 function render(fields) {
   rowsEl.textContent = '';
   for (const f of fields) addRow(f);
+  updateCount();
 }
 
 let statusTimer;
@@ -82,10 +91,14 @@ function sanitize(list) {
     }));
 }
 
-document.addEventListener('input', scheduleSave);
+document.addEventListener('input', () => {
+  updateCount();
+  scheduleSave();
+});
 
 document.getElementById('add').addEventListener('click', () => {
   addRow().querySelector('input').focus();
+  updateCount();
 });
 
 document.getElementById('reset').addEventListener('click', () => {
