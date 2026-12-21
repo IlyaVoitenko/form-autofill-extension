@@ -85,20 +85,97 @@ async function afAttachResume(tabId, resumeId) {
   return r && r.result === true ? record.title : null;
 }
 
+// ---------- поля, оставшиеся пустыми ----------
+
+const AF_MAX_MISSING = 8;
+const afKey = (s) =>
+  String(s || '')
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim();
+
+// Список приходит со страницы, то есть от недоверенного кода: проверяем каждое свойство.
+function afCleanMissing(frameId, list) {
+  if (!Array.isArray(list)) return [];
+  const out = [];
+  for (const m of list.slice(0, AF_MAX_MISSING)) {
+    if (!m || typeof m !== 'object' || !Number.isInteger(m.id) || m.id < 0) continue;
+    const label = String(m.label || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+    if (!label) continue;
+    out.push({
+      frameId,
+      id: m.id,
+      index: Number.isInteger(m.index) && m.index >= 0 ? m.index : null,
+      label,
+      keywords: (Array.isArray(m.keywords) ? m.keywords : [])
+        .slice(0, 4)
+        .map((k) => afKey(k).slice(0, 40))
+        .filter((k) => k.length >= 3),
+    });
+  }
+  return out;
+}
+
+// Ключевые слова для нового поля. Слова, по которым уже находится другое поле,
+// отбрасываем: иначе новое поле перехватывало бы чужие формы.
+function afNewKeywords(keywords, label, fields) {
+  const taken = new Set();
+  for (const f of fields) {
+    taken.add(afKey(f.label));
+    for (const k of String(f.keywords || '').split(/[,\n]/)) taken.add(afKey(k.replace(/^\s*-/, '')));
+  }
+  const own = afKey(label);
+  return [...new Set((Array.isArray(keywords) ? keywords : []).map(afKey))].filter((k) => k && k !== own && !taken.has(k));
+}
+
+// Запоминает значение, вписанное в окне расширения: в существующее поле с таким
+// названием либо в новое. Возвращает обновлённый список и номер поля в нём.
+async function afRemember(item, value) {
+  const text = String(value || '').trim().slice(0, AF_MAX_LEN);
+  if (!text) throw new Error('впишите значение');
+  const label = String((item && item.label) || '').trim().slice(0, 200);
+  if (!label) throw new Error('у поля нет названия');
+  const data = await chrome.storage.local.get('fields');
+  const fields = afCleanFields(Array.isArray(data.fields) ? data.fields : []);
+  const same = (f) => f.label.trim().toLowerCase() === label.toLowerCase();
+  let index = Number.isInteger(item.index) && fields[item.index] && same(fields[item.index]) ? item.index : fields.findIndex(same);
+  if (index >= 0) {
+    fields[index].value = text;
+  } else {
+    if (fields.length >= AF_MAX_FIELDS) throw new Error('слишком много полей');
+    fields.push({ label, value: text, keywords: afNewKeywords(item.keywords, label, fields).join(', ') });
+    index = fields.length - 1;
+  }
+  await chrome.storage.local.set({ fields });
+  return { fields, index };
+}
+
+// Вписывает только что сохранённое значение в поле на странице.
+async function afFillMissing(tabId, item, values) {
+  const [r] = await chrome.scripting.executeScript({
+    target: { tabId, frameIds: [item.frameId] },
+    func: (id, v) => (window.__formAutofill ? window.__formAutofill.fillMissing(id, v) : false),
+    args: [item.id, values],
+  });
+  return !!(r && r.result === true);
+}
+
 // opts.resumeId: id резюме, '' — не прикреплять; не задан — берётся выбранное в попапе.
+// opts.missing: вернуть ещё и список полей, оставшихся пустыми (нужен только окну расширения).
 async function triggerFill(tabId, opts) {
   const { fields, settings, defs } = await afLoad();
   const resumeId = opts && typeof opts.resumeId === 'string' ? opts.resumeId : settings.resumeId || '';
+  const wantMissing = !!(opts && opts.missing);
   const hasValues = defs.some((d) => d.hasValue);
-  const empty = { count: 0, labels: [], resume: null };
-  if (!hasValues && !resumeId) return empty;
+  const empty = { count: 0, labels: [], resume: null, missing: [] };
+  if (!hasValues && !resumeId && !wantMissing) return empty;
 
   const target = { tabId, allFrames: true };
   await chrome.scripting.executeScript({ target, files: ['content.js'] });
 
   let count = 0;
   const filled = new Set();
-  if (hasValues) {
+  if (hasValues || wantMissing) {
     const scans = await chrome.scripting.executeScript({
       target,
       func: (d, o) => (window.__formAutofill ? window.__formAutofill.scan(d, o) : []),
@@ -122,6 +199,20 @@ async function triggerFill(tabId, opts) {
     }
   }
 
+  let missing = [];
+  if (wantMissing) {
+    try {
+      const found = await chrome.scripting.executeScript({
+        target,
+        func: () => (window.__formAutofill ? window.__formAutofill.unfilled() : []),
+      });
+      for (const f of found.sort((a, b) => a.frameId - b.frameId)) missing.push(...afCleanMissing(f.frameId, f.result));
+      missing = missing.slice(0, AF_MAX_MISSING);
+    } catch (e) {
+      missing = [];
+    }
+  }
+
   let resume = null;
   if (resumeId) {
     try {
@@ -131,7 +222,7 @@ async function triggerFill(tabId, opts) {
     }
   }
   const labels = [...filled].map((i) => (fields[i] ? String(fields[i].label || '') : '')).filter(Boolean);
-  return { count, labels, resume };
+  return { count, labels, resume, missing };
 }
 
 function afResultText(result) {

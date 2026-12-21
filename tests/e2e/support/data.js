@@ -24,6 +24,7 @@ export const SITE = {
   combobox: 'https://jobs.test/combobox.html',
   dropdowns: 'https://jobs.test/dropdowns.html',
   events: 'https://jobs.test/events.html',
+  extra: 'https://jobs.test/extra.html',
   frames: 'https://jobs.test/frames.html',
   plain: 'https://jobs.test/plain.html',
   shadow: 'https://jobs.test/shadow.html',

@@ -7,6 +7,8 @@ const autoRow = $('autoRow');
 const autoEl = $('auto');
 const resumeRow = $('resumeRow');
 const resumeEl = $('resume');
+const missingEl = $('missing');
+const missingList = $('missingList');
 
 let tab = null;
 let host = null;
@@ -23,18 +25,69 @@ function resumeTitle() {
 
 $('options').addEventListener('click', () => chrome.runtime.openOptionsPage());
 
+// ---------- поля, оставшиеся пустыми ----------
+
+async function remember(item, input, row) {
+  const button = row.querySelector('button');
+  button.disabled = true;
+  try {
+    const { fields, index } = await afRemember(item, input.value);
+    const filled = await afFillMissing(tab.id, item, afValues(fields[index], fields)).catch(() => false);
+    const { settings } = await afLoad();
+    if (settings.sync) await afSyncPush(fields).catch(() => {});
+    row.textContent = '';
+    row.className = 'done';
+    row.append('✓ ' + item.label);
+    say('Поле «' + item.label + '» сохранено' + (filled ? ' и заполнено' : ''), true);
+    if (!missingList.querySelector('li:not(.done)')) missingEl.querySelector('.hint').hidden = true;
+  } catch (e) {
+    say('Не удалось сохранить: ' + e.message);
+    button.disabled = false;
+  }
+}
+
+function renderMissing(list) {
+  missingList.textContent = '';
+  missingEl.querySelector('.hint').hidden = false;
+  for (const item of list) {
+    const row = document.createElement('li');
+    const label = document.createElement('label');
+    const name = document.createElement('span');
+    name.textContent = item.label; // подпись пришла со страницы — только как текст
+    name.title = item.label;
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.maxLength = AF_MAX_LEN;
+    input.placeholder = 'Значение';
+    label.append(name, input);
+    const button = document.createElement('button');
+    button.className = 'btn';
+    button.textContent = 'Сохранить';
+    button.setAttribute('aria-label', 'Сохранить «' + item.label + '»');
+    button.addEventListener('click', () => remember(item, input, row));
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') remember(item, input, row);
+    });
+    row.append(label, button);
+    missingList.append(row);
+  }
+  missingEl.hidden = !list.length;
+}
+
 fillBtn.addEventListener('click', async () => {
   const { defs } = await afLoad();
-  if (!defs.some((d) => d.hasValue) && !resumeEl.value) {
-    say('Сначала впишите значения в настройках');
-    return;
-  }
+  const hasValues = defs.some((d) => d.hasValue);
   fillBtn.disabled = true;
   say('Заполняю…');
   try {
-    const text = afResultText(await triggerFill(tab.id, { resumeId: resumeEl.value }));
-    say(text ? text[0].toUpperCase() + text.slice(1) : 'Подходящих пустых полей нет', !!text);
+    const result = await triggerFill(tab.id, { resumeId: resumeEl.value, missing: true });
+    const text = afResultText(result);
+    renderMissing(result.missing);
+    if (text) say(text[0].toUpperCase() + text.slice(1), true);
+    else if (hasValues) say('Подходящих пустых полей нет');
+    else say(result.missing.length ? 'Значений пока нет — впишите их ниже или в настройках' : 'Сначала впишите значения в настройках');
   } catch (e) {
+    renderMissing([]);
     say('На этой странице расширение не работает');
   }
   fillBtn.disabled = false;

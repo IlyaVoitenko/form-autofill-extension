@@ -18,4 +18,21 @@ export class PopupPage {
   async fill() {
     await this.fillButton.click();
   }
+
+  // ---------- поля, оставшиеся пустыми ----------
+
+  get missingSection() {
+    return this.page.getByRole('heading', { name: 'Остались пустыми' });
+  }
+
+  /** Подписи полей, которые окно предлагает запомнить. */
+  get missingLabels() {
+    return this.page.locator('#missingList li label span');
+  }
+
+  /** Вписывает значение для поля из списка и сохраняет его. */
+  async remember(label, value) {
+    await this.page.locator('#missingList').getByLabel(label, { exact: true }).fill(value);
+    await this.page.getByRole('button', { name: `Сохранить «${label}»` }).click();
+  }
 }

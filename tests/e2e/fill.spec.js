@@ -137,6 +137,9 @@ test.describe('Распознавание подписей', () => {
     ['Name on card', null],
     ['How did you hear about us? LinkedIn', null],
     ['Favourite colour', null],
+    // длинный вопрос: одиночное слово из него — не повод подставлять поле
+    ['Please tell us why you would like to join our company and what attracts you here', null],
+    ['Are you legally authorized to work in the country where this position is located?', 'Work authorization'],
   ];
 
   test('каждая подпись приводит к своему полю', async ({ extension, page }) => {
@@ -187,9 +190,9 @@ test.describe('Значения', () => {
     await expect(page.getByLabel('Video editor you use')).toHaveValue('');
   });
 
-  test('без значений в настройках просит сначала их вписать', async ({ extension, page }) => {
+  test('без значений в настройках на странице без формы просит сначала их вписать', async ({ extension, page }) => {
     await extension.setProfile({ 'Full name': '' });
-    await page.goto(SITE.application);
+    await page.goto(SITE.plain);
     const popup = await extension.openPopup(page);
 
     await popup.fill();

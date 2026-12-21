@@ -9,6 +9,7 @@
 
   const MAX_CONTROLS = 400;
   const MAX_DEFS = 300;
+  const MAX_MISSING = 8;
 
   // "firstName", "first_name", "First Name*" -> "first name"
   const norm = (s) =>
@@ -90,25 +91,60 @@
     add(el.getAttribute('name'), 2);
     add(el.id, 2);
     add(el.getAttribute('title'), 1);
-    for (const attr of ['data-testid', 'data-test', 'data-qa', 'data-automation-id', 'data-field']) {
-      add(el.getAttribute(attr), 1);
-    }
+    for (const attr of DATA_ATTRS) add(el.getAttribute(attr), 1);
     if (el.type === 'email') add('email', 2);
     if (el.type === 'tel') add('phone', 2);
 
-    // Нет подписи — берём текст ближайшего контейнера, где это поле единственное.
-    if (!hasLabel) {
-      let node = el.parentElement;
-      for (let i = 0; i < 3 && node; i++, node = node.parentElement) {
-        if (node.querySelectorAll('input:not([type=hidden]),textarea,select').length > 1) break;
-        const text = textOf(node).trim();
-        if (text && text.length <= 100) {
-          add(text, 2);
-          break;
-        }
-      }
-    }
+    if (!hasLabel) add(nearbyText(el), 2);
     return out;
+  }
+
+  // Нет подписи — берём текст ближайшего контейнера, где это поле единственное.
+  function nearbyText(el) {
+    let node = el.parentElement;
+    for (let i = 0; i < 3 && node; i++, node = node.parentElement) {
+      if (node.querySelectorAll('input:not([type=hidden]),textarea,select').length > 1) break;
+      const text = textOf(node).trim();
+      if (text && text.length <= 100) return text;
+    }
+    return '';
+  }
+
+  const DATA_ATTRS = ['data-testid', 'data-test', 'data-qa', 'data-automation-id', 'data-field'];
+  // Технические имена, которые ничего не говорят о смысле поля.
+  const NOISE = new Set(['input', 'field', 'text', 'value', 'form', 'question', 'answer', 'data', 'custom', 'item', 'control', 'element', 'name', 'id']);
+
+  // Описание поля, которого нет в настройках: подпись, как её видит человек,
+  // и технические имена — они станут ключевыми словами нового поля.
+  function describe(el) {
+    const tidy = (t) =>
+      String(t || '')
+        .replace(/\s+/g, ' ')
+        .replace(/[\s*:]+$/, '')
+        .trim();
+    const texts = [];
+    for (const label of el.labels || []) texts.push(textOf(label));
+    texts.push(el.getAttribute('aria-label'));
+    const labelledBy = el.getAttribute('aria-labelledby');
+    if (labelledBy) {
+      const root = el.getRootNode();
+      const ref = root.getElementById ? root.getElementById(labelledBy.split(/\s+/)[0]) : null;
+      if (ref) texts.push(textOf(ref));
+    }
+    texts.push(el.getAttribute('placeholder'), nearbyText(el));
+    const label = texts.map(tidy).find((t) => t.length >= 2 && t.length <= 80);
+    if (!label) return null;
+
+    const own = norm(label);
+    const keywords = [];
+    for (const raw of [el.getAttribute('name'), el.id, ...DATA_ATTRS.map((a) => el.getAttribute(a))]) {
+      const k = norm(raw);
+      // Только осмысленные слова: без цифр и случайных идентификаторов вроде field_4821.
+      if (k.length < 3 || k.length > 40 || !/^[\p{L} ]+$/u.test(k)) continue;
+      if (k === own || keywords.includes(k) || k.split(' ').every((w) => NOISE.has(w))) continue;
+      keywords.push(k);
+    }
+    return { label, keywords: keywords.slice(0, 4) };
   }
 
   function match(el, prepared) {
@@ -120,7 +156,11 @@
       if (f.neg.some((k) => sig.some((s) => s.text.includes(' ' + k + ' ')))) return;
       let score = 0;
       for (const s of sig) {
+        // В длинной подписи-вопросе («Why do you want to join our company?») одиночное
+        // слово ничего не значит — там учитываются только ключевые фразы из двух и более слов.
+        const question = s.text.length > 60;
         for (const k of f.pos) {
+          if (question && !k.includes(' ')) continue;
           if (s.text.includes(' ' + k + ' ')) score = Math.max(score, s.w * 100 + k.length);
           else if (k.length >= 5 && s.text.includes(k)) score = Math.max(score, s.w * 40 + k.length);
         }
@@ -303,25 +343,67 @@
   }
 
   let pending = [];
+  // Видимые пустые поля, для которых значения не нашлось: либо поля нет в настройках
+  // (index === null), либо оно есть, но пустое.
+  let missing = [];
 
   // Шаг 1. Возвращает индексы полей из настроек, для которых нашлось место на странице.
   function scan(defs, opts) {
     pending = [];
+    missing = [];
     if (!Array.isArray(defs)) return [];
     // Крошечный встроенный фрейм — типичный способ спрятать форму.
     if (window !== window.top && (window.innerWidth < 200 || window.innerHeight < 100)) return [];
     const overwrite = !!(opts && opts.overwrite);
     const prepared = prepare(defs);
     const need = new Set();
+    const seen = new Set();
     for (const el of collect(document)) {
       if (!usable(el)) continue;
       if (!overwrite && !isEmpty(el)) continue;
       const index = match(el, prepared);
-      if (index < 0 || !prepared[index].hasValue) continue;
-      pending.push({ el, index });
-      need.add(index);
+      if (index >= 0 && prepared[index].hasValue) {
+        pending.push({ el, index });
+        need.add(index);
+        continue;
+      }
+      if (missing.length >= MAX_MISSING || !isEmpty(el) || el.type === 'search') continue;
+      const info = index >= 0 ? { label: String((defs[index] && defs[index].label) || ''), keywords: [] } : describe(el);
+      if (!info || !info.label) continue;
+      const key = index >= 0 ? index : norm(info.label);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      missing.push({ el, index: index >= 0 ? index : null, label: info.label, keywords: info.keywords });
     }
     return [...need];
+  }
+
+  // Что осталось пустым после заполнения. Значений здесь нет — только подписи полей.
+  function unfilled() {
+    return missing
+      .map((m, id) => (usable(m.el) && isEmpty(m.el) ? { id, index: m.index, label: m.label, keywords: m.keywords } : null))
+      .filter(Boolean);
+  }
+
+  async function fillOne(el, list) {
+    if (el.tagName === 'SELECT') return fillSelect(el, list);
+    if (isCombo(el)) return fillCombo(el, list);
+    return fillText(el, list[0]);
+  }
+
+  // Заполняет одно поле из списка unfilled() значением, которое пользователь только что вписал.
+  async function fillMissing(id, values) {
+    const item = Number.isInteger(id) ? missing[id] : null;
+    if (!item || !Array.isArray(values)) return false;
+    const list = values.map((v) => String(v)).filter(Boolean);
+    if (!list.length || !usable(item.el) || !isEmpty(item.el)) return false;
+    try {
+      const ok = await fillOne(item.el, list);
+      if (ok) flash(item.el);
+      return ok;
+    } catch (e) {
+      return false;
+    }
   }
 
   // Шаг 2. values: { индекс: [варианты значения] }.
@@ -337,9 +419,7 @@
       if (!list.length || !usable(el)) continue; // страница могла измениться между шагами
       let ok = false;
       try {
-        if (el.tagName === 'SELECT') ok = fillSelect(el, list);
-        else if (isCombo(el)) ok = await fillCombo(el, list);
-        else ok = fillText(el, list[0]);
+        ok = await fillOne(el, list);
       } catch (e) {
         ok = false;
       }
@@ -392,5 +472,5 @@
     return el.files.length === 1;
   }
 
-  window.__formAutofill = { scan, fill, toast, findResume, attach };
+  window.__formAutofill = { scan, fill, unfilled, fillMissing, toast, findResume, attach };
 })();

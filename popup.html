@@ -26,8 +26,14 @@
     <button id="options" class="btn">Настройки</button>
   </div>
   <p id="result" aria-live="polite"></p>
+  <section id="missing" hidden>
+    <h2>Остались пустыми</h2>
+    <p class="hint">Впишите значение — поле заполнится и запомнится на будущее.</p>
+    <ul id="missingList"></ul>
+  </section>
   <script src="resumes.js"></script>
   <script src="trigger.js"></script>
+  <script src="sync.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>

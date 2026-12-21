@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Application with extra questions</title>
+<!-- Анкета с вопросами, которых нет в стандартном наборе полей. -->
+<style>label { display: block; margin: 8px 0; }</style>
+<form>
+  <label>First name <input id="first"></label>
+
+  <!-- есть в настройках, но у пользователя пока без значения -->
+  <label>Phone <input name="phone"></label>
+
+  <!-- нет в настройках; name осмысленный — станет ключевым словом -->
+  <label>Gender <input name="genderIdentity"></label>
+
+  <!-- нет в настройках; технические имена случайные — в ключевые слова не годятся -->
+  <label>Date of birth * <input name="field_4821" id="q17"></label>
+
+  <!-- нет в настройках; выпадающий список -->
+  <label>Preferred pronouns:
+    <select name="pronouns">
+      <option value="">Select…</option>
+      <option value="she">She/her</option>
+      <option value="they">They/them</option>
+    </select>
+  </label>
+
+  <!-- то, что предлагать нельзя -->
+  <label>Password <input type="password" name="password"></label>
+  <label>Search jobs <input type="search" name="q"></label>
+  <label>Secret question <input name="secretQuestion" style="opacity: 0"></label>
+  <label>Already answered <input name="answered" value="yes"></label>
+  <label>Please describe in detail why you would like to join our company and what makes you a good fit for this role <textarea name="motivation"></textarea></label>
+</form>

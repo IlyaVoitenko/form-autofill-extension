@@ -13,6 +13,7 @@ The field list is editable: add any field of your own and the extension finds it
 - Recognizes fields by label, placeholder and the `name`, `id` and `autocomplete` attributes.
 - Works with text fields, dropdowns and custom dropdowns (react-select and similar).
 - Your own fields, synonyms and negative keywords, with no code changes.
+- Fields the extension did not recognize are listed in the popup: type a value and the field is saved for next time, with no keywords to think up.
 - Runs from a button, a keyboard shortcut, or automatically on sites you choose.
 - Attaches a resume: keep several files and pick the right one for each vacancy.
 - Application tracker: where you applied, when, with which resume and at what stage.
@@ -40,6 +41,10 @@ To update, replace the files in the folder and press the reload button on the ex
 3. Click the extension icon → **Заполнить форму** (Fill form), or press `Alt+Shift+F` (`⌥⇧F` on a Mac).
 
 Filled fields are highlighted, and the extension lists which fields it filled. Fields that already contain something are left alone by default.
+
+### Fields left empty
+
+After filling, the popup lists the visible fields that stayed empty under **Остались пустыми** (Left empty): both fields missing from your settings and fields that have no value yet. Type a value next to one and press **Сохранить** (Save). The field on the page is filled right away, and the extension remembers it: the name is taken from the label in the form, and keywords from the field's technical names, so you do not have to write them yourself. Passwords, search boxes, hidden fields and long open questions are not offered.
 
 ### Resumes
 
