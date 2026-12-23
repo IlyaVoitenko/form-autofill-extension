@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
   "name": "Form Autofill",
-  "version": "1.5.0",
-  "description": "Заполняет типовые поля форм (имя, email, телефон, страна, ссылки) вашими значениями. Данные хранятся только локально.",
+  "version": "1.6.0",
+  "description": "__MSG_ext_description__",
+  "default_locale": "en",
   "minimum_chrome_version": "111",
   "icons": {
     "16": "icons/icon16.png",
@@ -19,7 +20,7 @@
     "https://*/*"
   ],
   "content_security_policy": {
-    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
   },
   "action": {
     "default_title": "Form Autofill",
@@ -44,7 +45,7 @@
         "default": "Alt+Shift+F",
         "mac": "Alt+Shift+F"
       },
-      "description": "Заполнить форму на текущей странице"
+      "description": "__MSG_cmd_fill__"
     }
   }
 }

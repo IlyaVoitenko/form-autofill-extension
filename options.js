@@ -5,6 +5,7 @@ const overwriteEl = $('overwrite');
 const syncEl = $('sync');
 const autoLogEl = $('autoLog');
 const vacancyEl = $('vacancy');
+const langEl = $('lang');
 const framesEl = $('frames');
 const sitesEl = $('sites');
 const fileEl = $('file');
@@ -36,7 +37,7 @@ function delButton(title, onClick) {
 function updateCount() {
   const fields = readFields();
   const filled = fields.filter((f) => f.value).length;
-  countEl.textContent = filled + ' из ' + fields.length + ' заполнено';
+  countEl.textContent = afT('count_filled', filled, fields.length);
 }
 
 function addRow(field = { label: '', value: '', keywords: '' }) {
@@ -46,24 +47,24 @@ function addRow(field = { label: '', value: '', keywords: '' }) {
   const label = document.createElement('input');
   label.type = 'text';
   label.maxLength = 200;
-  label.placeholder = 'Напр. Salary expectations';
+  label.placeholder = afT('ph_label');
   label.value = field.label || '';
   label.dataset.key = 'label';
 
   const value = document.createElement('input');
   value.type = 'text';
   value.maxLength = AF_MAX_LEN;
-  value.placeholder = 'Ваше значение';
+  value.placeholder = afT('ph_value');
   value.value = field.value || '';
   value.dataset.key = 'value';
 
   const keywords = document.createElement('textarea');
   keywords.maxLength = AF_MAX_LEN;
-  keywords.placeholder = 'Необязательно: синонимы через запятую, -минус-слова';
+  keywords.placeholder = afT('ph_keywords');
   keywords.value = field.keywords || '';
   keywords.dataset.key = 'keywords';
 
-  const del = delButton('Удалить поле', () => {
+  const del = delButton(afT('del_field'), () => {
     row.remove();
     updateCount();
     save();
@@ -97,9 +98,9 @@ function schedulePush() {
   pushTimer = setTimeout(async () => {
     try {
       await afSyncPush(readFields());
-      flashStatus('Синхронизировано');
+      flashStatus(afT('synced'));
     } catch (e) {
-      flashStatus('Не синхронизировано: ' + e.message);
+      flashStatus(afT('sync_failed', e.message));
     }
   }, 3000);
 }
@@ -116,10 +117,11 @@ async function save() {
       overwrite: overwriteEl.checked,
       sync: syncEl.checked,
       autoLog: autoLogEl.checked,
+      lang: langEl.value,
       defaultsVersion: DEFAULTS_VERSION,
     },
   });
-  flashStatus('Сохранено');
+  flashStatus(afT('saved'));
   if (syncEl.checked) schedulePush();
 }
 
@@ -132,7 +134,7 @@ function scheduleSave() {
 // ---------- резюме ----------
 
 function formatSize(bytes) {
-  return bytes >= 1024 * 1024 ? (bytes / 1024 / 1024).toFixed(1) + ' МБ' : Math.max(1, Math.round(bytes / 1024)) + ' КБ';
+  return bytes >= 1024 * 1024 ? afT('size_mb', (bytes / 1024 / 1024).toFixed(1)) : afT('size_kb', Math.max(1, Math.round(bytes / 1024)));
 }
 
 async function renderResumes() {
@@ -142,7 +144,7 @@ async function renderResumes() {
   if (!list.length) {
     const li = document.createElement('li');
     li.className = 'empty-row';
-    li.textContent = 'Пока нет файлов. Добавьте резюме — по одному под каждый тип вакансий.';
+    li.textContent = afT('no_resumes');
     resumeListEl.append(li);
     return;
   }
@@ -152,16 +154,16 @@ async function renderResumes() {
     title.type = 'text';
     title.maxLength = 100;
     title.value = r.title;
-    title.title = 'Название, под которым резюме видно в окне расширения';
+    title.title = afT('resume_title_hint');
     title.addEventListener('change', async () => {
       await afResumes.rename(r.id, title.value);
-      flashStatus('Сохранено');
+      flashStatus(afT('saved'));
     });
     const meta = document.createElement('span');
     meta.className = 'meta';
     meta.textContent = r.name + ' · ' + formatSize(r.size);
-    const del = delButton('Удалить резюме', async () => {
-      if (!confirm('Удалить «' + r.title + '»?')) return;
+    const del = delButton(afT('del_resume'), async () => {
+      if (!confirm(afT('confirm_delete', r.title))) return;
       await afResumes.remove(r.id);
       renderResumes();
     });
@@ -179,7 +181,7 @@ resumeFileEl.addEventListener('change', async () => {
     await afResumes.add(file);
     renderResumes();
   } catch (e) {
-    alert('Не удалось добавить файл: ' + e.message);
+    alert(afT('add_file_failed', e.message));
   }
 });
 
@@ -192,7 +194,7 @@ async function renderApps() {
   if (!apps.length) {
     const empty = document.createElement('div');
     empty.className = 'empty-row';
-    empty.textContent = 'Пока пусто.';
+    empty.textContent = afT('empty');
     appRowsEl.append(empty);
     return;
   }
@@ -202,7 +204,7 @@ async function renderApps() {
 
     const date = document.createElement('span');
     date.className = 'app-date';
-    date.textContent = new Date(app.ts).toLocaleDateString('ru-RU');
+    date.textContent = new Date(app.ts).toLocaleDateString(afLocale());
 
     const title = document.createElement('span');
     title.className = 'app-title';
@@ -217,8 +219,8 @@ async function renderApps() {
     if (app.description) {
       const more = document.createElement('button');
       more.className = 'more';
-      more.textContent = 'Описание';
-      more.title = 'Показать сохранённый текст вакансии';
+      more.textContent = afT('description');
+      more.title = afT('description_hint');
       more.addEventListener('click', () => showVacancy(app));
       title.append(more);
     }
@@ -228,10 +230,10 @@ async function renderApps() {
     resume.textContent = app.resume || '—';
 
     const status = document.createElement('select');
-    for (const [value, text] of Object.entries(AF_STATUSES)) {
+    for (const [value, key] of Object.entries(AF_STATUSES)) {
       const option = document.createElement('option');
       option.value = value;
-      option.textContent = text;
+      option.textContent = afT(key);
       status.append(option);
     }
     status.value = app.status;
@@ -242,7 +244,7 @@ async function renderApps() {
       await chrome.storage.local.set({ apps: list });
     });
 
-    const del = delButton('Удалить отклик', async () => {
+    const del = delButton(afT('del_app'), async () => {
       await chrome.storage.local.set({ apps: (await afApps()).filter((a) => a.id !== app.id) });
     });
 
@@ -282,9 +284,9 @@ function download(name, type, content) {
 }
 
 $('exportApps').addEventListener('click', async () => {
-  const rows = [['Дата', 'Вакансия', 'Сайт', 'Ссылка', 'Резюме', 'Статус']];
+  const rows = [['col_date', 'col_vacancy', 'csv_site', 'csv_link', 'resume', 'col_status'].map((key) => afT(key))];
   for (const a of await afApps()) {
-    rows.push([new Date(a.ts).toISOString().slice(0, 10), a.title, a.host, a.url, a.resume, AF_STATUSES[a.status]]);
+    rows.push([new Date(a.ts).toISOString().slice(0, 10), a.title, a.host, a.url, a.resume, afT(AF_STATUSES[a.status])]);
   }
   download('form-autofill-applications.csv', 'text/csv', '\ufeff' + rows.map((r) => r.map(csvCell).join(',')).join('\r\n'));
 });
@@ -298,7 +300,7 @@ async function renderSites() {
   if (!sites.length) {
     const li = document.createElement('li');
     li.className = 'empty';
-    li.textContent = 'Пока ни одного. Включается в окне расширения на нужном сайте.';
+    li.textContent = afT('no_sites');
     sitesEl.append(li);
     return;
   }
@@ -306,7 +308,7 @@ async function renderSites() {
     const li = document.createElement('li');
     const name = document.createElement('span');
     name.textContent = host;
-    const del = delButton('Убрать сайт', async () => {
+    const del = delButton(afT('del_site'), async () => {
       await afSetSite(host, false);
       await chrome.permissions.remove({ origins: ['https://' + host + '/*'] }).catch(() => {});
       renderSites();
@@ -331,11 +333,7 @@ syncEl.addEventListener('change', async () => {
   if (syncEl.checked) {
     const remote = await afSyncPull().catch(() => null);
     if (remote && remote.length && JSON.stringify(remote) !== JSON.stringify(readFields())) {
-      const useRemote = confirm(
-        'В аккаунте браузера уже есть сохранённые поля.\n\n' +
-          'OK — загрузить их на это устройство (текущие поля здесь будут заменены).\n' +
-          'Отмена — оставить поля этого устройства и отправить их в аккаунт.'
-      );
+      const useRemote = confirm(afT('sync_confirm'));
       if (useRemote) render(remote);
     }
   }
@@ -343,6 +341,12 @@ syncEl.addEventListener('change', async () => {
 });
 
 overwriteEl.addEventListener('change', save);
+// Язык меняется сразу: сохраняем и перерисовываем страницу уже на нём.
+langEl.addEventListener('change', async () => {
+  clearTimeout(saveTimer);
+  await save();
+  location.reload();
+});
 autoLogEl.addEventListener('change', save);
 
 rowsEl.addEventListener('input', () => {
@@ -357,7 +361,7 @@ $('add').addEventListener('click', () => {
 });
 
 $('reset').addEventListener('click', () => {
-  if (!confirm('Заменить все поля стандартным набором? Ваши значения будут удалены.')) return;
+  if (!confirm(afT('reset_confirm'))) return;
   render(DEFAULT_FIELDS);
   save();
 });
@@ -372,11 +376,11 @@ fileEl.addEventListener('change', async () => {
   fileEl.value = '';
   if (!file) return;
   try {
-    if (file.size > 1024 * 1024) throw new Error('файл больше 1 МБ');
+    if (file.size > 1024 * 1024) throw new Error(afT('err_file_1mb'));
     render(afCleanFields(JSON.parse(await file.text())));
     save();
   } catch (e) {
-    alert('Не удалось импортировать файл: ' + e.message);
+    alert(afT('import_failed', e.message));
   }
 });
 
@@ -392,8 +396,21 @@ chrome.storage.onChanged.addListener((changes, area) => {
 });
 
 (async () => {
+  await afI18n();
+  afApplyI18n();
   const data = await chrome.storage.local.get(['fields', 'settings']);
   const settings = data.settings || {};
+  const auto = document.createElement('option');
+  auto.value = '';
+  auto.textContent = afT('lang_auto');
+  langEl.append(auto);
+  for (const [code, name] of Object.entries(AF_LANGS)) {
+    const option = document.createElement('option');
+    option.value = code;
+    option.textContent = name; // название языка — на нём самом
+    langEl.append(option);
+  }
+  langEl.value = Object.hasOwn(AF_LANGS, settings.lang) ? settings.lang : '';
   overwriteEl.checked = !!settings.overwrite;
   syncEl.checked = !!settings.sync;
   autoLogEl.checked = settings.autoLog !== false;

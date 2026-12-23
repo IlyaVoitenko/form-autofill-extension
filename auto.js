@@ -6,6 +6,7 @@
 
   const MAX_RUNS = 30; // на случай страницы, которая бесконечно перестраивает себя
   let defs = null;
+  let filledText = '$1';
   let runs = 0;
   let busy = false;
   let again = false;
@@ -24,6 +25,7 @@
         const setup = await chrome.runtime.sendMessage({ type: 'af-defs' });
         if (!setup || !Array.isArray(setup.defs)) return;
         defs = setup.defs; // названия и ключевые слова, без значений
+        if (typeof setup.filled === 'string') filledText = setup.filled;
       }
       // once: поле, которое уже заполнялось, второй раз не трогаем.
       const need = api.scan(defs, { overwrite: false, once: true });
@@ -34,7 +36,7 @@
       const result = await api.fill(data.values);
       if (result.count) {
         const labels = result.done.map((i) => (data.labels || {})[i]).filter(Boolean);
-        api.toast('Form Autofill: заполнено — ' + labels.join(', '));
+        api.toast('Form Autofill: ' + filledText.replace('$1', () => labels.join(', ')));
       }
     } catch (e) {
       // Расширение обновилось или отключено — ничего не делаем.

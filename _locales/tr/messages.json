@@ -1,0 +1,401 @@
+{
+  "ext_description": {
+    "message": "İş başvuru formlarını kayıtlı bilgilerinizle tek tıkla doldurur. Verileriniz tarayıcınızda kalır."
+  },
+  "cmd_fill": {
+    "message": "Geçerli sayfadaki formu doldur"
+  },
+  "resume": {
+    "message": "Özgeçmiş"
+  },
+  "resumes": {
+    "message": "Özgeçmişler"
+  },
+  "fields": {
+    "message": "Alanlar"
+  },
+  "applications": {
+    "message": "Başvurular"
+  },
+  "behavior": {
+    "message": "Davranış"
+  },
+  "settings": {
+    "message": "Ayarlar"
+  },
+  "value": {
+    "message": "Değer"
+  },
+  "keywords": {
+    "message": "Anahtar kelimeler"
+  },
+  "save": {
+    "message": "Kaydet"
+  },
+  "close": {
+    "message": "Kapat"
+  },
+  "fill_form": {
+    "message": "Formu doldur"
+  },
+  "auto_site": {
+    "message": "Bu sitede otomatik doldur"
+  },
+  "add_application": {
+    "message": "Başvuru ekle"
+  },
+  "learn_page": {
+    "message": "Sayfada doldurduklarımı hatırla"
+  },
+  "learned_title": {
+    "message": "Sizin doldurduklarınız"
+  },
+  "learned_hint": {
+    "message": "Neyin hatırlanacağını işaretleyin. Bir dahaki sefere bu alanlar kendiliğinden doldurulur."
+  },
+  "save_selected": {
+    "message": "Seçilenleri kaydet"
+  },
+  "missing_title": {
+    "message": "Boş kalanlar"
+  },
+  "missing_hint": {
+    "message": "Bir değer girin — alan doldurulur ve ileride kullanılmak üzere hatırlanır."
+  },
+  "log_added": {
+    "message": "Başvuru listeye eklendi"
+  },
+  "log_linked": {
+    "message": "Başvuru, kayıtlı ilana bağlandı"
+  },
+  "field_saved": {
+    "message": "“$1” alanı kaydedildi"
+  },
+  "field_saved_filled": {
+    "message": "“$1” alanı kaydedildi ve dolduruldu"
+  },
+  "save_failed": {
+    "message": "Kaydedilemedi: $1"
+  },
+  "save_named": {
+    "message": "“$1” alanını kaydet"
+  },
+  "filling": {
+    "message": "Dolduruluyor…"
+  },
+  "no_empty_fields": {
+    "message": "Uygun boş alan yok"
+  },
+  "no_values_below": {
+    "message": "Henüz değer yok — bunları aşağıya veya ayarlara girin"
+  },
+  "no_values": {
+    "message": "Önce ayarlarda değerlerinizi girin"
+  },
+  "page_unsupported": {
+    "message": "Uzantı bu sayfada çalışmıyor"
+  },
+  "remember_named": {
+    "message": "“$1” alanını hatırla"
+  },
+  "nothing_new": {
+    "message": "Sayfada yeni doldurulmuş alan yok"
+  },
+  "remembered_count": {
+    "message": "Hatırlanan alan sayısı: $1"
+  },
+  "nothing_selected": {
+    "message": "Hiçbir şey seçilmedi"
+  },
+  "app_added": {
+    "message": "Başvuru eklendi"
+  },
+  "app_updated": {
+    "message": "Başvuru güncellendi"
+  },
+  "app_failed": {
+    "message": "Başvuru eklenemedi"
+  },
+  "no_resume": {
+    "message": "Ekleme"
+  },
+  "service_page": {
+    "message": "Uzantı tarayıcı sayfalarında çalışmaz"
+  },
+  "insecure": {
+    "message": "$1 — bağlantı şifreli değil, verileriniz ele geçirilebilir"
+  },
+  "result_filled": {
+    "message": "dolduruldu — $1"
+  },
+  "result_resume": {
+    "message": "“$1” özgeçmişi eklendi"
+  },
+  "toast_logged": {
+    "message": "başvuru eklendi"
+  },
+  "toast_nothing": {
+    "message": "uygun boş alan bulunamadı"
+  },
+  "options_title": {
+    "message": "Form Autofill — ayarlar"
+  },
+  "your_data": {
+    "message": "Formlar için bilgileriniz"
+  },
+  "lead": {
+    "message": "Değerlerinizi bir kez girin. Yeni alan; formlarda genellikle göründüğü şekliyle bir ad ve oraya yazılacak değerden oluşur. Değişiklikler kendiliğinden kaydedilir."
+  },
+  "col_name": {
+    "message": "Ad"
+  },
+  "col_date": {
+    "message": "Tarih"
+  },
+  "col_vacancy": {
+    "message": "İlan"
+  },
+  "col_status": {
+    "message": "Durum"
+  },
+  "csv_site": {
+    "message": "Site"
+  },
+  "csv_link": {
+    "message": "Bağlantı"
+  },
+  "add_field": {
+    "message": "Alan ekle"
+  },
+  "export": {
+    "message": "Dışa aktar"
+  },
+  "import": {
+    "message": "İçe aktar"
+  },
+  "reset": {
+    "message": "Sıfırla"
+  },
+  "add_file": {
+    "message": "Dosya ekle"
+  },
+  "export_csv": {
+    "message": "CSV olarak dışa aktar"
+  },
+  "resumes_note": {
+    "message": "Özgeçmiş, doldurmadan önce uzantı penceresinden seçilir. Her biri 5 MB'a kadar en fazla 10 dosya; yalnızca bu cihazda saklanır."
+  },
+  "apps_note": {
+    "message": "Bir formu doldurduğunuzda veya ilan sayfasında uzantı penceresindeki “Başvuru ekle” düğmesiyle başvuru kendiliğinden eklenir. Sayfa kaldırılırsa diye ilan metni de onunla birlikte kaydedilir."
+  },
+  "opt_language": {
+    "message": "Dil"
+  },
+  "opt_language_hint": {
+    "message": "“Otomatik”, tarayıcınızın dilini kullanır."
+  },
+  "lang_auto": {
+    "message": "Otomatik (tarayıcı dili)"
+  },
+  "opt_overwrite": {
+    "message": "Dolu alanların üzerine yaz"
+  },
+  "opt_overwrite_hint": {
+    "message": "Varsayılan olarak uzantı yalnızca boş alanlara dokunur."
+  },
+  "opt_autolog": {
+    "message": "Form doldurulduğunda başvuru ekle"
+  },
+  "opt_autolog_hint": {
+    "message": "Bir formu düğmeyle veya klavye kısayoluyla doldurduğunuzda ilan, “Gönderildi” durumuyla başvurularınıza eklenir. Vazgeçtiyseniz durumu değiştirin veya kaydı silin."
+  },
+  "opt_sync": {
+    "message": "Alanları cihazlar arasında eşitle"
+  },
+  "opt_sync_hint": {
+    "message": "Tarayıcı hesabınız üzerinden: alan listesi ve değerleri, uzantı eşitlemesinin açık olduğu diğer cihazlarınızda görünür. Özgeçmişler, başvurular ve site listesi bu cihazda kalır."
+  },
+  "opt_frames": {
+    "message": "Başka sitelerden gömülen formları doldur"
+  },
+  "opt_frames_hint": {
+    "message": "Form sayfaya bir çerçeve içinde yerleştirildiğinde gerekir. Tarayıcı tüm https sitelerine erişim izni ister; uzantı yine yalnızca siz istediğinizde çalışır."
+  },
+  "opt_sites": {
+    "message": "Yüklenirken otomatik doldurulan siteler"
+  },
+  "opt_sites_hint": {
+    "message": "Uzantı yalnızca burada tıklama olmadan çalışır. Diğer sitelerde siz çağırana kadar hiçbir şey yapmaz. Özgeçmiş hiçbir zaman otomatik olarak eklenmez."
+  },
+  "privacy_title": {
+    "message": "Gizlilik ve güvenlik"
+  },
+  "p1_t": {
+    "message": "Verileriniz sizde kalır"
+  },
+  "p1_d": {
+    "message": "Her şey tarayıcıda saklanır. Uzantının ağ isteği yapması yasaktır; içinde analiz aracı veya üçüncü taraf betiği yoktur. Eşitlemeyi açarsanız alanları hesabınız üzerinden tarayıcının kendisi aktarır."
+  },
+  "p2_t": {
+    "message": "Yalnızca sizin komutunuzla çalışır"
+  },
+  "p2_d": {
+    "message": "Sayfaya erişim, düğmeye veya klavye kısayoluna bastığınız anda ve yalnızca geçerli sekme için verilir."
+  },
+  "p3_t": {
+    "message": "Sayfa en azını alır"
+  },
+  "p3_d": {
+    "message": "Siteye yalnızca kendi formunda bulunan alanların değerleri, özgeçmiş dosyası ise yalnızca sayfada özgeçmiş alanı varsa iletilir."
+  },
+  "p4_t": {
+    "message": "Gizli alanlar atlanır"
+  },
+  "p4_d": {
+    "message": "Görünmez, saydam veya ekran dışına yerleştirilmiş alanlar doldurulmaz. Parolaları ve ödeme bilgilerini burada saklamayın."
+  },
+  "how_title": {
+    "message": "Nasıl çalışır"
+  },
+  "h1_d": {
+    "message": "Virgülle ayrılır. Alanın etiketinde, placeholder metninde ve <code>name</code>, <code>id</code>, <code>autocomplete</code> özniteliklerinde aranır. Alanın adı da sayılır. En uzun eşleşme kazanır."
+  },
+  "h2_t": {
+    "message": "Hariç tutulan kelimeler"
+  },
+  "h2_d": {
+    "message": "<code>-company</code> şu anlama gelir: etikette company geçiyorsa bu benim alanım değildir."
+  },
+  "h3_t": {
+    "message": "Değer seçenekleri"
+  },
+  "h3_d": {
+    "message": "<code>Ukraine | UA | Україна</code> — metin alanına ilk seçenek yazılır, açılır listede ise herhangi biri aranır."
+  },
+  "h4_t": {
+    "message": "Diğer alanlara başvurular"
+  },
+  "h4_d": {
+    "message": "<code>{First name} {Last name}</code> bu alanların değerlerini yerleştirir. Değeri boş olan alan hiçbir şeyi doldurmaz."
+  },
+  "count_filled": {
+    "message": "$2 alandan $1 tanesi dolu"
+  },
+  "ph_label": {
+    "message": "Örn. Salary expectations"
+  },
+  "ph_value": {
+    "message": "Değeriniz"
+  },
+  "ph_keywords": {
+    "message": "İsteğe bağlı: virgülle ayrılmış eş anlamlılar, -hariç tutulan kelimeler"
+  },
+  "del_field": {
+    "message": "Alanı sil"
+  },
+  "del_resume": {
+    "message": "Özgeçmişi sil"
+  },
+  "del_app": {
+    "message": "Başvuruyu sil"
+  },
+  "del_site": {
+    "message": "Siteyi kaldır"
+  },
+  "synced": {
+    "message": "Eşitlendi"
+  },
+  "sync_failed": {
+    "message": "Eşitlenemedi: $1"
+  },
+  "saved": {
+    "message": "Kaydedildi"
+  },
+  "size_mb": {
+    "message": "$1 MB"
+  },
+  "size_kb": {
+    "message": "$1 KB"
+  },
+  "no_resumes": {
+    "message": "Henüz dosya yok. Bir özgeçmiş ekleyin — her ilan türü için bir tane."
+  },
+  "resume_title_hint": {
+    "message": "Özgeçmişin uzantı penceresinde görünen adı"
+  },
+  "confirm_delete": {
+    "message": "“$1” silinsin mi?"
+  },
+  "add_file_failed": {
+    "message": "Dosya eklenemedi: $1"
+  },
+  "empty": {
+    "message": "Henüz bir şey yok."
+  },
+  "description": {
+    "message": "Açıklama"
+  },
+  "description_hint": {
+    "message": "Kaydedilen ilan metnini göster"
+  },
+  "no_sites": {
+    "message": "Henüz yok. İstediğiniz sitede uzantı penceresinden açılır."
+  },
+  "sync_confirm": {
+    "message": "Tarayıcı hesabınızda zaten kayıtlı alanlar var.\n\nTamam — bunları bu cihaza yükle (buradaki mevcut alanlar değiştirilir).\nİptal — bu cihazdaki alanları koru ve hesaba gönder."
+  },
+  "reset_confirm": {
+    "message": "Tüm alanlar standart setle değiştirilsin mi? Değerleriniz silinecek."
+  },
+  "import_failed": {
+    "message": "Dosya içe aktarılamadı: $1"
+  },
+  "err_file_1mb": {
+    "message": "dosya 1 MB'tan büyük"
+  },
+  "err_file_5mb": {
+    "message": "dosya 5 MB'tan büyük"
+  },
+  "err_file_type": {
+    "message": "yalnızca PDF, DOC, DOCX, ODT, RTF ve TXT dosyaları kabul edilir"
+  },
+  "err_file_empty": {
+    "message": "dosya boş"
+  },
+  "err_max_resumes": {
+    "message": "en fazla 10 özgeçmiş saklanabilir"
+  },
+  "err_sync_size": {
+    "message": "eşitlenecek veri çok fazla"
+  },
+  "err_fields_list": {
+    "message": "Bir alan listesi bekleniyordu"
+  },
+  "err_no_value": {
+    "message": "bir değer girin"
+  },
+  "err_no_label": {
+    "message": "alanın adı yok"
+  },
+  "err_too_many_fields": {
+    "message": "çok fazla alan"
+  },
+  "err_service_page": {
+    "message": "tarayıcı sayfası"
+  },
+  "status_sent": {
+    "message": "Gönderildi"
+  },
+  "status_interview": {
+    "message": "Mülakat"
+  },
+  "status_offer": {
+    "message": "Teklif"
+  },
+  "status_rejected": {
+    "message": "Reddedildi"
+  },
+  "status_not_sent": {
+    "message": "Gönderilmedi"
+  }
+}

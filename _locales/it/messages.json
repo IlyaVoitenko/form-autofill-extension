@@ -1,0 +1,401 @@
+{
+  "ext_description": {
+    "message": "Compila i moduli di candidatura con i tuoi dati salvati in un clic. I dati restano nel browser."
+  },
+  "cmd_fill": {
+    "message": "Compila il modulo nella pagina corrente"
+  },
+  "resume": {
+    "message": "Curriculum"
+  },
+  "resumes": {
+    "message": "Curriculum"
+  },
+  "fields": {
+    "message": "Campi"
+  },
+  "applications": {
+    "message": "Candidature"
+  },
+  "behavior": {
+    "message": "Comportamento"
+  },
+  "settings": {
+    "message": "Impostazioni"
+  },
+  "value": {
+    "message": "Valore"
+  },
+  "keywords": {
+    "message": "Parole chiave"
+  },
+  "save": {
+    "message": "Salva"
+  },
+  "close": {
+    "message": "Chiudi"
+  },
+  "fill_form": {
+    "message": "Compila modulo"
+  },
+  "auto_site": {
+    "message": "Compila automaticamente su questo sito"
+  },
+  "add_application": {
+    "message": "Aggiungi candidatura"
+  },
+  "learn_page": {
+    "message": "Ricorda ciò che ho compilato nella pagina"
+  },
+  "learned_title": {
+    "message": "Compilato da te"
+  },
+  "learned_hint": {
+    "message": "Seleziona cosa ricordare. La prossima volta questi campi verranno compilati da soli."
+  },
+  "save_selected": {
+    "message": "Salva selezionati"
+  },
+  "missing_title": {
+    "message": "Rimasti vuoti"
+  },
+  "missing_hint": {
+    "message": "Inserisci un valore: il campo verrà compilato e ricordato per il futuro."
+  },
+  "log_added": {
+    "message": "Candidatura aggiunta all'elenco"
+  },
+  "log_linked": {
+    "message": "Candidatura collegata all'offerta salvata"
+  },
+  "field_saved": {
+    "message": "Campo «$1» salvato"
+  },
+  "field_saved_filled": {
+    "message": "Campo «$1» salvato e compilato"
+  },
+  "save_failed": {
+    "message": "Impossibile salvare: $1"
+  },
+  "save_named": {
+    "message": "Salva «$1»"
+  },
+  "filling": {
+    "message": "Compilazione…"
+  },
+  "no_empty_fields": {
+    "message": "Nessun campo vuoto corrispondente"
+  },
+  "no_values_below": {
+    "message": "Ancora nessun valore: inseriscili qui sotto o nelle impostazioni"
+  },
+  "no_values": {
+    "message": "Inserisci prima i tuoi valori nelle impostazioni"
+  },
+  "page_unsupported": {
+    "message": "L'estensione non funziona in questa pagina"
+  },
+  "remember_named": {
+    "message": "Ricorda «$1»"
+  },
+  "nothing_new": {
+    "message": "Nessun nuovo campo compilato nella pagina"
+  },
+  "remembered_count": {
+    "message": "Campi ricordati: $1"
+  },
+  "nothing_selected": {
+    "message": "Nessuna selezione"
+  },
+  "app_added": {
+    "message": "Candidatura aggiunta"
+  },
+  "app_updated": {
+    "message": "Candidatura aggiornata"
+  },
+  "app_failed": {
+    "message": "Impossibile aggiungere la candidatura"
+  },
+  "no_resume": {
+    "message": "Non allegare"
+  },
+  "service_page": {
+    "message": "L'estensione non funziona nelle pagine del browser"
+  },
+  "insecure": {
+    "message": "$1 — la connessione non è cifrata, i dati possono essere intercettati"
+  },
+  "result_filled": {
+    "message": "compilato — $1"
+  },
+  "result_resume": {
+    "message": "curriculum «$1» allegato"
+  },
+  "toast_logged": {
+    "message": "candidatura aggiunta"
+  },
+  "toast_nothing": {
+    "message": "nessun campo vuoto corrispondente trovato"
+  },
+  "options_title": {
+    "message": "Form Autofill — impostazioni"
+  },
+  "your_data": {
+    "message": "I tuoi dati per i moduli"
+  },
+  "lead": {
+    "message": "Inserisci i tuoi valori una volta sola. Un nuovo campo è un nome, così come compare di solito nei moduli, e ciò che va inserito. Le modifiche vengono salvate automaticamente."
+  },
+  "col_name": {
+    "message": "Nome"
+  },
+  "col_date": {
+    "message": "Data"
+  },
+  "col_vacancy": {
+    "message": "Offerta"
+  },
+  "col_status": {
+    "message": "Stato"
+  },
+  "csv_site": {
+    "message": "Sito"
+  },
+  "csv_link": {
+    "message": "Link"
+  },
+  "add_field": {
+    "message": "Aggiungi campo"
+  },
+  "export": {
+    "message": "Esporta"
+  },
+  "import": {
+    "message": "Importa"
+  },
+  "reset": {
+    "message": "Ripristina"
+  },
+  "add_file": {
+    "message": "Aggiungi file"
+  },
+  "export_csv": {
+    "message": "Esporta in CSV"
+  },
+  "resumes_note": {
+    "message": "Il curriculum si sceglie nella finestra dell'estensione prima della compilazione. Fino a 10 file da 5 MB ciascuno, conservati solo su questo dispositivo."
+  },
+  "apps_note": {
+    "message": "La candidatura viene aggiunta da sola quando compili un modulo, oppure con il pulsante «Aggiungi candidatura» nella finestra dell'estensione sulla pagina dell'offerta. Il testo dell'offerta viene salvato insieme, nel caso la pagina venga rimossa."
+  },
+  "opt_language": {
+    "message": "Lingua"
+  },
+  "opt_language_hint": {
+    "message": "«Automatica» segue la lingua del browser."
+  },
+  "lang_auto": {
+    "message": "Automatica (lingua del browser)"
+  },
+  "opt_overwrite": {
+    "message": "Sovrascrivi i campi già compilati"
+  },
+  "opt_overwrite_hint": {
+    "message": "Per impostazione predefinita l'estensione tocca solo i campi vuoti."
+  },
+  "opt_autolog": {
+    "message": "Aggiungi una candidatura quando compili un modulo"
+  },
+  "opt_autolog_hint": {
+    "message": "Quando compili un modulo con il pulsante o la scorciatoia da tastiera, l'offerta finisce tra le candidature con lo stato «Inviata». Ci hai ripensato? Cambia lo stato o elimina la voce."
+  },
+  "opt_sync": {
+    "message": "Sincronizza i campi tra i dispositivi"
+  },
+  "opt_sync_hint": {
+    "message": "Tramite l'account del browser: l'elenco dei campi e i loro valori compariranno sugli altri tuoi dispositivi in cui è attiva la sincronizzazione delle estensioni. Curriculum, candidature ed elenco dei siti restano su questo dispositivo."
+  },
+  "opt_frames": {
+    "message": "Compila i moduli incorporati da altri siti"
+  },
+  "opt_frames_hint": {
+    "message": "Serve quando il modulo è inserito nella pagina tramite un frame. Il browser chiederà l'accesso a tutti i siti https; l'estensione continua ad avviarsi solo su tuo comando."
+  },
+  "opt_sites": {
+    "message": "Siti compilati automaticamente al caricamento"
+  },
+  "opt_sites_hint": {
+    "message": "Solo qui l'estensione funziona senza clic. Sugli altri siti non fa nulla finché non la richiami. Il curriculum non viene mai allegato automaticamente."
+  },
+  "privacy_title": {
+    "message": "Privacy e sicurezza"
+  },
+  "p1_t": {
+    "message": "I dati restano a te"
+  },
+  "p1_d": {
+    "message": "Tutto è conservato nel browser. All'estensione sono vietate le richieste di rete e non contiene strumenti di analisi né script di terze parti. Se attivi la sincronizzazione, è il browser stesso a trasferire i campi tramite il tuo account."
+  },
+  "p2_t": {
+    "message": "Funziona solo su tuo comando"
+  },
+  "p2_d": {
+    "message": "L'accesso alla pagina viene concesso nel momento in cui premi il pulsante o la scorciatoia da tastiera, e solo per la scheda corrente."
+  },
+  "p3_t": {
+    "message": "La pagina riceve il minimo"
+  },
+  "p3_d": {
+    "message": "Al sito vengono passati solo i valori dei campi presenti nel suo modulo, e il file del curriculum solo se nella pagina c'è un campo apposito."
+  },
+  "p4_t": {
+    "message": "I campi nascosti vengono saltati"
+  },
+  "p4_d": {
+    "message": "I campi invisibili, trasparenti o posizionati fuori dallo schermo non vengono compilati. Non conservare qui password o dati di pagamento."
+  },
+  "how_title": {
+    "message": "Come funziona"
+  },
+  "h1_d": {
+    "message": "Separate da virgole. Vengono cercate nell'etichetta del campo, nel placeholder e negli attributi <code>name</code>, <code>id</code>, <code>autocomplete</code>. Conta anche il nome del campo. Vince la corrispondenza più lunga."
+  },
+  "h2_t": {
+    "message": "Parole negative"
+  },
+  "h2_d": {
+    "message": "<code>-company</code> significa: se l'etichetta contiene company, questo non è il mio campo."
+  },
+  "h3_t": {
+    "message": "Varianti del valore"
+  },
+  "h3_d": {
+    "message": "<code>Ukraine | UA | Україна</code> — in un campo di testo va la prima variante, in un elenco a discesa se ne cerca una qualsiasi."
+  },
+  "h4_t": {
+    "message": "Riferimenti ad altri campi"
+  },
+  "h4_d": {
+    "message": "<code>{First name} {Last name}</code> inserisce i valori di quei campi. Un campo con valore vuoto non compila nulla."
+  },
+  "count_filled": {
+    "message": "$1 su $2 compilati"
+  },
+  "ph_label": {
+    "message": "Es. Salary expectations"
+  },
+  "ph_value": {
+    "message": "Il tuo valore"
+  },
+  "ph_keywords": {
+    "message": "Facoltativo: sinonimi separati da virgole, -parole negative"
+  },
+  "del_field": {
+    "message": "Elimina campo"
+  },
+  "del_resume": {
+    "message": "Elimina curriculum"
+  },
+  "del_app": {
+    "message": "Elimina candidatura"
+  },
+  "del_site": {
+    "message": "Rimuovi sito"
+  },
+  "synced": {
+    "message": "Sincronizzato"
+  },
+  "sync_failed": {
+    "message": "Non sincronizzato: $1"
+  },
+  "saved": {
+    "message": "Salvato"
+  },
+  "size_mb": {
+    "message": "$1 MB"
+  },
+  "size_kb": {
+    "message": "$1 KB"
+  },
+  "no_resumes": {
+    "message": "Ancora nessun file. Aggiungi un curriculum: uno per ogni tipo di offerta."
+  },
+  "resume_title_hint": {
+    "message": "Il nome con cui il curriculum compare nella finestra dell'estensione"
+  },
+  "confirm_delete": {
+    "message": "Eliminare «$1»?"
+  },
+  "add_file_failed": {
+    "message": "Impossibile aggiungere il file: $1"
+  },
+  "empty": {
+    "message": "Ancora niente."
+  },
+  "description": {
+    "message": "Descrizione"
+  },
+  "description_hint": {
+    "message": "Mostra il testo salvato dell'offerta"
+  },
+  "no_sites": {
+    "message": "Ancora nessuno. Si attiva nella finestra dell'estensione, sul sito che ti serve."
+  },
+  "sync_confirm": {
+    "message": "Nell'account del browser ci sono già campi salvati.\n\nOK — caricarli su questo dispositivo (i campi attuali verranno sostituiti).\nAnnulla — mantenere i campi di questo dispositivo e inviarli all'account."
+  },
+  "reset_confirm": {
+    "message": "Sostituire tutti i campi con il set standard? I tuoi valori verranno eliminati."
+  },
+  "import_failed": {
+    "message": "Impossibile importare il file: $1"
+  },
+  "err_file_1mb": {
+    "message": "il file supera 1 MB"
+  },
+  "err_file_5mb": {
+    "message": "il file supera 5 MB"
+  },
+  "err_file_type": {
+    "message": "sono ammessi solo file PDF, DOC, DOCX, ODT, RTF e TXT"
+  },
+  "err_file_empty": {
+    "message": "il file è vuoto"
+  },
+  "err_max_resumes": {
+    "message": "non si possono conservare più di 10 curriculum"
+  },
+  "err_sync_size": {
+    "message": "troppi dati da sincronizzare"
+  },
+  "err_fields_list": {
+    "message": "Era previsto un elenco di campi"
+  },
+  "err_no_value": {
+    "message": "inserisci un valore"
+  },
+  "err_no_label": {
+    "message": "il campo non ha un nome"
+  },
+  "err_too_many_fields": {
+    "message": "troppi campi"
+  },
+  "err_service_page": {
+    "message": "pagina del browser"
+  },
+  "status_sent": {
+    "message": "Inviata"
+  },
+  "status_interview": {
+    "message": "Colloquio"
+  },
+  "status_offer": {
+    "message": "Offerta ricevuta"
+  },
+  "status_rejected": {
+    "message": "Rifiutata"
+  },
+  "status_not_sent": {
+    "message": "Non inviata"
+  }
+}

@@ -1,0 +1,401 @@
+{
+  "ext_description": {
+    "message": "Rellena formularios de solicitud de empleo con tus datos guardados en un clic. Tus datos se quedan en el navegador."
+  },
+  "cmd_fill": {
+    "message": "Rellenar el formulario de la página actual"
+  },
+  "resume": {
+    "message": "Currículum"
+  },
+  "resumes": {
+    "message": "Currículums"
+  },
+  "fields": {
+    "message": "Campos"
+  },
+  "applications": {
+    "message": "Candidaturas"
+  },
+  "behavior": {
+    "message": "Comportamiento"
+  },
+  "settings": {
+    "message": "Ajustes"
+  },
+  "value": {
+    "message": "Valor"
+  },
+  "keywords": {
+    "message": "Palabras clave"
+  },
+  "save": {
+    "message": "Guardar"
+  },
+  "close": {
+    "message": "Cerrar"
+  },
+  "fill_form": {
+    "message": "Rellenar formulario"
+  },
+  "auto_site": {
+    "message": "Rellenar automáticamente en este sitio"
+  },
+  "add_application": {
+    "message": "Añadir candidatura"
+  },
+  "learn_page": {
+    "message": "Recordar lo que he rellenado en la página"
+  },
+  "learned_title": {
+    "message": "Rellenado por ti"
+  },
+  "learned_hint": {
+    "message": "Marca lo que quieres recordar. La próxima vez estos campos se rellenarán solos."
+  },
+  "save_selected": {
+    "message": "Guardar seleccionados"
+  },
+  "missing_title": {
+    "message": "Quedaron vacíos"
+  },
+  "missing_hint": {
+    "message": "Escribe un valor: el campo se rellenará y se recordará para el futuro."
+  },
+  "log_added": {
+    "message": "Candidatura añadida a la lista"
+  },
+  "log_linked": {
+    "message": "Candidatura vinculada a la oferta guardada"
+  },
+  "field_saved": {
+    "message": "Campo «$1» guardado"
+  },
+  "field_saved_filled": {
+    "message": "Campo «$1» guardado y rellenado"
+  },
+  "save_failed": {
+    "message": "No se pudo guardar: $1"
+  },
+  "save_named": {
+    "message": "Guardar «$1»"
+  },
+  "filling": {
+    "message": "Rellenando…"
+  },
+  "no_empty_fields": {
+    "message": "No hay campos vacíos que coincidan"
+  },
+  "no_values_below": {
+    "message": "Aún no hay valores: escríbelos abajo o en los ajustes"
+  },
+  "no_values": {
+    "message": "Primero escribe tus valores en los ajustes"
+  },
+  "page_unsupported": {
+    "message": "La extensión no funciona en esta página"
+  },
+  "remember_named": {
+    "message": "Recordar «$1»"
+  },
+  "nothing_new": {
+    "message": "No hay campos nuevos rellenados en la página"
+  },
+  "remembered_count": {
+    "message": "Campos recordados: $1"
+  },
+  "nothing_selected": {
+    "message": "No hay nada seleccionado"
+  },
+  "app_added": {
+    "message": "Candidatura añadida"
+  },
+  "app_updated": {
+    "message": "Candidatura actualizada"
+  },
+  "app_failed": {
+    "message": "No se pudo añadir la candidatura"
+  },
+  "no_resume": {
+    "message": "No adjuntar"
+  },
+  "service_page": {
+    "message": "La extensión no funciona en las páginas del navegador"
+  },
+  "insecure": {
+    "message": "$1 — la conexión no está cifrada, tus datos podrían ser interceptados"
+  },
+  "result_filled": {
+    "message": "rellenado — $1"
+  },
+  "result_resume": {
+    "message": "currículum «$1» adjuntado"
+  },
+  "toast_logged": {
+    "message": "candidatura añadida"
+  },
+  "toast_nothing": {
+    "message": "no se encontraron campos vacíos que coincidan"
+  },
+  "options_title": {
+    "message": "Form Autofill — ajustes"
+  },
+  "your_data": {
+    "message": "Tus datos para formularios"
+  },
+  "lead": {
+    "message": "Escribe tus valores una sola vez. Un campo nuevo es un nombre, tal como suele aparecer en los formularios, y lo que hay que poner en él. Los cambios se guardan solos."
+  },
+  "col_name": {
+    "message": "Nombre"
+  },
+  "col_date": {
+    "message": "Fecha"
+  },
+  "col_vacancy": {
+    "message": "Oferta"
+  },
+  "col_status": {
+    "message": "Estado"
+  },
+  "csv_site": {
+    "message": "Sitio"
+  },
+  "csv_link": {
+    "message": "Enlace"
+  },
+  "add_field": {
+    "message": "Añadir campo"
+  },
+  "export": {
+    "message": "Exportar"
+  },
+  "import": {
+    "message": "Importar"
+  },
+  "reset": {
+    "message": "Restablecer"
+  },
+  "add_file": {
+    "message": "Añadir archivo"
+  },
+  "export_csv": {
+    "message": "Exportar a CSV"
+  },
+  "resumes_note": {
+    "message": "El currículum se elige en la ventana de la extensión antes de rellenar. Hasta 10 archivos de 5 MB cada uno, guardados solo en este dispositivo."
+  },
+  "apps_note": {
+    "message": "La candidatura se añade sola cuando rellenas un formulario, o con el botón «Añadir candidatura» de la ventana de la extensión en la página de la oferta. El texto de la oferta se guarda con ella por si la página se elimina."
+  },
+  "opt_language": {
+    "message": "Idioma"
+  },
+  "opt_language_hint": {
+    "message": "«Automático» sigue el idioma del navegador."
+  },
+  "lang_auto": {
+    "message": "Automático (idioma del navegador)"
+  },
+  "opt_overwrite": {
+    "message": "Sobrescribir los campos ya rellenados"
+  },
+  "opt_overwrite_hint": {
+    "message": "De forma predeterminada, la extensión solo toca los campos vacíos."
+  },
+  "opt_autolog": {
+    "message": "Añadir una candidatura al rellenar un formulario"
+  },
+  "opt_autolog_hint": {
+    "message": "Cuando rellenas un formulario con el botón o el atajo de teclado, la oferta pasa a tus candidaturas con el estado «Enviada». ¿Has cambiado de idea? Cambia el estado o elimina el registro."
+  },
+  "opt_sync": {
+    "message": "Sincronizar los campos entre dispositivos"
+  },
+  "opt_sync_hint": {
+    "message": "A través de la cuenta del navegador: la lista de campos y sus valores aparecerán en tus otros dispositivos que tengan activada la sincronización de extensiones. Los currículums, las candidaturas y la lista de sitios se quedan en este dispositivo."
+  },
+  "opt_frames": {
+    "message": "Rellenar formularios incrustados desde otros sitios"
+  },
+  "opt_frames_hint": {
+    "message": "Hace falta cuando el formulario está insertado en la página dentro de un marco. El navegador pedirá acceso a todos los sitios https; la extensión sigue ejecutándose solo cuando tú lo indicas."
+  },
+  "opt_sites": {
+    "message": "Sitios que se rellenan automáticamente al cargar"
+  },
+  "opt_sites_hint": {
+    "message": "Solo aquí la extensión funciona sin que hagas clic. En los demás sitios no hace nada hasta que la llamas. El currículum nunca se adjunta automáticamente."
+  },
+  "privacy_title": {
+    "message": "Privacidad y seguridad"
+  },
+  "p1_t": {
+    "message": "Tus datos se quedan contigo"
+  },
+  "p1_d": {
+    "message": "Todo se guarda en el navegador. La extensión tiene prohibidas las peticiones de red y no incluye analíticas ni scripts de terceros. Si activas la sincronización, es el propio navegador el que transfiere los campos a través de tu cuenta."
+  },
+  "p2_t": {
+    "message": "Solo funciona cuando tú lo ordenas"
+  },
+  "p2_d": {
+    "message": "El acceso a la página se concede en el momento en que pulsas el botón o el atajo de teclado, y solo para la pestaña actual."
+  },
+  "p3_t": {
+    "message": "La página recibe lo mínimo"
+  },
+  "p3_d": {
+    "message": "El sitio recibe solo los valores de los campos que hay en su formulario, y el archivo del currículum solo si la página tiene un campo para él."
+  },
+  "p4_t": {
+    "message": "Los campos ocultos se omiten"
+  },
+  "p4_d": {
+    "message": "Los campos invisibles, transparentes o situados fuera de la pantalla no se rellenan. No guardes aquí contraseñas ni datos de pago."
+  },
+  "how_title": {
+    "message": "Cómo funciona"
+  },
+  "h1_d": {
+    "message": "Separadas por comas. Se buscan en la etiqueta del campo, en el placeholder y en los atributos <code>name</code>, <code>id</code>, <code>autocomplete</code>. El nombre del campo también cuenta. Gana la coincidencia más larga."
+  },
+  "h2_t": {
+    "message": "Palabras negativas"
+  },
+  "h2_d": {
+    "message": "<code>-company</code> significa: si la etiqueta contiene company, este no es mi campo."
+  },
+  "h3_t": {
+    "message": "Variantes del valor"
+  },
+  "h3_d": {
+    "message": "<code>Ukraine | UA | Україна</code> — en un campo de texto se pone la primera variante; en una lista desplegable se busca cualquiera."
+  },
+  "h4_t": {
+    "message": "Referencias a otros campos"
+  },
+  "h4_d": {
+    "message": "<code>{First name} {Last name}</code> inserta los valores de esos campos. Un campo con el valor vacío no rellena nada."
+  },
+  "count_filled": {
+    "message": "$1 de $2 rellenados"
+  },
+  "ph_label": {
+    "message": "P. ej. Salary expectations"
+  },
+  "ph_value": {
+    "message": "Tu valor"
+  },
+  "ph_keywords": {
+    "message": "Opcional: sinónimos separados por comas, -palabras negativas"
+  },
+  "del_field": {
+    "message": "Eliminar campo"
+  },
+  "del_resume": {
+    "message": "Eliminar currículum"
+  },
+  "del_app": {
+    "message": "Eliminar candidatura"
+  },
+  "del_site": {
+    "message": "Quitar sitio"
+  },
+  "synced": {
+    "message": "Sincronizado"
+  },
+  "sync_failed": {
+    "message": "No sincronizado: $1"
+  },
+  "saved": {
+    "message": "Guardado"
+  },
+  "size_mb": {
+    "message": "$1 MB"
+  },
+  "size_kb": {
+    "message": "$1 KB"
+  },
+  "no_resumes": {
+    "message": "Aún no hay archivos. Añade un currículum: uno para cada tipo de oferta."
+  },
+  "resume_title_hint": {
+    "message": "El nombre con el que se muestra este currículum en la ventana de la extensión"
+  },
+  "confirm_delete": {
+    "message": "¿Eliminar «$1»?"
+  },
+  "add_file_failed": {
+    "message": "No se pudo añadir el archivo: $1"
+  },
+  "empty": {
+    "message": "Aún no hay nada."
+  },
+  "description": {
+    "message": "Descripción"
+  },
+  "description_hint": {
+    "message": "Mostrar el texto guardado de la oferta"
+  },
+  "no_sites": {
+    "message": "Ninguno todavía. Se activa en la ventana de la extensión, en el sitio que necesites."
+  },
+  "sync_confirm": {
+    "message": "En la cuenta del navegador ya hay campos guardados.\n\nAceptar — cargarlos en este dispositivo (los campos actuales se reemplazarán).\nCancelar — conservar los campos de este dispositivo y enviarlos a la cuenta."
+  },
+  "reset_confirm": {
+    "message": "¿Reemplazar todos los campos por el conjunto estándar? Tus valores se eliminarán."
+  },
+  "import_failed": {
+    "message": "No se pudo importar el archivo: $1"
+  },
+  "err_file_1mb": {
+    "message": "el archivo supera 1 MB"
+  },
+  "err_file_5mb": {
+    "message": "el archivo supera 5 MB"
+  },
+  "err_file_type": {
+    "message": "solo se admiten archivos PDF, DOC, DOCX, ODT, RTF y TXT"
+  },
+  "err_file_empty": {
+    "message": "el archivo está vacío"
+  },
+  "err_max_resumes": {
+    "message": "no se pueden guardar más de 10 currículums"
+  },
+  "err_sync_size": {
+    "message": "demasiados datos para sincronizar"
+  },
+  "err_fields_list": {
+    "message": "Se esperaba una lista de campos"
+  },
+  "err_no_value": {
+    "message": "escribe un valor"
+  },
+  "err_no_label": {
+    "message": "el campo no tiene nombre"
+  },
+  "err_too_many_fields": {
+    "message": "demasiados campos"
+  },
+  "err_service_page": {
+    "message": "página del navegador"
+  },
+  "status_sent": {
+    "message": "Enviada"
+  },
+  "status_interview": {
+    "message": "Entrevista"
+  },
+  "status_offer": {
+    "message": "Oferta recibida"
+  },
+  "status_rejected": {
+    "message": "Rechazada"
+  },
+  "status_not_sent": {
+    "message": "No enviada"
+  }
+}

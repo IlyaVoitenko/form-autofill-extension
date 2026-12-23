@@ -14,9 +14,9 @@ const learnedEl = $('learned');
 const learnedList = $('learnedList');
 const logNote = $('logNote');
 
-const LOG_NOTES = { added: 'Отклик добавлен в список', linked: 'Отклик привязан к сохранённой вакансии' };
+const LOG_NOTES = { added: 'log_added', linked: 'log_linked' };
 function note(outcome) {
-  logNote.textContent = LOG_NOTES[outcome] || '';
+  logNote.textContent = LOG_NOTES[outcome] ? afT(LOG_NOTES[outcome]) : '';
   logNote.hidden = !LOG_NOTES[outcome];
 }
 
@@ -48,10 +48,10 @@ async function remember(item, input, row) {
     row.textContent = '';
     row.className = 'done';
     row.append('✓ ' + item.label);
-    say('Поле «' + item.label + '» сохранено' + (filled ? ' и заполнено' : ''), true);
+    say(afT(filled ? 'field_saved_filled' : 'field_saved', item.label), true);
     if (!missingList.querySelector('li:not(.done)')) missingEl.querySelector('.hint').hidden = true;
   } catch (e) {
-    say('Не удалось сохранить: ' + e.message);
+    say(afT('save_failed', e.message));
     button.disabled = false;
   }
 }
@@ -68,12 +68,12 @@ function renderMissing(list) {
     const input = document.createElement('input');
     input.type = 'text';
     input.maxLength = AF_MAX_LEN;
-    input.placeholder = 'Значение';
+    input.placeholder = afT('value');
     label.append(name, input);
     const button = document.createElement('button');
     button.className = 'btn';
-    button.textContent = 'Сохранить';
-    button.setAttribute('aria-label', 'Сохранить «' + item.label + '»');
+    button.textContent = afT('save');
+    button.setAttribute('aria-label', afT('save_named', item.label));
     button.addEventListener('click', () => remember(item, input, row));
     input.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') remember(item, input, row);
@@ -88,7 +88,7 @@ fillBtn.addEventListener('click', async () => {
   const { defs } = await afLoad();
   const hasValues = defs.some((d) => d.hasValue);
   fillBtn.disabled = true;
-  say('Заполняю…');
+  say(afT('filling'));
   try {
     learnedEl.hidden = true;
     const result = await afFillAndLog(tab, { resumeId: resumeEl.value, missing: true });
@@ -96,12 +96,12 @@ fillBtn.addEventListener('click', async () => {
     renderMissing(result.missing);
     note(result.logged);
     if (text) say(text[0].toUpperCase() + text.slice(1), true);
-    else if (hasValues) say('Подходящих пустых полей нет');
-    else say(result.missing.length ? 'Значений пока нет — впишите их ниже или в настройках' : 'Сначала впишите значения в настройках');
+    else if (hasValues) say(afT('no_empty_fields'));
+    else say(afT(result.missing.length ? 'no_values_below' : 'no_values'));
   } catch (e) {
     renderMissing([]);
     note(null);
-    say('На этой странице расширение не работает');
+    say(afT('page_unsupported'));
   }
   fillBtn.disabled = false;
 });
@@ -129,16 +129,16 @@ learnBtn.addEventListener('click', async () => {
       const pick = document.createElement('input');
       pick.type = 'checkbox';
       pick.checked = true;
-      pick.setAttribute('aria-label', 'Запомнить «' + item.label + '»');
+      pick.setAttribute('aria-label', afT('remember_named', item.label));
       row.append(label, pick);
       row.item = item;
       learnedList.append(row);
     }
     learnedEl.hidden = !items.length;
-    say(items.length ? '' : 'Новых заполненных полей на странице нет');
+    say(items.length ? '' : afT('nothing_new'));
   } catch (e) {
     learnedEl.hidden = true;
-    say('На этой странице расширение не работает');
+    say(afT('page_unsupported'));
   }
   learnBtn.disabled = false;
 });
@@ -157,9 +157,9 @@ $('learnSave').addEventListener('click', async () => {
     const { settings } = await afLoad();
     if (fields && settings.sync) await afSyncPush(fields).catch(() => {});
     learnedEl.hidden = true;
-    say(saved ? 'Запомнено полей: ' + saved : 'Ничего не выбрано', !!saved);
+    say(saved ? afT('remembered_count', saved) : afT('nothing_selected'), !!saved);
   } catch (e) {
-    say('Не удалось сохранить: ' + e.message);
+    say(afT('save_failed', e.message));
   }
 });
 
@@ -169,9 +169,9 @@ logBtn.addEventListener('click', async () => {
     // Текст вакансии берётся с открытой страницы; не получилось — отклик запишется без него.
     const description = await afPageText(tab.id).catch(() => '');
     const outcome = await afLogApp(tab, resumeTitle(), { description });
-    say(outcome === 'added' ? 'Отклик добавлен' : 'Отклик обновлён', true);
+    say(afT(outcome === 'added' ? 'app_added' : 'app_updated'), true);
   } catch (e) {
-    say('Не удалось добавить отклик');
+    say(afT('app_failed'));
   }
 });
 
@@ -200,7 +200,7 @@ async function initResumes(settings) {
   if (!list.length) return;
   const none = document.createElement('option');
   none.value = '';
-  none.textContent = 'Не прикреплять';
+  none.textContent = afT('no_resume');
   resumeEl.append(none);
   for (const r of list) {
     const option = document.createElement('option');
@@ -213,6 +213,8 @@ async function initResumes(settings) {
 }
 
 (async () => {
+  await afI18n();
+  afApplyI18n();
   [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   let url = null;
   try {
@@ -221,7 +223,7 @@ async function initResumes(settings) {
     url = null;
   }
   if (!url || !/^https?:$/.test(url.protocol)) {
-    siteEl.textContent = 'На служебных страницах расширение не работает';
+    siteEl.textContent = afT('service_page');
     fillBtn.disabled = true;
     logBtn.disabled = true;
     learnBtn.disabled = true;
@@ -232,7 +234,7 @@ async function initResumes(settings) {
   await initResumes(settings);
   if (url.protocol === 'http:') {
     siteEl.className = 'site warn';
-    siteEl.textContent = host + ' — соединение не зашифровано, данные могут перехватить';
+    siteEl.textContent = afT('insecure', host);
     return;
   }
   siteEl.textContent = host;

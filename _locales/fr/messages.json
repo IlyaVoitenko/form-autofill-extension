@@ -1,0 +1,401 @@
+{
+  "ext_description": {
+    "message": "Remplit les formulaires de candidature avec vos données enregistrées en un clic. Vos données restent dans le navigateur."
+  },
+  "cmd_fill": {
+    "message": "Remplir le formulaire de la page actuelle"
+  },
+  "resume": {
+    "message": "CV"
+  },
+  "resumes": {
+    "message": "CV"
+  },
+  "fields": {
+    "message": "Champs"
+  },
+  "applications": {
+    "message": "Candidatures"
+  },
+  "behavior": {
+    "message": "Comportement"
+  },
+  "settings": {
+    "message": "Paramètres"
+  },
+  "value": {
+    "message": "Valeur"
+  },
+  "keywords": {
+    "message": "Mots-clés"
+  },
+  "save": {
+    "message": "Enregistrer"
+  },
+  "close": {
+    "message": "Fermer"
+  },
+  "fill_form": {
+    "message": "Remplir le formulaire"
+  },
+  "auto_site": {
+    "message": "Remplir automatiquement sur ce site"
+  },
+  "add_application": {
+    "message": "Ajouter une candidature"
+  },
+  "learn_page": {
+    "message": "Mémoriser ce que j'ai rempli sur la page"
+  },
+  "learned_title": {
+    "message": "Rempli par vous"
+  },
+  "learned_hint": {
+    "message": "Cochez ce qu'il faut mémoriser. La prochaine fois, ces champs seront remplis automatiquement."
+  },
+  "save_selected": {
+    "message": "Enregistrer la sélection"
+  },
+  "missing_title": {
+    "message": "Restés vides"
+  },
+  "missing_hint": {
+    "message": "Saisissez une valeur : le champ sera rempli et mémorisé pour la suite."
+  },
+  "log_added": {
+    "message": "Candidature ajoutée à la liste"
+  },
+  "log_linked": {
+    "message": "Candidature associée à l'offre enregistrée"
+  },
+  "field_saved": {
+    "message": "Champ « $1 » enregistré"
+  },
+  "field_saved_filled": {
+    "message": "Champ « $1 » enregistré et rempli"
+  },
+  "save_failed": {
+    "message": "Échec de l'enregistrement : $1"
+  },
+  "save_named": {
+    "message": "Enregistrer « $1 »"
+  },
+  "filling": {
+    "message": "Remplissage…"
+  },
+  "no_empty_fields": {
+    "message": "Aucun champ vide correspondant"
+  },
+  "no_values_below": {
+    "message": "Pas encore de valeurs : saisissez-les ci-dessous ou dans les paramètres"
+  },
+  "no_values": {
+    "message": "Saisissez d'abord vos valeurs dans les paramètres"
+  },
+  "page_unsupported": {
+    "message": "L'extension ne fonctionne pas sur cette page"
+  },
+  "remember_named": {
+    "message": "Mémoriser « $1 »"
+  },
+  "nothing_new": {
+    "message": "Aucun nouveau champ rempli sur la page"
+  },
+  "remembered_count": {
+    "message": "Champs mémorisés : $1"
+  },
+  "nothing_selected": {
+    "message": "Rien n'est sélectionné"
+  },
+  "app_added": {
+    "message": "Candidature ajoutée"
+  },
+  "app_updated": {
+    "message": "Candidature mise à jour"
+  },
+  "app_failed": {
+    "message": "Impossible d'ajouter la candidature"
+  },
+  "no_resume": {
+    "message": "Ne pas joindre"
+  },
+  "service_page": {
+    "message": "L'extension ne fonctionne pas sur les pages du navigateur"
+  },
+  "insecure": {
+    "message": "$1 — la connexion n'est pas chiffrée, vos données peuvent être interceptées"
+  },
+  "result_filled": {
+    "message": "rempli — $1"
+  },
+  "result_resume": {
+    "message": "CV « $1 » joint"
+  },
+  "toast_logged": {
+    "message": "candidature ajoutée"
+  },
+  "toast_nothing": {
+    "message": "aucun champ vide correspondant trouvé"
+  },
+  "options_title": {
+    "message": "Form Autofill — paramètres"
+  },
+  "your_data": {
+    "message": "Vos données pour les formulaires"
+  },
+  "lead": {
+    "message": "Saisissez vos valeurs une seule fois. Un nouveau champ, c'est un nom, tel qu'il apparaît habituellement dans les formulaires, et ce qu'il faut y mettre. Les modifications sont enregistrées automatiquement."
+  },
+  "col_name": {
+    "message": "Nom"
+  },
+  "col_date": {
+    "message": "Date"
+  },
+  "col_vacancy": {
+    "message": "Offre"
+  },
+  "col_status": {
+    "message": "Statut"
+  },
+  "csv_site": {
+    "message": "Site"
+  },
+  "csv_link": {
+    "message": "Lien"
+  },
+  "add_field": {
+    "message": "Ajouter un champ"
+  },
+  "export": {
+    "message": "Exporter"
+  },
+  "import": {
+    "message": "Importer"
+  },
+  "reset": {
+    "message": "Réinitialiser"
+  },
+  "add_file": {
+    "message": "Ajouter un fichier"
+  },
+  "export_csv": {
+    "message": "Exporter en CSV"
+  },
+  "resumes_note": {
+    "message": "Le CV se choisit dans la fenêtre de l'extension avant le remplissage. Jusqu'à 10 fichiers de 5 Mo chacun, stockés uniquement sur cet appareil."
+  },
+  "apps_note": {
+    "message": "Une candidature est ajoutée automatiquement quand vous remplissez un formulaire, ou avec le bouton « Ajouter une candidature » de la fenêtre de l'extension sur la page de l'offre. Le texte de l'offre est enregistré avec elle, au cas où la page serait supprimée."
+  },
+  "opt_language": {
+    "message": "Langue"
+  },
+  "opt_language_hint": {
+    "message": "« Automatique » suit la langue du navigateur."
+  },
+  "lang_auto": {
+    "message": "Automatique (langue du navigateur)"
+  },
+  "opt_overwrite": {
+    "message": "Écraser les champs déjà remplis"
+  },
+  "opt_overwrite_hint": {
+    "message": "Par défaut, l'extension ne touche qu'aux champs vides."
+  },
+  "opt_autolog": {
+    "message": "Ajouter une candidature lors du remplissage d'un formulaire"
+  },
+  "opt_autolog_hint": {
+    "message": "Quand vous remplissez un formulaire avec le bouton ou le raccourci clavier, l'offre rejoint vos candidatures avec le statut « Envoyée ». Vous avez changé d'avis ? Modifiez le statut ou supprimez la ligne."
+  },
+  "opt_sync": {
+    "message": "Synchroniser les champs entre les appareils"
+  },
+  "opt_sync_hint": {
+    "message": "Via le compte du navigateur : la liste des champs et leurs valeurs apparaîtront sur vos autres appareils où la synchronisation des extensions est activée. Les CV, les candidatures et la liste des sites restent sur cet appareil."
+  },
+  "opt_frames": {
+    "message": "Remplir les formulaires intégrés depuis d'autres sites"
+  },
+  "opt_frames_hint": {
+    "message": "Nécessaire quand le formulaire est inséré dans la page au moyen d'un cadre. Le navigateur demandera l'accès à tous les sites https ; l'extension ne se lance toujours que sur votre demande."
+  },
+  "opt_sites": {
+    "message": "Sites remplis automatiquement au chargement"
+  },
+  "opt_sites_hint": {
+    "message": "C'est seulement ici que l'extension agit sans clic. Sur les autres sites, elle ne fait rien tant que vous ne l'appelez pas. Le CV n'est jamais joint automatiquement."
+  },
+  "privacy_title": {
+    "message": "Confidentialité et sécurité"
+  },
+  "p1_t": {
+    "message": "Vos données restent chez vous"
+  },
+  "p1_d": {
+    "message": "Tout est stocké dans le navigateur. Les requêtes réseau sont interdites à l'extension, qui ne contient ni outil d'analyse ni script tiers. Si vous activez la synchronisation, c'est le navigateur lui-même qui transmet les champs via votre compte."
+  },
+  "p2_t": {
+    "message": "N'agit que sur votre demande"
+  },
+  "p2_d": {
+    "message": "L'accès à la page est accordé au moment où vous appuyez sur le bouton ou sur le raccourci clavier, et uniquement pour l'onglet actif."
+  },
+  "p3_t": {
+    "message": "La page reçoit le minimum"
+  },
+  "p3_d": {
+    "message": "Le site ne reçoit que les valeurs des champs présents dans son formulaire, et le fichier du CV seulement si la page comporte un champ prévu pour lui."
+  },
+  "p4_t": {
+    "message": "Les champs cachés sont ignorés"
+  },
+  "p4_d": {
+    "message": "Les champs invisibles, transparents ou placés hors de l'écran ne sont pas remplis. Ne stockez ici ni mots de passe ni données de paiement."
+  },
+  "how_title": {
+    "message": "Comment ça marche"
+  },
+  "h1_d": {
+    "message": "Séparés par des virgules. Ils sont recherchés dans le libellé du champ, le placeholder et les attributs <code>name</code>, <code>id</code>, <code>autocomplete</code>. Le nom du champ compte aussi. La correspondance la plus longue l'emporte."
+  },
+  "h2_t": {
+    "message": "Mots négatifs"
+  },
+  "h2_d": {
+    "message": "<code>-company</code> signifie : si le libellé contient company, ce n'est pas mon champ."
+  },
+  "h3_t": {
+    "message": "Variantes de la valeur"
+  },
+  "h3_d": {
+    "message": "<code>Ukraine | UA | Україна</code> — un champ de texte reçoit la première variante, une liste déroulante est parcourue à la recherche de n'importe laquelle."
+  },
+  "h4_t": {
+    "message": "Références à d'autres champs"
+  },
+  "h4_d": {
+    "message": "<code>{First name} {Last name}</code> insère les valeurs de ces champs. Un champ dont la valeur est vide ne remplit rien."
+  },
+  "count_filled": {
+    "message": "$1 sur $2 remplis"
+  },
+  "ph_label": {
+    "message": "Ex. Salary expectations"
+  },
+  "ph_value": {
+    "message": "Votre valeur"
+  },
+  "ph_keywords": {
+    "message": "Facultatif : synonymes séparés par des virgules, -mots négatifs"
+  },
+  "del_field": {
+    "message": "Supprimer le champ"
+  },
+  "del_resume": {
+    "message": "Supprimer le CV"
+  },
+  "del_app": {
+    "message": "Supprimer la candidature"
+  },
+  "del_site": {
+    "message": "Retirer le site"
+  },
+  "synced": {
+    "message": "Synchronisé"
+  },
+  "sync_failed": {
+    "message": "Non synchronisé : $1"
+  },
+  "saved": {
+    "message": "Enregistré"
+  },
+  "size_mb": {
+    "message": "$1 Mo"
+  },
+  "size_kb": {
+    "message": "$1 Ko"
+  },
+  "no_resumes": {
+    "message": "Aucun fichier pour l'instant. Ajoutez un CV : un par type d'offre."
+  },
+  "resume_title_hint": {
+    "message": "Le nom sous lequel ce CV apparaît dans la fenêtre de l'extension"
+  },
+  "confirm_delete": {
+    "message": "Supprimer « $1 » ?"
+  },
+  "add_file_failed": {
+    "message": "Impossible d'ajouter le fichier : $1"
+  },
+  "empty": {
+    "message": "Rien pour l'instant."
+  },
+  "description": {
+    "message": "Description"
+  },
+  "description_hint": {
+    "message": "Afficher le texte enregistré de l'offre"
+  },
+  "no_sites": {
+    "message": "Aucun pour l'instant. S'active dans la fenêtre de l'extension, sur le site voulu."
+  },
+  "sync_confirm": {
+    "message": "Le compte du navigateur contient déjà des champs enregistrés.\n\nOK — les charger sur cet appareil (les champs actuels seront remplacés).\nAnnuler — garder les champs de cet appareil et les envoyer vers le compte."
+  },
+  "reset_confirm": {
+    "message": "Remplacer tous les champs par le jeu standard ? Vos valeurs seront supprimées."
+  },
+  "import_failed": {
+    "message": "Impossible d'importer le fichier : $1"
+  },
+  "err_file_1mb": {
+    "message": "le fichier dépasse 1 Mo"
+  },
+  "err_file_5mb": {
+    "message": "le fichier dépasse 5 Mo"
+  },
+  "err_file_type": {
+    "message": "seuls les fichiers PDF, DOC, DOCX, ODT, RTF et TXT sont acceptés"
+  },
+  "err_file_empty": {
+    "message": "le fichier est vide"
+  },
+  "err_max_resumes": {
+    "message": "impossible de stocker plus de 10 CV"
+  },
+  "err_sync_size": {
+    "message": "trop de données à synchroniser"
+  },
+  "err_fields_list": {
+    "message": "Une liste de champs était attendue"
+  },
+  "err_no_value": {
+    "message": "saisissez une valeur"
+  },
+  "err_no_label": {
+    "message": "le champ n'a pas de nom"
+  },
+  "err_too_many_fields": {
+    "message": "trop de champs"
+  },
+  "err_service_page": {
+    "message": "page du navigateur"
+  },
+  "status_sent": {
+    "message": "Envoyée"
+  },
+  "status_interview": {
+    "message": "Entretien"
+  },
+  "status_offer": {
+    "message": "Offre reçue"
+  },
+  "status_rejected": {
+    "message": "Refusée"
+  },
+  "status_not_sent": {
+    "message": "Non envoyée"
+  }
+}

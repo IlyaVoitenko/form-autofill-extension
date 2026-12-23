@@ -1,0 +1,401 @@
+{
+  "ext_description": {
+    "message": "用您保存的信息一键填写求职申请表。数据只保存在浏览器中。"
+  },
+  "cmd_fill": {
+    "message": "填写当前页面上的表单"
+  },
+  "resume": {
+    "message": "简历"
+  },
+  "resumes": {
+    "message": "简历"
+  },
+  "fields": {
+    "message": "字段"
+  },
+  "applications": {
+    "message": "申请记录"
+  },
+  "behavior": {
+    "message": "行为"
+  },
+  "settings": {
+    "message": "设置"
+  },
+  "value": {
+    "message": "值"
+  },
+  "keywords": {
+    "message": "关键词"
+  },
+  "save": {
+    "message": "保存"
+  },
+  "close": {
+    "message": "关闭"
+  },
+  "fill_form": {
+    "message": "填写表单"
+  },
+  "auto_site": {
+    "message": "在此网站上自动填写"
+  },
+  "add_application": {
+    "message": "添加申请"
+  },
+  "learn_page": {
+    "message": "记住我在页面上填写的内容"
+  },
+  "learned_title": {
+    "message": "您填写的内容"
+  },
+  "learned_hint": {
+    "message": "勾选要记住的内容。下次这些字段会自动填写。"
+  },
+  "save_selected": {
+    "message": "保存所选"
+  },
+  "missing_title": {
+    "message": "仍为空"
+  },
+  "missing_hint": {
+    "message": "输入一个值，该字段就会被填写并记住，以后可用。"
+  },
+  "log_added": {
+    "message": "申请已添加到列表"
+  },
+  "log_linked": {
+    "message": "申请已关联到已保存的职位"
+  },
+  "field_saved": {
+    "message": "字段“$1”已保存"
+  },
+  "field_saved_filled": {
+    "message": "字段“$1”已保存并填写"
+  },
+  "save_failed": {
+    "message": "保存失败：$1"
+  },
+  "save_named": {
+    "message": "保存“$1”"
+  },
+  "filling": {
+    "message": "正在填写…"
+  },
+  "no_empty_fields": {
+    "message": "没有匹配的空字段"
+  },
+  "no_values_below": {
+    "message": "还没有值，请在下方或设置中输入"
+  },
+  "no_values": {
+    "message": "请先在设置中输入您的值"
+  },
+  "page_unsupported": {
+    "message": "扩展程序无法在此页面上使用"
+  },
+  "remember_named": {
+    "message": "记住“$1”"
+  },
+  "nothing_new": {
+    "message": "页面上没有新填写的字段"
+  },
+  "remembered_count": {
+    "message": "已记住的字段数：$1"
+  },
+  "nothing_selected": {
+    "message": "未选择任何内容"
+  },
+  "app_added": {
+    "message": "申请已添加"
+  },
+  "app_updated": {
+    "message": "申请已更新"
+  },
+  "app_failed": {
+    "message": "无法添加申请"
+  },
+  "no_resume": {
+    "message": "不附加"
+  },
+  "service_page": {
+    "message": "扩展程序无法在浏览器内部页面上使用"
+  },
+  "insecure": {
+    "message": "$1 — 连接未加密，数据可能被截获"
+  },
+  "result_filled": {
+    "message": "已填写 — $1"
+  },
+  "result_resume": {
+    "message": "已附加简历“$1”"
+  },
+  "toast_logged": {
+    "message": "申请已添加"
+  },
+  "toast_nothing": {
+    "message": "未找到匹配的空字段"
+  },
+  "options_title": {
+    "message": "Form Autofill — 设置"
+  },
+  "your_data": {
+    "message": "您的表单信息"
+  },
+  "lead": {
+    "message": "值只需输入一次。新字段由名称（表单中通常的写法）和要填入的内容组成。更改会自动保存。"
+  },
+  "col_name": {
+    "message": "名称"
+  },
+  "col_date": {
+    "message": "日期"
+  },
+  "col_vacancy": {
+    "message": "职位"
+  },
+  "col_status": {
+    "message": "状态"
+  },
+  "csv_site": {
+    "message": "网站"
+  },
+  "csv_link": {
+    "message": "链接"
+  },
+  "add_field": {
+    "message": "添加字段"
+  },
+  "export": {
+    "message": "导出"
+  },
+  "import": {
+    "message": "导入"
+  },
+  "reset": {
+    "message": "重置"
+  },
+  "add_file": {
+    "message": "添加文件"
+  },
+  "export_csv": {
+    "message": "导出为 CSV"
+  },
+  "resumes_note": {
+    "message": "填写之前，请在扩展程序窗口中选择要用的简历。最多 10 个文件，每个不超过 5 MB，仅保存在此设备上。"
+  },
+  "apps_note": {
+    "message": "当您填写表单时，或在职位页面上点击扩展程序窗口中的“添加申请”按钮时，申请会自动添加。职位描述会一并保存，以防页面被删除。"
+  },
+  "opt_language": {
+    "message": "语言"
+  },
+  "opt_language_hint": {
+    "message": "“自动”表示跟随浏览器的语言。"
+  },
+  "lang_auto": {
+    "message": "自动（浏览器语言）"
+  },
+  "opt_overwrite": {
+    "message": "覆盖已填写的字段"
+  },
+  "opt_overwrite_hint": {
+    "message": "默认情况下，扩展程序只填写空字段。"
+  },
+  "opt_autolog": {
+    "message": "填写表单时添加申请"
+  },
+  "opt_autolog_hint": {
+    "message": "当您用按钮或快捷键填写表单时，该职位会以“已发送”状态进入申请记录。如果改变了主意，可以更改状态或删除记录。"
+  },
+  "opt_sync": {
+    "message": "在设备之间同步字段"
+  },
+  "opt_sync_hint": {
+    "message": "通过浏览器帐号：字段列表及其值会出现在您其他已开启扩展程序同步的设备上。简历、申请记录和网站列表保留在此设备上。"
+  },
+  "opt_frames": {
+    "message": "填写从其他网站嵌入的表单"
+  },
+  "opt_frames_hint": {
+    "message": "当表单通过框架嵌入页面时需要此项。浏览器会请求访问所有 https 网站的权限；扩展程序仍然只在您操作时运行。"
+  },
+  "opt_sites": {
+    "message": "加载时自动填写的网站"
+  },
+  "opt_sites_hint": {
+    "message": "只有在这些网站上，扩展程序才会无需点击而运行。在其他网站上，除非您调用，否则它什么也不做。简历绝不会自动附加。"
+  },
+  "privacy_title": {
+    "message": "隐私与安全"
+  },
+  "p1_t": {
+    "message": "数据留在您手中"
+  },
+  "p1_d": {
+    "message": "所有内容都保存在浏览器中。扩展程序被禁止发起网络请求，不包含任何分析工具或第三方脚本。如果开启同步，字段由浏览器本身通过您的帐号传输。"
+  },
+  "p2_t": {
+    "message": "只在您发出指令时工作"
+  },
+  "p2_d": {
+    "message": "只有在您按下按钮或快捷键的那一刻才会获得页面访问权限，并且仅限当前标签页。"
+  },
+  "p3_t": {
+    "message": "页面只得到最少的信息"
+  },
+  "p3_d": {
+    "message": "网站只会收到其表单中已有字段的值；只有页面上有简历字段时，才会收到简历文件。"
+  },
+  "p4_t": {
+    "message": "跳过隐藏字段"
+  },
+  "p4_d": {
+    "message": "不可见、透明或位于屏幕之外的字段不会被填写。请不要在这里保存密码或支付信息。"
+  },
+  "how_title": {
+    "message": "工作原理"
+  },
+  "h1_d": {
+    "message": "用逗号分隔。会在字段标签、placeholder 以及 <code>name</code>、<code>id</code>、<code>autocomplete</code> 属性中查找。字段名称也算在内。最长的匹配优先。"
+  },
+  "h2_t": {
+    "message": "排除词"
+  },
+  "h2_d": {
+    "message": "<code>-company</code> 的意思是：如果标签中含有 company，这就不是我的字段。"
+  },
+  "h3_t": {
+    "message": "值的备选项"
+  },
+  "h3_d": {
+    "message": "<code>Ukraine | UA | Україна</code> — 文本框填入第一个备选项，下拉列表中则查找任意一个。"
+  },
+  "h4_t": {
+    "message": "引用其他字段"
+  },
+  "h4_d": {
+    "message": "<code>{First name} {Last name}</code> 会填入这些字段的值。值为空的字段不会填写任何内容。"
+  },
+  "count_filled": {
+    "message": "已填写 $1 / $2"
+  },
+  "ph_label": {
+    "message": "例如 Salary expectations"
+  },
+  "ph_value": {
+    "message": "您的值"
+  },
+  "ph_keywords": {
+    "message": "可选：用逗号分隔的同义词、-排除词"
+  },
+  "del_field": {
+    "message": "删除字段"
+  },
+  "del_resume": {
+    "message": "删除简历"
+  },
+  "del_app": {
+    "message": "删除申请"
+  },
+  "del_site": {
+    "message": "移除网站"
+  },
+  "synced": {
+    "message": "已同步"
+  },
+  "sync_failed": {
+    "message": "未同步：$1"
+  },
+  "saved": {
+    "message": "已保存"
+  },
+  "size_mb": {
+    "message": "$1 MB"
+  },
+  "size_kb": {
+    "message": "$1 KB"
+  },
+  "no_resumes": {
+    "message": "还没有文件。请添加简历，每类职位一份。"
+  },
+  "resume_title_hint": {
+    "message": "简历在扩展程序窗口中显示的名称"
+  },
+  "confirm_delete": {
+    "message": "删除“$1”？"
+  },
+  "add_file_failed": {
+    "message": "无法添加文件：$1"
+  },
+  "empty": {
+    "message": "暂无内容。"
+  },
+  "description": {
+    "message": "描述"
+  },
+  "description_hint": {
+    "message": "显示已保存的职位描述"
+  },
+  "no_sites": {
+    "message": "暂无。请在目标网站上通过扩展程序窗口开启。"
+  },
+  "sync_confirm": {
+    "message": "浏览器帐号中已有保存的字段。\n\n确定 — 将它们加载到此设备（此处当前的字段将被替换）。\n取消 — 保留此设备的字段并发送到帐号。"
+  },
+  "reset_confirm": {
+    "message": "要用标准字段集替换所有字段吗？您的值将被删除。"
+  },
+  "import_failed": {
+    "message": "无法导入文件：$1"
+  },
+  "err_file_1mb": {
+    "message": "文件超过 1 MB"
+  },
+  "err_file_5mb": {
+    "message": "文件超过 5 MB"
+  },
+  "err_file_type": {
+    "message": "仅支持 PDF、DOC、DOCX、ODT、RTF 和 TXT 文件"
+  },
+  "err_file_empty": {
+    "message": "文件为空"
+  },
+  "err_max_resumes": {
+    "message": "最多只能保存 10 份简历"
+  },
+  "err_sync_size": {
+    "message": "要同步的数据过多"
+  },
+  "err_fields_list": {
+    "message": "需要一个字段列表"
+  },
+  "err_no_value": {
+    "message": "请输入一个值"
+  },
+  "err_no_label": {
+    "message": "字段没有名称"
+  },
+  "err_too_many_fields": {
+    "message": "字段过多"
+  },
+  "err_service_page": {
+    "message": "浏览器内部页面"
+  },
+  "status_sent": {
+    "message": "已发送"
+  },
+  "status_interview": {
+    "message": "面试"
+  },
+  "status_offer": {
+    "message": "录用通知"
+  },
+  "status_rejected": {
+    "message": "被拒"
+  },
+  "status_not_sent": {
+    "message": "未发送"
+  }
+}

@@ -49,10 +49,10 @@ const afResumes = {
   },
   async add(file) {
     const ext = (file.name.split('.').pop() || '').toLowerCase();
-    if (!AF_FILE_TYPES[ext]) throw new Error('подходят файлы PDF, DOC, DOCX, ODT, RTF и TXT');
-    if (file.size > AF_MAX_FILE) throw new Error('файл больше 5 МБ');
-    if (!file.size) throw new Error('файл пустой');
-    if ((await this.list()).length >= AF_MAX_RESUMES) throw new Error('можно хранить не больше 10 резюме');
+    if (!AF_FILE_TYPES[ext]) throw new Error(afT('err_file_type'));
+    if (file.size > AF_MAX_FILE) throw new Error(afT('err_file_5mb'));
+    if (!file.size) throw new Error(afT('err_file_empty'));
+    if ((await this.list()).length >= AF_MAX_RESUMES) throw new Error(afT('err_max_resumes'));
     const name = file.name.slice(0, 150);
     const record = {
       id: crypto.randomUUID(),

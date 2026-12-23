@@ -6,7 +6,7 @@ const AF_MAX_LEN = 2000;
 
 // Импорт, синхронизация и старые данные — всё проходит через эту чистку.
 function afCleanFields(list) {
-  if (!Array.isArray(list)) throw new Error('Ожидался список полей');
+  if (!Array.isArray(list)) throw new Error(afT('err_fields_list'));
   return list
     .filter((f) => f && typeof f === 'object')
     .slice(0, AF_MAX_FIELDS)
@@ -132,9 +132,9 @@ function afNewKeywords(keywords, label, fields) {
 // названием либо в новое. Возвращает обновлённый список и номер поля в нём.
 async function afRemember(item, value) {
   const text = String(value || '').trim().slice(0, AF_MAX_LEN);
-  if (!text) throw new Error('впишите значение');
+  if (!text) throw new Error(afT('err_no_value'));
   const label = String((item && item.label) || '').trim().slice(0, 200);
-  if (!label) throw new Error('у поля нет названия');
+  if (!label) throw new Error(afT('err_no_label'));
   const data = await chrome.storage.local.get('fields');
   const fields = afCleanFields(Array.isArray(data.fields) ? data.fields : []);
   const same = (f) => f.label.trim().toLowerCase() === label.toLowerCase();
@@ -142,7 +142,7 @@ async function afRemember(item, value) {
   if (index >= 0) {
     fields[index].value = text;
   } else {
-    if (fields.length >= AF_MAX_FIELDS) throw new Error('слишком много полей');
+    if (fields.length >= AF_MAX_FIELDS) throw new Error(afT('err_too_many_fields'));
     fields.push({ label, value: text, keywords: afNewKeywords(item.keywords, label, fields).join(', ') });
     index = fields.length - 1;
   }
@@ -251,8 +251,8 @@ async function triggerFill(tabId, opts) {
 
 function afResultText(result) {
   const parts = [];
-  if (result.count) parts.push('заполнено — ' + result.labels.join(', '));
-  if (result.resume) parts.push('прикреплено резюме «' + result.resume + '»');
+  if (result.count) parts.push(afT('result_filled', result.labels.join(', ')));
+  if (result.resume) parts.push(afT('result_resume', result.resume));
   return parts.join('; ');
 }
 
@@ -288,12 +288,13 @@ async function afSetSite(host, enabled) {
 const AF_MAX_APPS = 500;
 const AF_MAX_DESCRIPTION = 5000;
 const AF_LINK_WINDOW = 24 * 60 * 60 * 1000;
+// Значения — ключи переводов: afT(AF_STATUSES.sent) → «Отправлено».
 const AF_STATUSES = {
-  sent: 'Отправлено',
-  interview: 'Интервью',
-  offer: 'Оффер',
-  rejected: 'Отказ',
-  not_sent: 'Не отправлено',
+  sent: 'status_sent',
+  interview: 'status_interview',
+  offer: 'status_offer',
+  rejected: 'status_rejected',
+  not_sent: 'status_not_sent',
 };
 
 function afCleanApps(list) {
@@ -339,7 +340,7 @@ async function afLogApp(tab, resumeTitle, opts) {
   const auto = !!(opts && opts.auto);
   const description = String((opts && opts.description) || '').slice(0, AF_MAX_DESCRIPTION);
   const url = new URL(tab.url);
-  if (!/^https?:$/.test(url.protocol)) throw new Error('служебная страница');
+  if (!/^https?:$/.test(url.protocol)) throw new Error(afT('err_service_page'));
   const clean = url.origin + url.pathname;
   const title = String(tab.title || url.hostname).slice(0, 200);
   const resume = String(resumeTitle || '').slice(0, 100);

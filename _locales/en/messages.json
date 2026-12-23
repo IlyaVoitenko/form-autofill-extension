@@ -1,0 +1,401 @@
+{
+  "ext_description": {
+    "message": "Fills in job application forms with your saved details in one click. Your data stays in your browser."
+  },
+  "cmd_fill": {
+    "message": "Fill in the form on the current page"
+  },
+  "resume": {
+    "message": "Resume"
+  },
+  "resumes": {
+    "message": "Resumes"
+  },
+  "fields": {
+    "message": "Fields"
+  },
+  "applications": {
+    "message": "Applications"
+  },
+  "behavior": {
+    "message": "Behavior"
+  },
+  "settings": {
+    "message": "Settings"
+  },
+  "value": {
+    "message": "Value"
+  },
+  "keywords": {
+    "message": "Keywords"
+  },
+  "save": {
+    "message": "Save"
+  },
+  "close": {
+    "message": "Close"
+  },
+  "fill_form": {
+    "message": "Fill in form"
+  },
+  "auto_site": {
+    "message": "Fill in automatically on this site"
+  },
+  "add_application": {
+    "message": "Add application"
+  },
+  "learn_page": {
+    "message": "Remember what I filled in on this page"
+  },
+  "learned_title": {
+    "message": "Filled in by you"
+  },
+  "learned_hint": {
+    "message": "Choose what to remember. Next time these fields will be filled in for you."
+  },
+  "save_selected": {
+    "message": "Save selected"
+  },
+  "missing_title": {
+    "message": "Left empty"
+  },
+  "missing_hint": {
+    "message": "Enter a value — the field will be filled in and remembered."
+  },
+  "log_added": {
+    "message": "Application added to your list"
+  },
+  "log_linked": {
+    "message": "Application linked to the saved job"
+  },
+  "field_saved": {
+    "message": "Field “$1” saved"
+  },
+  "field_saved_filled": {
+    "message": "Field “$1” saved and filled in"
+  },
+  "save_failed": {
+    "message": "Could not save: $1"
+  },
+  "save_named": {
+    "message": "Save “$1”"
+  },
+  "filling": {
+    "message": "Filling in…"
+  },
+  "no_empty_fields": {
+    "message": "No matching empty fields"
+  },
+  "no_values_below": {
+    "message": "No values yet — enter them below or in the settings"
+  },
+  "no_values": {
+    "message": "Enter your values in the settings first"
+  },
+  "page_unsupported": {
+    "message": "The extension does not work on this page"
+  },
+  "remember_named": {
+    "message": "Remember “$1”"
+  },
+  "nothing_new": {
+    "message": "No new filled-in fields on this page"
+  },
+  "remembered_count": {
+    "message": "Fields remembered: $1"
+  },
+  "nothing_selected": {
+    "message": "Nothing selected"
+  },
+  "app_added": {
+    "message": "Application added"
+  },
+  "app_updated": {
+    "message": "Application updated"
+  },
+  "app_failed": {
+    "message": "Could not add the application"
+  },
+  "no_resume": {
+    "message": "Do not attach"
+  },
+  "service_page": {
+    "message": "The extension does not work on browser pages"
+  },
+  "insecure": {
+    "message": "$1 — the connection is not encrypted, your data could be intercepted"
+  },
+  "result_filled": {
+    "message": "filled in — $1"
+  },
+  "result_resume": {
+    "message": "resume “$1” attached"
+  },
+  "toast_logged": {
+    "message": "application added"
+  },
+  "toast_nothing": {
+    "message": "no matching empty fields found"
+  },
+  "options_title": {
+    "message": "Form Autofill — settings"
+  },
+  "your_data": {
+    "message": "Your details for forms"
+  },
+  "lead": {
+    "message": "Enter your values once. A new field is a name, the way it is usually labelled in forms, and what to put there. Changes are saved automatically."
+  },
+  "col_name": {
+    "message": "Name"
+  },
+  "col_date": {
+    "message": "Date"
+  },
+  "col_vacancy": {
+    "message": "Job"
+  },
+  "col_status": {
+    "message": "Status"
+  },
+  "csv_site": {
+    "message": "Site"
+  },
+  "csv_link": {
+    "message": "Link"
+  },
+  "add_field": {
+    "message": "Add field"
+  },
+  "export": {
+    "message": "Export"
+  },
+  "import": {
+    "message": "Import"
+  },
+  "reset": {
+    "message": "Reset"
+  },
+  "add_file": {
+    "message": "Add file"
+  },
+  "export_csv": {
+    "message": "Export to CSV"
+  },
+  "resumes_note": {
+    "message": "Choose the resume in the extension popup before filling in a form. Up to 10 files of 5 MB each, stored on this device only."
+  },
+  "apps_note": {
+    "message": "An application is added automatically when you fill in a form, or with the “Add application” button in the extension popup on the job page. The job description is saved with it in case the page is removed."
+  },
+  "opt_language": {
+    "message": "Language"
+  },
+  "opt_language_hint": {
+    "message": "“Automatic” follows your browser."
+  },
+  "lang_auto": {
+    "message": "Automatic (browser language)"
+  },
+  "opt_overwrite": {
+    "message": "Overwrite filled-in fields"
+  },
+  "opt_overwrite_hint": {
+    "message": "By default the extension only touches empty fields."
+  },
+  "opt_autolog": {
+    "message": "Add an application when a form is filled in"
+  },
+  "opt_autolog_hint": {
+    "message": "When you fill in a form with the button or the keyboard shortcut, the job goes to your applications with the status “Sent”. Changed your mind? Change the status or delete the record."
+  },
+  "opt_sync": {
+    "message": "Sync fields between devices"
+  },
+  "opt_sync_hint": {
+    "message": "Through your browser account: the list of fields and their values will appear on your other devices where extension sync is turned on. Resumes, applications and the list of sites stay on this device."
+  },
+  "opt_frames": {
+    "message": "Fill in forms embedded from other sites"
+  },
+  "opt_frames_hint": {
+    "message": "Needed when the form is inserted into the page in a frame. The browser will ask for access to all https sites; the extension still runs only when you tell it to."
+  },
+  "opt_sites": {
+    "message": "Sites filled in automatically on load"
+  },
+  "opt_sites_hint": {
+    "message": "Only here does the extension work without a click. On other sites it does nothing until you call it. A resume is never attached automatically."
+  },
+  "privacy_title": {
+    "message": "Privacy and security"
+  },
+  "p1_t": {
+    "message": "Your data stays with you"
+  },
+  "p1_d": {
+    "message": "Everything is stored in the browser. The extension is not allowed to make network requests and has no analytics or third-party scripts. If you turn on sync, the browser itself transfers the fields through your account."
+  },
+  "p2_t": {
+    "message": "Works only on your command"
+  },
+  "p2_d": {
+    "message": "Access to a page is granted at the moment you press the button or the keyboard shortcut, and only for the current tab."
+  },
+  "p3_t": {
+    "message": "The page gets the minimum"
+  },
+  "p3_d": {
+    "message": "A site receives only the values of the fields its form contains, and the resume file only if the page has a resume field."
+  },
+  "p4_t": {
+    "message": "Hidden fields are skipped"
+  },
+  "p4_d": {
+    "message": "Invisible, transparent and off-screen fields are not filled in. Do not store passwords or payment details here."
+  },
+  "how_title": {
+    "message": "How it works"
+  },
+  "h1_d": {
+    "message": "Comma-separated. They are looked up in the field label, the placeholder and the attributes <code>name</code>, <code>id</code>, <code>autocomplete</code>. The field name counts too. The longest match wins."
+  },
+  "h2_t": {
+    "message": "Negative words"
+  },
+  "h2_d": {
+    "message": "<code>-company</code> means: if the label contains company, this is not my field."
+  },
+  "h3_t": {
+    "message": "Value alternatives"
+  },
+  "h3_d": {
+    "message": "<code>Ukraine | UA | Україна</code> — a text field gets the first alternative, a dropdown is searched for any of them."
+  },
+  "h4_t": {
+    "message": "References to other fields"
+  },
+  "h4_d": {
+    "message": "<code>{First name} {Last name}</code> inserts the values of those fields. A field with an empty value fills in nothing."
+  },
+  "count_filled": {
+    "message": "$1 of $2 filled in"
+  },
+  "ph_label": {
+    "message": "E.g. Salary expectations"
+  },
+  "ph_value": {
+    "message": "Your value"
+  },
+  "ph_keywords": {
+    "message": "Optional: comma-separated synonyms, -negative words"
+  },
+  "del_field": {
+    "message": "Delete field"
+  },
+  "del_resume": {
+    "message": "Delete resume"
+  },
+  "del_app": {
+    "message": "Delete application"
+  },
+  "del_site": {
+    "message": "Remove site"
+  },
+  "synced": {
+    "message": "Synced"
+  },
+  "sync_failed": {
+    "message": "Not synced: $1"
+  },
+  "saved": {
+    "message": "Saved"
+  },
+  "size_mb": {
+    "message": "$1 MB"
+  },
+  "size_kb": {
+    "message": "$1 KB"
+  },
+  "no_resumes": {
+    "message": "No files yet. Add a resume — one for each type of job."
+  },
+  "resume_title_hint": {
+    "message": "The name shown for this resume in the extension popup"
+  },
+  "confirm_delete": {
+    "message": "Delete “$1”?"
+  },
+  "add_file_failed": {
+    "message": "Could not add the file: $1"
+  },
+  "empty": {
+    "message": "Nothing here yet."
+  },
+  "description": {
+    "message": "Description"
+  },
+  "description_hint": {
+    "message": "Show the saved job description"
+  },
+  "no_sites": {
+    "message": "None yet. Turn it on in the extension popup on the site you need."
+  },
+  "sync_confirm": {
+    "message": "Your browser account already has saved fields.\n\nOK — load them onto this device (the current fields here will be replaced).\nCancel — keep this device's fields and send them to the account."
+  },
+  "reset_confirm": {
+    "message": "Replace all fields with the standard set? Your values will be deleted."
+  },
+  "import_failed": {
+    "message": "Could not import the file: $1"
+  },
+  "err_file_1mb": {
+    "message": "the file is larger than 1 MB"
+  },
+  "err_file_5mb": {
+    "message": "the file is larger than 5 MB"
+  },
+  "err_file_type": {
+    "message": "only PDF, DOC, DOCX, ODT, RTF and TXT files are accepted"
+  },
+  "err_file_empty": {
+    "message": "the file is empty"
+  },
+  "err_max_resumes": {
+    "message": "no more than 10 resumes can be stored"
+  },
+  "err_sync_size": {
+    "message": "too much data to sync"
+  },
+  "err_fields_list": {
+    "message": "A list of fields was expected"
+  },
+  "err_no_value": {
+    "message": "enter a value"
+  },
+  "err_no_label": {
+    "message": "the field has no name"
+  },
+  "err_too_many_fields": {
+    "message": "too many fields"
+  },
+  "err_service_page": {
+    "message": "browser page"
+  },
+  "status_sent": {
+    "message": "Sent"
+  },
+  "status_interview": {
+    "message": "Interview"
+  },
+  "status_offer": {
+    "message": "Offer"
+  },
+  "status_rejected": {
+    "message": "Rejected"
+  },
+  "status_not_sent": {
+    "message": "Not sent"
+  }
+}

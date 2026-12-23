@@ -1,4 +1,4 @@
-importScripts('resumes.js', 'trigger.js', 'sync.js');
+importScripts('i18n.js', 'resumes.js', 'trigger.js', 'sync.js');
 
 // Хранилище недоступно скриптам на страницах — только самому расширению.
 chrome.storage.local.setAccessLevel({ accessLevel: 'TRUSTED_CONTEXTS' }).catch(() => {});
@@ -71,7 +71,11 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     const hosts = await afAllowedSites();
     if (!hosts.includes(url.hostname)) return null;
     const { fields, defs } = await afLoad();
-    if (msg.type === 'af-defs') return { defs };
+    if (msg.type === 'af-defs') {
+      await afI18n();
+      // Текст уведомления готовим здесь: у скрипта на странице нет доступа к переводам.
+      return { defs, filled: afT('result_filled') };
+    }
     return afPick(fields, msg.need);
   })().then(sendResponse, () => sendResponse(null));
   return true;
@@ -81,9 +85,10 @@ chrome.commands.onCommand.addListener(async (command, tab) => {
   if (command !== 'fill-form' || !tab || !tab.id) return;
   try {
     const result = await afFillAndLog(tab);
+    await afI18n();
     const text = afResultText(result);
-    const note = result.logged === 'added' || result.logged === 'linked' ? '; отклик добавлен' : '';
-    const message = 'Form Autofill: ' + (text ? text + note : 'подходящих пустых полей не найдено');
+    const note = result.logged === 'added' || result.logged === 'linked' ? '; ' + afT('toast_logged') : '';
+    const message = 'Form Autofill: ' + (text ? text + note : afT('toast_nothing'));
     await chrome.scripting.executeScript({
       target: { tabId: tab.id },
       func: (text) => window.__formAutofill && window.__formAutofill.toast(text),

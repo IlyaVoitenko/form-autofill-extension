@@ -1,0 +1,401 @@
+{
+  "ext_description": {
+    "message": "保存した情報で求人応募フォームをワンクリックで入力します。データはブラウザ内にのみ保存されます。"
+  },
+  "cmd_fill": {
+    "message": "現在のページのフォームに入力する"
+  },
+  "resume": {
+    "message": "履歴書"
+  },
+  "resumes": {
+    "message": "履歴書"
+  },
+  "fields": {
+    "message": "項目"
+  },
+  "applications": {
+    "message": "応募"
+  },
+  "behavior": {
+    "message": "動作"
+  },
+  "settings": {
+    "message": "設定"
+  },
+  "value": {
+    "message": "値"
+  },
+  "keywords": {
+    "message": "キーワード"
+  },
+  "save": {
+    "message": "保存"
+  },
+  "close": {
+    "message": "閉じる"
+  },
+  "fill_form": {
+    "message": "フォームに入力"
+  },
+  "auto_site": {
+    "message": "このサイトでは自動で入力する"
+  },
+  "add_application": {
+    "message": "応募を追加"
+  },
+  "learn_page": {
+    "message": "ページに入力した内容を記憶"
+  },
+  "learned_title": {
+    "message": "自分で入力した項目"
+  },
+  "learned_hint": {
+    "message": "記憶する項目を選んでください。次回からこれらの項目は自動で入力されます。"
+  },
+  "save_selected": {
+    "message": "選択した項目を保存"
+  },
+  "missing_title": {
+    "message": "未入力の項目"
+  },
+  "missing_hint": {
+    "message": "値を入力すると、その項目に入力され、次回のために記憶されます。"
+  },
+  "log_added": {
+    "message": "応募を一覧に追加しました"
+  },
+  "log_linked": {
+    "message": "応募を保存済みの求人に関連付けました"
+  },
+  "field_saved": {
+    "message": "「$1」を保存しました"
+  },
+  "field_saved_filled": {
+    "message": "「$1」を保存して入力しました"
+  },
+  "save_failed": {
+    "message": "保存できませんでした: $1"
+  },
+  "save_named": {
+    "message": "「$1」を保存"
+  },
+  "filling": {
+    "message": "入力中…"
+  },
+  "no_empty_fields": {
+    "message": "該当する空欄はありません"
+  },
+  "no_values_below": {
+    "message": "まだ値がありません。下の欄か設定で入力してください"
+  },
+  "no_values": {
+    "message": "先に設定で値を入力してください"
+  },
+  "page_unsupported": {
+    "message": "このページでは拡張機能を使えません"
+  },
+  "remember_named": {
+    "message": "「$1」を記憶"
+  },
+  "nothing_new": {
+    "message": "このページに新しく入力された項目はありません"
+  },
+  "remembered_count": {
+    "message": "記憶した項目: $1"
+  },
+  "nothing_selected": {
+    "message": "何も選択されていません"
+  },
+  "app_added": {
+    "message": "応募を追加しました"
+  },
+  "app_updated": {
+    "message": "応募を更新しました"
+  },
+  "app_failed": {
+    "message": "応募を追加できませんでした"
+  },
+  "no_resume": {
+    "message": "添付しない"
+  },
+  "service_page": {
+    "message": "ブラウザの内部ページでは拡張機能を使えません"
+  },
+  "insecure": {
+    "message": "$1 — 接続が暗号化されていないため、データが傍受されるおそれがあります"
+  },
+  "result_filled": {
+    "message": "入力しました — $1"
+  },
+  "result_resume": {
+    "message": "履歴書「$1」を添付しました"
+  },
+  "toast_logged": {
+    "message": "応募を追加しました"
+  },
+  "toast_nothing": {
+    "message": "該当する空欄が見つかりませんでした"
+  },
+  "options_title": {
+    "message": "Form Autofill — 設定"
+  },
+  "your_data": {
+    "message": "フォーム用のあなたの情報"
+  },
+  "lead": {
+    "message": "値は一度入力するだけです。新しい項目は、フォームでよく使われる項目名と、そこに入力する値の組み合わせです。変更は自動で保存されます。"
+  },
+  "col_name": {
+    "message": "項目名"
+  },
+  "col_date": {
+    "message": "日付"
+  },
+  "col_vacancy": {
+    "message": "求人"
+  },
+  "col_status": {
+    "message": "ステータス"
+  },
+  "csv_site": {
+    "message": "サイト"
+  },
+  "csv_link": {
+    "message": "リンク"
+  },
+  "add_field": {
+    "message": "項目を追加"
+  },
+  "export": {
+    "message": "エクスポート"
+  },
+  "import": {
+    "message": "インポート"
+  },
+  "reset": {
+    "message": "リセット"
+  },
+  "add_file": {
+    "message": "ファイルを追加"
+  },
+  "export_csv": {
+    "message": "CSV にエクスポート"
+  },
+  "resumes_note": {
+    "message": "使う履歴書は、入力の前に拡張機能のウィンドウで選びます。1 ファイル 5 MB まで、最大 10 ファイル。この端末にのみ保存されます。"
+  },
+  "apps_note": {
+    "message": "応募は、フォームに入力したとき、または求人ページで拡張機能のウィンドウの「応募を追加」ボタンを押したときに自動で追加されます。ページが削除された場合に備えて、求人の本文も一緒に保存されます。"
+  },
+  "opt_language": {
+    "message": "言語"
+  },
+  "opt_language_hint": {
+    "message": "「自動」はブラウザの言語に合わせます。"
+  },
+  "lang_auto": {
+    "message": "自動（ブラウザの言語）"
+  },
+  "opt_overwrite": {
+    "message": "入力済みの項目を上書きする"
+  },
+  "opt_overwrite_hint": {
+    "message": "既定では、拡張機能は空欄にのみ入力します。"
+  },
+  "opt_autolog": {
+    "message": "フォームへの入力時に応募を追加する"
+  },
+  "opt_autolog_hint": {
+    "message": "ボタンまたはショートカットキーでフォームに入力すると、その求人が「送信済み」のステータスで応募に追加されます。応募をやめた場合は、ステータスを変更するか記録を削除してください。"
+  },
+  "opt_sync": {
+    "message": "端末間で項目を同期する"
+  },
+  "opt_sync_hint": {
+    "message": "ブラウザのアカウント経由で、項目の一覧と値が、拡張機能の同期を有効にしているほかの端末にも表示されます。履歴書、応募、サイトの一覧はこの端末に残ります。"
+  },
+  "opt_frames": {
+    "message": "ほかのサイトから埋め込まれたフォームにも入力する"
+  },
+  "opt_frames_hint": {
+    "message": "フォームがフレームでページに埋め込まれている場合に必要です。ブラウザがすべての https サイトへのアクセスを求めますが、拡張機能が動くのはこれまでどおりあなたが操作したときだけです。"
+  },
+  "opt_sites": {
+    "message": "読み込み時に自動で入力するサイト"
+  },
+  "opt_sites_hint": {
+    "message": "拡張機能がクリックなしで動くのはここに挙げたサイトだけです。ほかのサイトでは、呼び出すまで何もしません。履歴書が自動で添付されることはありません。"
+  },
+  "privacy_title": {
+    "message": "プライバシーとセキュリティ"
+  },
+  "p1_t": {
+    "message": "データはあなたの手元に残ります"
+  },
+  "p1_d": {
+    "message": "すべてブラウザ内に保存されます。拡張機能はネットワーク通信を禁止されており、アクセス解析や外部のスクリプトも含みません。同期を有効にした場合は、ブラウザ自身があなたのアカウント経由で項目を転送します。"
+  },
+  "p2_t": {
+    "message": "あなたの操作でのみ動きます"
+  },
+  "p2_d": {
+    "message": "ページへのアクセスは、ボタンまたはショートカットキーを押した時点で、現在のタブに対してのみ与えられます。"
+  },
+  "p3_t": {
+    "message": "ページに渡すのは最小限"
+  },
+  "p3_d": {
+    "message": "サイトに渡されるのは、そのフォームにある項目の値だけです。履歴書ファイルは、ページに履歴書用の欄がある場合にのみ渡されます。"
+  },
+  "p4_t": {
+    "message": "隠し項目はスキップ"
+  },
+  "p4_d": {
+    "message": "見えない項目、透明な項目、画面の外に置かれた項目には入力しません。パスワードや支払い情報はここに保存しないでください。"
+  },
+  "how_title": {
+    "message": "仕組み"
+  },
+  "h1_d": {
+    "message": "カンマで区切ります。項目のラベル、プレースホルダー、および <code>name</code>、<code>id</code>、<code>autocomplete</code> 属性の中から探します。項目名も対象です。最も長く一致したものが優先されます。"
+  },
+  "h2_t": {
+    "message": "除外キーワード"
+  },
+  "h2_d": {
+    "message": "<code>-company</code> は「ラベルに company が含まれていたら、この項目ではない」という意味です。"
+  },
+  "h3_t": {
+    "message": "値の候補"
+  },
+  "h3_d": {
+    "message": "<code>Ukraine | UA | Україна</code> — テキスト欄には最初の候補が入り、選択リストではいずれかの候補を探します。"
+  },
+  "h4_t": {
+    "message": "ほかの項目の参照"
+  },
+  "h4_d": {
+    "message": "<code>{First name} {Last name}</code> と書くと、それらの項目の値が入ります。値が空の項目は何も入力しません。"
+  },
+  "count_filled": {
+    "message": "$2 件中 $1 件入力済み"
+  },
+  "ph_label": {
+    "message": "例: Salary expectations"
+  },
+  "ph_value": {
+    "message": "あなたの値"
+  },
+  "ph_keywords": {
+    "message": "任意: カンマ区切りの類義語、-除外キーワード"
+  },
+  "del_field": {
+    "message": "項目を削除"
+  },
+  "del_resume": {
+    "message": "履歴書を削除"
+  },
+  "del_app": {
+    "message": "応募を削除"
+  },
+  "del_site": {
+    "message": "サイトを削除"
+  },
+  "synced": {
+    "message": "同期しました"
+  },
+  "sync_failed": {
+    "message": "同期できませんでした: $1"
+  },
+  "saved": {
+    "message": "保存しました"
+  },
+  "size_mb": {
+    "message": "$1 MB"
+  },
+  "size_kb": {
+    "message": "$1 KB"
+  },
+  "no_resumes": {
+    "message": "まだファイルがありません。求人の種類ごとに履歴書を 1 つずつ追加してください。"
+  },
+  "resume_title_hint": {
+    "message": "拡張機能のウィンドウに表示される履歴書の名前"
+  },
+  "confirm_delete": {
+    "message": "「$1」を削除しますか？"
+  },
+  "add_file_failed": {
+    "message": "ファイルを追加できませんでした: $1"
+  },
+  "empty": {
+    "message": "まだ何もありません。"
+  },
+  "description": {
+    "message": "説明"
+  },
+  "description_hint": {
+    "message": "保存した求人の本文を表示"
+  },
+  "no_sites": {
+    "message": "まだありません。対象のサイトで拡張機能のウィンドウから有効にします。"
+  },
+  "sync_confirm": {
+    "message": "ブラウザのアカウントには、すでに保存された項目があります。\n\nOK — それらをこの端末に読み込む（この端末の現在の項目は置き換えられます）。\nキャンセル — この端末の項目を残して、アカウントに送信する。"
+  },
+  "reset_confirm": {
+    "message": "すべての項目を標準のセットに置き換えますか？入力した値は削除されます。"
+  },
+  "import_failed": {
+    "message": "ファイルをインポートできませんでした: $1"
+  },
+  "err_file_1mb": {
+    "message": "ファイルが 1 MB を超えています"
+  },
+  "err_file_5mb": {
+    "message": "ファイルが 5 MB を超えています"
+  },
+  "err_file_type": {
+    "message": "使用できるのは PDF、DOC、DOCX、ODT、RTF、TXT ファイルです"
+  },
+  "err_file_empty": {
+    "message": "ファイルが空です"
+  },
+  "err_max_resumes": {
+    "message": "保存できる履歴書は 10 件までです"
+  },
+  "err_sync_size": {
+    "message": "同期するデータが多すぎます"
+  },
+  "err_fields_list": {
+    "message": "項目のリストが必要です"
+  },
+  "err_no_value": {
+    "message": "値を入力してください"
+  },
+  "err_no_label": {
+    "message": "項目に名前がありません"
+  },
+  "err_too_many_fields": {
+    "message": "項目が多すぎます"
+  },
+  "err_service_page": {
+    "message": "ブラウザの内部ページ"
+  },
+  "status_sent": {
+    "message": "送信済み"
+  },
+  "status_interview": {
+    "message": "面接"
+  },
+  "status_offer": {
+    "message": "内定"
+  },
+  "status_rejected": {
+    "message": "不採用"
+  },
+  "status_not_sent": {
+    "message": "未送信"
+  }
+}

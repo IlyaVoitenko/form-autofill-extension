@@ -6,7 +6,7 @@ An extension for Chrome, Brave and other Chromium browsers. It fills the usual f
 
 The field list is editable: add any field of your own and the extension finds it in a form by its label.
 
-> The interface is in Russian for now. Button names below are given as they appear on screen, with a translation in brackets.
+> The interface is available in 12 languages and follows your browser language; you can pick another one in the settings. Button names below are given as in the English interface.
 
 ## Features
 
@@ -21,6 +21,7 @@ The field list is editable: add any field of your own and the extension finds it
 - Optional sync of fields between devices through the browser account.
 - Export and import of fields as JSON, export of applications as CSV.
 - Data stays in the browser; the extension is not allowed to make network requests.
+- Interface in 12 languages, switchable in the settings.
 
 ## Installation
 
@@ -39,25 +40,25 @@ To update, replace the files in the folder and press the reload button on the ex
 
 1. In the settings, enter values for the fields you need. Changes are saved automatically.
 2. Open a page with a form.
-3. Click the extension icon → **Заполнить форму** (Fill form), or press `Alt+Shift+F` (`⌥⇧F` on a Mac).
+3. Click the extension icon → **Fill in form**, or press `Alt+Shift+F` (`⌥⇧F` on a Mac).
 
 Filled fields are highlighted, and the extension lists which fields it filled. Fields that already contain something are left alone by default.
 
 ### Fields left empty
 
-After filling, the popup lists the visible fields that stayed empty under **Остались пустыми** (Left empty): both fields missing from your settings and fields that have no value yet. Type a value next to one and press **Сохранить** (Save). The field on the page is filled right away, and the extension remembers it: the name is taken from the label in the form, and keywords from the field's technical names, so you do not have to write them yourself. Passwords, search boxes, hidden fields and long open questions are not offered.
+After filling, the popup lists the visible fields that stayed empty under **Left empty**: both fields missing from your settings and fields that have no value yet. Type a value next to one and press **Save**. The field on the page is filled right away, and the extension remembers it: the name is taken from the label in the form, and keywords from the field's technical names, so you do not have to write them yourself. Passwords, search boxes, hidden fields and long open questions are not offered.
 
 ### Resumes
 
-In the **Резюме** (Resumes) section of the settings, add files (PDF, DOC, DOCX, ODT, RTF, TXT; up to 10 files of 5 MB each) and give them clear names, for example "Frontend EN". Before filling, pick the one you need in the extension popup: it is attached to the upload field labelled resume or CV. The choice is remembered and also applies to the keyboard shortcut. Cover letter and photo fields are not touched.
+In the **Resumes** section of the settings, add files (PDF, DOC, DOCX, ODT, RTF, TXT; up to 10 files of 5 MB each) and give them clear names, for example "Frontend EN". Before filling, pick the one you need in the extension popup: it is attached to the upload field labelled resume or CV. The choice is remembered and also applies to the keyboard shortcut. Cover letter and photo fields are not touched.
 
 ### Applications
 
-When you fill a form with the button or the keyboard shortcut, the vacancy is added to **Отклики** (Applications) in the settings with the status Sent: date, page title, site and resume. If you changed your mind, set the status to **Не отправлено** (Not sent) or delete the record. Statuses: Sent, Interview, Offer, Rejected, Not sent. Automatic adding can be turned off in the settings; autofill on page load never adds an application.
+When you fill a form with the button or the keyboard shortcut, the vacancy is added to **Applications** in the settings with the status Sent: date, page title, site and resume. If you changed your mind, set the status to **Not sent** or delete the record. Statuses: Sent, Interview, Offer, Rejected, Not sent. Automatic adding can be turned off in the settings; autofill on page load never adds an application.
 
-The text of the job description is saved with the record, in case the page is removed later. Press **Описание** (Description) next to a vacancy to read it. Menus, footers, forms and hidden blocks are left out, and the text is limited to 5,000 characters.
+The text of the job description is saved with the record, in case the page is removed later. Press **Description** next to a vacancy to read it. Menus, footers, forms and hidden blocks are left out, and the text is limited to 5,000 characters.
 
-If the description and the form are on different pages, open the description first and press **Добавить отклик** (Add application) in the popup, then go to the form and fill it. The form is attached to the saved vacancy instead of creating a second record. This works for a vacancy saved on the same site within the last 24 hours.
+If the description and the form are on different pages, open the description first and press **Add application** in the popup, then go to the form and fill it. The form is attached to the saved vacancy instead of creating a second record. This works for a vacancy saved on the same site within the last 24 hours.
 
 A short video (71 seconds, no sound, captions in Russian) shows the whole flow: [docs/how-to-add-vacancies.webm](docs/how-to-add-vacancies.webm).
 
@@ -65,21 +66,25 @@ Everything is stored in the browser only. The address is saved without query par
 
 ### Remembering what you typed
 
-Fill the fields on the page by hand, open the popup and press **Запомнить заполненное на странице** (Remember what is filled on the page). The popup lists the filled fields the extension does not know yet, with your values. Switch off the ones you do not need, correct a value if necessary and press **Сохранить выбранные** (Save selected). Passwords, hidden fields and long free-text answers are never read.
+Fill the fields on the page by hand, open the popup and press **Remember what I filled in on this page**. The popup lists the filled fields the extension does not know yet, with your values. Switch off the ones you do not need, correct a value if necessary and press **Save selected**. Passwords, hidden fields and long free-text answers are never read.
+
+### Interface language
+
+The interface is translated into English, German, Spanish, French, Italian, Japanese, Polish, Portuguese (Brazil), Russian, Turkish, Ukrainian and Simplified Chinese. By default the extension follows the browser language and falls back to English. To choose a language yourself, open the settings → **Behavior** → **Language**; the change applies immediately, including the popup and the notifications on pages. Field names in the default set stay in English: they are matched against the labels of forms, not shown as interface text.
 
 ### Sync
 
-The **Синхронизировать поля между устройствами** (Sync fields between devices) switch in the settings sends the field list and values through the browser account. On the other device, install the extension and turn on the same switch. Only fields are synced: resumes, applications and the site list stay on the device. It works where the browser syncs extension data (in Chrome, with sync turned on; in Brave it may not work).
+The **Sync fields between devices** switch in the settings sends the field list and values through the browser account. On the other device, install the extension and turn on the same switch. Only fields are synced: resumes, applications and the site list stay on the device. It works where the browser syncs extension data (in Chrome, with sync turned on; in Brave it may not work).
 
 An extension installed from a folder gets an ID that depends on the folder path, so two devices usually end up with different IDs and do not share synced data. Sync between devices works reliably once the extension is installed from the store.
 
 ### Autofill on a site
 
-To have a form filled as soon as the page loads, open the popup on that site and turn on **Заполнять на этом сайте автоматически** (Fill automatically on this site). The browser asks for access to that site. It works only over https and only in the main frame of the page. In forms split into steps, the fields of the next step are filled as they appear, without a page reload; a field you cleared yourself is not filled again. The list of such sites is shown in the settings, where a site can also be removed.
+To have a form filled as soon as the page loads, open the popup on that site and turn on **Fill in automatically on this site**. The browser asks for access to that site. It works only over https and only in the main frame of the page. In forms split into steps, the fields of the next step are filled as they appear, without a page reload; a field you cleared yourself is not filled again. The list of such sites is shown in the settings, where a site can also be removed.
 
 ### Embedded forms
 
-If an application form is embedded from another site (in a frame), turn on **Заполнять формы, встроенные с других сайтов** (Fill forms embedded from other sites) in the settings. The browser asks for access to all https sites; the extension still runs only when you call it.
+If an application form is embedded from another site (in a frame), turn on **Fill in forms embedded from other sites** in the settings. The browser asks for access to all https sites; the extension still runs only when you call it.
 
 ## Configuring fields
 
@@ -99,7 +104,7 @@ The default set: First name, Last name, Full name, Email, Phone, Country, City, 
 
 ## Privacy and security
 
-- **Your data stays with you.** Fields, resumes and applications are kept in the extension's storage. The CSP forbids the extension any network requests; there is no analytics and no third-party scripts. The one exception is sync, if you turn it on: then the browser itself transfers the fields through your account.
+- **Your data stays with you.** Fields, resumes and applications are kept in the extension's storage. The CSP forbids the extension any network requests (it may only read its own bundled files, such as translations); there is no analytics and no third-party scripts. The one exception is sync, if you turn it on: then the browser itself transfers the fields through your account.
 - **Minimal permissions.** There is no permanent access to sites. Access to a page exists only for the current tab at the moment you call the extension.
 - **The page gets the minimum.** First only names and keywords are passed to the page. Values are sent only for fields that were actually found in the form, and the resume file only if the page has a resume field. A resume is never attached automatically, without your command.
 - **Storage is closed to pages.** Scripts on sites cannot read the saved data.
@@ -126,7 +131,8 @@ Worth keeping in mind:
 - A resume is attached to regular file upload fields; it may not work on sites with a custom uploader.
 - Custom dropdowns are filled by typing and picking an option, which may not work on some sites.
 - The extension does not work on browser service pages (`chrome://`, the extension store).
-- The interface is in Russian only and in a dark theme only.
+- Dark theme only.
+- The English, Russian and Ukrainian texts are the reference ones. The other translations were not reviewed by native speakers; corrections are welcome in `_locales/<language>/messages.json`.
 
 ## Tests
 
@@ -153,6 +159,8 @@ Unit tests cover the logic without a browser; end-to-end tests run the extension
 | `trigger.js` | The trusted part: reads the data and decides what to give the page; logs applications. |
 | `resumes.js` | Storage for resume files (IndexedDB). |
 | `sync.js` | Sync of fields through the browser account. |
+| `i18n.js` | Loads interface texts and lets the user choose the language. |
+| `_locales/` | Interface texts, one `messages.json` per language. |
 | `background.js` | Background script: the keyboard shortcut and autofill on allowed sites. |
 | `auto.js` | Starts autofill when a page loads. |
 | `popup.*` | The extension popup. |

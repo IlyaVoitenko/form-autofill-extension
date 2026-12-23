@@ -1,0 +1,401 @@
+{
+  "ext_description": {
+    "message": "Wypełnia formularze aplikacyjne o pracę Twoimi zapisanymi danymi jednym kliknięciem. Dane zostają w przeglądarce."
+  },
+  "cmd_fill": {
+    "message": "Wypełnij formularz na bieżącej stronie"
+  },
+  "resume": {
+    "message": "CV"
+  },
+  "resumes": {
+    "message": "CV"
+  },
+  "fields": {
+    "message": "Pola"
+  },
+  "applications": {
+    "message": "Aplikacje"
+  },
+  "behavior": {
+    "message": "Zachowanie"
+  },
+  "settings": {
+    "message": "Ustawienia"
+  },
+  "value": {
+    "message": "Wartość"
+  },
+  "keywords": {
+    "message": "Słowa kluczowe"
+  },
+  "save": {
+    "message": "Zapisz"
+  },
+  "close": {
+    "message": "Zamknij"
+  },
+  "fill_form": {
+    "message": "Wypełnij formularz"
+  },
+  "auto_site": {
+    "message": "Wypełniaj automatycznie na tej stronie"
+  },
+  "add_application": {
+    "message": "Dodaj aplikację"
+  },
+  "learn_page": {
+    "message": "Zapamiętaj to, co wypełniono na stronie"
+  },
+  "learned_title": {
+    "message": "Wypełnione przez Ciebie"
+  },
+  "learned_hint": {
+    "message": "Zaznacz, co zapamiętać. Następnym razem te pola wypełnią się same."
+  },
+  "save_selected": {
+    "message": "Zapisz zaznaczone"
+  },
+  "missing_title": {
+    "message": "Pozostały puste"
+  },
+  "missing_hint": {
+    "message": "Wpisz wartość — pole zostanie wypełnione i zapamiętane na przyszłość."
+  },
+  "log_added": {
+    "message": "Aplikacja dodana do listy"
+  },
+  "log_linked": {
+    "message": "Aplikacja powiązana z zapisaną ofertą"
+  },
+  "field_saved": {
+    "message": "Pole „$1” zapisane"
+  },
+  "field_saved_filled": {
+    "message": "Pole „$1” zapisane i wypełnione"
+  },
+  "save_failed": {
+    "message": "Nie udało się zapisać: $1"
+  },
+  "save_named": {
+    "message": "Zapisz „$1”"
+  },
+  "filling": {
+    "message": "Wypełniam…"
+  },
+  "no_empty_fields": {
+    "message": "Brak pasujących pustych pól"
+  },
+  "no_values_below": {
+    "message": "Nie ma jeszcze wartości — wpisz je poniżej lub w ustawieniach"
+  },
+  "no_values": {
+    "message": "Najpierw wpisz swoje wartości w ustawieniach"
+  },
+  "page_unsupported": {
+    "message": "Na tej stronie rozszerzenie nie działa"
+  },
+  "remember_named": {
+    "message": "Zapamiętaj „$1”"
+  },
+  "nothing_new": {
+    "message": "Na stronie nie ma nowych wypełnionych pól"
+  },
+  "remembered_count": {
+    "message": "Zapamiętane pola: $1"
+  },
+  "nothing_selected": {
+    "message": "Nic nie zaznaczono"
+  },
+  "app_added": {
+    "message": "Aplikacja dodana"
+  },
+  "app_updated": {
+    "message": "Aplikacja zaktualizowana"
+  },
+  "app_failed": {
+    "message": "Nie udało się dodać aplikacji"
+  },
+  "no_resume": {
+    "message": "Nie załączaj"
+  },
+  "service_page": {
+    "message": "Na stronach przeglądarki rozszerzenie nie działa"
+  },
+  "insecure": {
+    "message": "$1 — połączenie nie jest szyfrowane, dane mogą zostać przechwycone"
+  },
+  "result_filled": {
+    "message": "wypełniono — $1"
+  },
+  "result_resume": {
+    "message": "załączono CV „$1”"
+  },
+  "toast_logged": {
+    "message": "aplikacja dodana"
+  },
+  "toast_nothing": {
+    "message": "nie znaleziono pasujących pustych pól"
+  },
+  "options_title": {
+    "message": "Form Autofill — ustawienia"
+  },
+  "your_data": {
+    "message": "Twoje dane do formularzy"
+  },
+  "lead": {
+    "message": "Wpisz swoje wartości raz. Nowe pole to nazwa, taka, jaką zwykle ma w formularzach, oraz to, co należy tam wstawić. Zmiany zapisują się same."
+  },
+  "col_name": {
+    "message": "Nazwa"
+  },
+  "col_date": {
+    "message": "Data"
+  },
+  "col_vacancy": {
+    "message": "Oferta"
+  },
+  "col_status": {
+    "message": "Status"
+  },
+  "csv_site": {
+    "message": "Strona"
+  },
+  "csv_link": {
+    "message": "Link"
+  },
+  "add_field": {
+    "message": "Dodaj pole"
+  },
+  "export": {
+    "message": "Eksportuj"
+  },
+  "import": {
+    "message": "Importuj"
+  },
+  "reset": {
+    "message": "Przywróć"
+  },
+  "add_file": {
+    "message": "Dodaj plik"
+  },
+  "export_csv": {
+    "message": "Eksportuj do CSV"
+  },
+  "resumes_note": {
+    "message": "Właściwe CV wybierasz w oknie rozszerzenia przed wypełnieniem. Do 10 plików po 5 MB, przechowywanych tylko na tym urządzeniu."
+  },
+  "apps_note": {
+    "message": "Aplikacja dodaje się sama, gdy wypełniasz formularz, albo przyciskiem „Dodaj aplikację” w oknie rozszerzenia na stronie oferty. Tekst oferty zapisuje się razem z nią — na wypadek, gdyby strona została usunięta."
+  },
+  "opt_language": {
+    "message": "Język"
+  },
+  "opt_language_hint": {
+    "message": "„Automatycznie” — tak jak w przeglądarce."
+  },
+  "lang_auto": {
+    "message": "Automatycznie (język przeglądarki)"
+  },
+  "opt_overwrite": {
+    "message": "Nadpisuj wypełnione pola"
+  },
+  "opt_overwrite_hint": {
+    "message": "Domyślnie rozszerzenie rusza tylko puste pola."
+  },
+  "opt_autolog": {
+    "message": "Dodawaj aplikację przy wypełnianiu formularza"
+  },
+  "opt_autolog_hint": {
+    "message": "Gdy wypełniasz formularz przyciskiem lub skrótem klawiszowym, oferta trafia do aplikacji ze statusem „Wysłano”. Jeśli zmienisz zdanie — zmień status albo usuń wpis."
+  },
+  "opt_sync": {
+    "message": "Synchronizuj pola między urządzeniami"
+  },
+  "opt_sync_hint": {
+    "message": "Przez konto przeglądarki: lista pól i ich wartości pojawią się na innych Twoich urządzeniach, na których włączono synchronizację rozszerzeń. CV, aplikacje i lista stron zostają na tym urządzeniu."
+  },
+  "opt_frames": {
+    "message": "Wypełniaj formularze osadzone z innych stron"
+  },
+  "opt_frames_hint": {
+    "message": "Potrzebne, gdy formularz jest wstawiony na stronę w ramce. Przeglądarka poprosi o dostęp do wszystkich stron https; rozszerzenie nadal uruchamia się tylko na Twoje polecenie."
+  },
+  "opt_sites": {
+    "message": "Strony z automatycznym wypełnianiem po załadowaniu"
+  },
+  "opt_sites_hint": {
+    "message": "Tylko tutaj rozszerzenie działa bez kliknięcia. Na pozostałych stronach nic nie robi, dopóki go nie wywołasz. CV nigdy nie jest załączane automatycznie."
+  },
+  "privacy_title": {
+    "message": "Prywatność i bezpieczeństwo"
+  },
+  "p1_t": {
+    "message": "Dane zostają u Ciebie"
+  },
+  "p1_d": {
+    "message": "Wszystko jest przechowywane w przeglądarce. Rozszerzenie ma zablokowane żądania sieciowe, nie zawiera analityki ani zewnętrznych skryptów. Jeśli włączysz synchronizację, pola przesyła sama przeglądarka przez Twoje konto."
+  },
+  "p2_t": {
+    "message": "Działa tylko na Twoje polecenie"
+  },
+  "p2_d": {
+    "message": "Dostęp do strony pojawia się w chwili naciśnięcia przycisku lub skrótu klawiszowego i tylko dla bieżącej karty."
+  },
+  "p3_t": {
+    "message": "Strona dostaje minimum"
+  },
+  "p3_d": {
+    "message": "Strona otrzymuje wartości tylko tych pól, które są w jej formularzu, a plik CV — tylko wtedy, gdy na stronie jest pole na CV."
+  },
+  "p4_t": {
+    "message": "Ukryte pola są pomijane"
+  },
+  "p4_d": {
+    "message": "Pola niewidoczne, przezroczyste i umieszczone poza ekranem nie są wypełniane. Haseł i danych płatniczych nie należy tu przechowywać."
+  },
+  "how_title": {
+    "message": "Jak to działa"
+  },
+  "h1_d": {
+    "message": "Oddzielone przecinkami. Są wyszukiwane w etykiecie pola, w placeholderze oraz w atrybutach <code>name</code>, <code>id</code>, <code>autocomplete</code>. Nazwa pola też się liczy. Wygrywa najdłuższe dopasowanie."
+  },
+  "h2_t": {
+    "message": "Słowa wykluczające"
+  },
+  "h2_d": {
+    "message": "<code>-company</code> oznacza: jeśli w etykiecie jest company, to nie jest moje pole."
+  },
+  "h3_t": {
+    "message": "Warianty wartości"
+  },
+  "h3_d": {
+    "message": "<code>Ukraine | UA | Україна</code> — do pola tekstowego trafi pierwszy wariant, na liście rozwijanej szukany jest dowolny."
+  },
+  "h4_t": {
+    "message": "Odwołania do innych pól"
+  },
+  "h4_d": {
+    "message": "<code>{First name} {Last name}</code> wstawi wartości tych pól. Pole z pustą wartością niczego nie wypełnia."
+  },
+  "count_filled": {
+    "message": "Wypełniono $1 z $2"
+  },
+  "ph_label": {
+    "message": "Np. Salary expectations"
+  },
+  "ph_value": {
+    "message": "Twoja wartość"
+  },
+  "ph_keywords": {
+    "message": "Opcjonalnie: synonimy po przecinku, -słowa wykluczające"
+  },
+  "del_field": {
+    "message": "Usuń pole"
+  },
+  "del_resume": {
+    "message": "Usuń CV"
+  },
+  "del_app": {
+    "message": "Usuń aplikację"
+  },
+  "del_site": {
+    "message": "Usuń stronę"
+  },
+  "synced": {
+    "message": "Zsynchronizowano"
+  },
+  "sync_failed": {
+    "message": "Nie zsynchronizowano: $1"
+  },
+  "saved": {
+    "message": "Zapisano"
+  },
+  "size_mb": {
+    "message": "$1 MB"
+  },
+  "size_kb": {
+    "message": "$1 KB"
+  },
+  "no_resumes": {
+    "message": "Nie ma jeszcze plików. Dodaj CV — po jednym na każdy rodzaj oferty."
+  },
+  "resume_title_hint": {
+    "message": "Nazwa, pod którą CV jest widoczne w oknie rozszerzenia"
+  },
+  "confirm_delete": {
+    "message": "Usunąć „$1”?"
+  },
+  "add_file_failed": {
+    "message": "Nie udało się dodać pliku: $1"
+  },
+  "empty": {
+    "message": "Na razie pusto."
+  },
+  "description": {
+    "message": "Opis"
+  },
+  "description_hint": {
+    "message": "Pokaż zapisany tekst oferty"
+  },
+  "no_sites": {
+    "message": "Na razie żadnej. Włącza się w oknie rozszerzenia na wybranej stronie."
+  },
+  "sync_confirm": {
+    "message": "Na koncie przeglądarki są już zapisane pola.\n\nOK — wczytać je na to urządzenie (obecne pola zostaną zastąpione).\nAnuluj — zostawić pola tego urządzenia i wysłać je na konto."
+  },
+  "reset_confirm": {
+    "message": "Zastąpić wszystkie pola standardowym zestawem? Twoje wartości zostaną usunięte."
+  },
+  "import_failed": {
+    "message": "Nie udało się zaimportować pliku: $1"
+  },
+  "err_file_1mb": {
+    "message": "plik jest większy niż 1 MB"
+  },
+  "err_file_5mb": {
+    "message": "plik jest większy niż 5 MB"
+  },
+  "err_file_type": {
+    "message": "dozwolone są pliki PDF, DOC, DOCX, ODT, RTF i TXT"
+  },
+  "err_file_empty": {
+    "message": "plik jest pusty"
+  },
+  "err_max_resumes": {
+    "message": "można przechowywać najwyżej 10 CV"
+  },
+  "err_sync_size": {
+    "message": "za dużo danych do synchronizacji"
+  },
+  "err_fields_list": {
+    "message": "Oczekiwano listy pól"
+  },
+  "err_no_value": {
+    "message": "wpisz wartość"
+  },
+  "err_no_label": {
+    "message": "pole nie ma nazwy"
+  },
+  "err_too_many_fields": {
+    "message": "za dużo pól"
+  },
+  "err_service_page": {
+    "message": "strona przeglądarki"
+  },
+  "status_sent": {
+    "message": "Wysłano"
+  },
+  "status_interview": {
+    "message": "Rozmowa"
+  },
+  "status_offer": {
+    "message": "Propozycja pracy"
+  },
+  "status_rejected": {
+    "message": "Odmowa"
+  },
+  "status_not_sent": {
+    "message": "Nie wysłano"
+  }
+}

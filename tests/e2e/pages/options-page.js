@@ -27,7 +27,8 @@ export class OptionsPage {
 
   /** Страница загрузила данные и готова к работе. */
   async ready() {
-    await expect(this.fieldCounter).toContainText('заполнено');
+    // Счётчик появляется вместе со строками полей; его текст зависит от языка, поэтому ждём цифру.
+    await expect(this.fieldCounter).toContainText(/\d/);
   }
 
   async labels() {

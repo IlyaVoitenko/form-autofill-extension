@@ -1,0 +1,401 @@
+{
+  "ext_description": {
+    "message": "Preenche formulários de candidatura a vagas com seus dados salvos em um clique. Seus dados ficam no navegador."
+  },
+  "cmd_fill": {
+    "message": "Preencher o formulário da página atual"
+  },
+  "resume": {
+    "message": "Currículo"
+  },
+  "resumes": {
+    "message": "Currículos"
+  },
+  "fields": {
+    "message": "Campos"
+  },
+  "applications": {
+    "message": "Candidaturas"
+  },
+  "behavior": {
+    "message": "Comportamento"
+  },
+  "settings": {
+    "message": "Configurações"
+  },
+  "value": {
+    "message": "Valor"
+  },
+  "keywords": {
+    "message": "Palavras-chave"
+  },
+  "save": {
+    "message": "Salvar"
+  },
+  "close": {
+    "message": "Fechar"
+  },
+  "fill_form": {
+    "message": "Preencher formulário"
+  },
+  "auto_site": {
+    "message": "Preencher automaticamente neste site"
+  },
+  "add_application": {
+    "message": "Adicionar candidatura"
+  },
+  "learn_page": {
+    "message": "Lembrar o que preenchi na página"
+  },
+  "learned_title": {
+    "message": "Preenchido por você"
+  },
+  "learned_hint": {
+    "message": "Marque o que deve ser lembrado. Da próxima vez, esses campos serão preenchidos sozinhos."
+  },
+  "save_selected": {
+    "message": "Salvar selecionados"
+  },
+  "missing_title": {
+    "message": "Ficaram vazios"
+  },
+  "missing_hint": {
+    "message": "Digite um valor: o campo será preenchido e lembrado para o futuro."
+  },
+  "log_added": {
+    "message": "Candidatura adicionada à lista"
+  },
+  "log_linked": {
+    "message": "Candidatura vinculada à vaga salva"
+  },
+  "field_saved": {
+    "message": "Campo “$1” salvo"
+  },
+  "field_saved_filled": {
+    "message": "Campo “$1” salvo e preenchido"
+  },
+  "save_failed": {
+    "message": "Não foi possível salvar: $1"
+  },
+  "save_named": {
+    "message": "Salvar “$1”"
+  },
+  "filling": {
+    "message": "Preenchendo…"
+  },
+  "no_empty_fields": {
+    "message": "Nenhum campo vazio correspondente"
+  },
+  "no_values_below": {
+    "message": "Ainda não há valores: digite-os abaixo ou nas configurações"
+  },
+  "no_values": {
+    "message": "Primeiro digite seus valores nas configurações"
+  },
+  "page_unsupported": {
+    "message": "A extensão não funciona nesta página"
+  },
+  "remember_named": {
+    "message": "Lembrar “$1”"
+  },
+  "nothing_new": {
+    "message": "Não há novos campos preenchidos na página"
+  },
+  "remembered_count": {
+    "message": "Campos lembrados: $1"
+  },
+  "nothing_selected": {
+    "message": "Nada selecionado"
+  },
+  "app_added": {
+    "message": "Candidatura adicionada"
+  },
+  "app_updated": {
+    "message": "Candidatura atualizada"
+  },
+  "app_failed": {
+    "message": "Não foi possível adicionar a candidatura"
+  },
+  "no_resume": {
+    "message": "Não anexar"
+  },
+  "service_page": {
+    "message": "A extensão não funciona nas páginas do navegador"
+  },
+  "insecure": {
+    "message": "$1 — a conexão não é criptografada, seus dados podem ser interceptados"
+  },
+  "result_filled": {
+    "message": "preenchido — $1"
+  },
+  "result_resume": {
+    "message": "currículo “$1” anexado"
+  },
+  "toast_logged": {
+    "message": "candidatura adicionada"
+  },
+  "toast_nothing": {
+    "message": "nenhum campo vazio correspondente encontrado"
+  },
+  "options_title": {
+    "message": "Form Autofill — configurações"
+  },
+  "your_data": {
+    "message": "Seus dados para formulários"
+  },
+  "lead": {
+    "message": "Digite seus valores uma única vez. Um campo novo é um nome, do jeito que costuma aparecer nos formulários, e o que deve ser colocado nele. As alterações são salvas automaticamente."
+  },
+  "col_name": {
+    "message": "Nome"
+  },
+  "col_date": {
+    "message": "Data"
+  },
+  "col_vacancy": {
+    "message": "Vaga"
+  },
+  "col_status": {
+    "message": "Status"
+  },
+  "csv_site": {
+    "message": "Site"
+  },
+  "csv_link": {
+    "message": "Link"
+  },
+  "add_field": {
+    "message": "Adicionar campo"
+  },
+  "export": {
+    "message": "Exportar"
+  },
+  "import": {
+    "message": "Importar"
+  },
+  "reset": {
+    "message": "Redefinir"
+  },
+  "add_file": {
+    "message": "Adicionar arquivo"
+  },
+  "export_csv": {
+    "message": "Exportar para CSV"
+  },
+  "resumes_note": {
+    "message": "O currículo é escolhido na janela da extensão antes do preenchimento. Até 10 arquivos de 5 MB cada, armazenados somente neste dispositivo."
+  },
+  "apps_note": {
+    "message": "A candidatura é adicionada sozinha quando você preenche um formulário, ou pelo botão “Adicionar candidatura” na janela da extensão, na página da vaga. O texto da vaga é salvo junto, caso a página seja removida."
+  },
+  "opt_language": {
+    "message": "Idioma"
+  },
+  "opt_language_hint": {
+    "message": "“Automático” segue o idioma do navegador."
+  },
+  "lang_auto": {
+    "message": "Automático (idioma do navegador)"
+  },
+  "opt_overwrite": {
+    "message": "Sobrescrever campos já preenchidos"
+  },
+  "opt_overwrite_hint": {
+    "message": "Por padrão, a extensão só mexe nos campos vazios."
+  },
+  "opt_autolog": {
+    "message": "Adicionar uma candidatura ao preencher um formulário"
+  },
+  "opt_autolog_hint": {
+    "message": "Quando você preenche um formulário pelo botão ou pelo atalho de teclado, a vaga vai para as candidaturas com o status “Enviada”. Mudou de ideia? Altere o status ou exclua o registro."
+  },
+  "opt_sync": {
+    "message": "Sincronizar campos entre dispositivos"
+  },
+  "opt_sync_hint": {
+    "message": "Pela conta do navegador: a lista de campos e seus valores aparecerão nos seus outros dispositivos em que a sincronização de extensões estiver ativada. Currículos, candidaturas e a lista de sites ficam neste dispositivo."
+  },
+  "opt_frames": {
+    "message": "Preencher formulários incorporados de outros sites"
+  },
+  "opt_frames_hint": {
+    "message": "Necessário quando o formulário está inserido na página dentro de um frame. O navegador pedirá acesso a todos os sites https; a extensão continua sendo executada somente quando você manda."
+  },
+  "opt_sites": {
+    "message": "Sites preenchidos automaticamente ao carregar"
+  },
+  "opt_sites_hint": {
+    "message": "Somente aqui a extensão funciona sem clique. Nos demais sites ela não faz nada até você chamá-la. O currículo nunca é anexado automaticamente."
+  },
+  "privacy_title": {
+    "message": "Privacidade e segurança"
+  },
+  "p1_t": {
+    "message": "Seus dados ficam com você"
+  },
+  "p1_d": {
+    "message": "Tudo é armazenado no navegador. A extensão é proibida de fazer requisições de rede e não tem ferramentas de análise nem scripts de terceiros. Se você ativar a sincronização, é o próprio navegador que transfere os campos pela sua conta."
+  },
+  "p2_t": {
+    "message": "Só funciona sob o seu comando"
+  },
+  "p2_d": {
+    "message": "O acesso à página é concedido no momento em que você pressiona o botão ou o atalho de teclado, e somente para a aba atual."
+  },
+  "p3_t": {
+    "message": "A página recebe o mínimo"
+  },
+  "p3_d": {
+    "message": "O site recebe apenas os valores dos campos que existem no formulário dele, e o arquivo do currículo somente se a página tiver um campo para isso."
+  },
+  "p4_t": {
+    "message": "Campos ocultos são ignorados"
+  },
+  "p4_d": {
+    "message": "Campos invisíveis, transparentes ou posicionados fora da tela não são preenchidos. Não guarde aqui senhas nem dados de pagamento."
+  },
+  "how_title": {
+    "message": "Como funciona"
+  },
+  "h1_d": {
+    "message": "Separadas por vírgulas. São procuradas no rótulo do campo, no placeholder e nos atributos <code>name</code>, <code>id</code>, <code>autocomplete</code>. O nome do campo também conta. Vence a correspondência mais longa."
+  },
+  "h2_t": {
+    "message": "Palavras negativas"
+  },
+  "h2_d": {
+    "message": "<code>-company</code> significa: se o rótulo contiver company, este não é o meu campo."
+  },
+  "h3_t": {
+    "message": "Variantes do valor"
+  },
+  "h3_d": {
+    "message": "<code>Ukraine | UA | Україна</code> — em um campo de texto entra a primeira variante; em uma lista suspensa, procura-se qualquer uma."
+  },
+  "h4_t": {
+    "message": "Referências a outros campos"
+  },
+  "h4_d": {
+    "message": "<code>{First name} {Last name}</code> insere os valores desses campos. Um campo com valor vazio não preenche nada."
+  },
+  "count_filled": {
+    "message": "$1 de $2 preenchidos"
+  },
+  "ph_label": {
+    "message": "Ex.: Salary expectations"
+  },
+  "ph_value": {
+    "message": "Seu valor"
+  },
+  "ph_keywords": {
+    "message": "Opcional: sinônimos separados por vírgulas, -palavras negativas"
+  },
+  "del_field": {
+    "message": "Excluir campo"
+  },
+  "del_resume": {
+    "message": "Excluir currículo"
+  },
+  "del_app": {
+    "message": "Excluir candidatura"
+  },
+  "del_site": {
+    "message": "Remover site"
+  },
+  "synced": {
+    "message": "Sincronizado"
+  },
+  "sync_failed": {
+    "message": "Não sincronizado: $1"
+  },
+  "saved": {
+    "message": "Salvo"
+  },
+  "size_mb": {
+    "message": "$1 MB"
+  },
+  "size_kb": {
+    "message": "$1 KB"
+  },
+  "no_resumes": {
+    "message": "Ainda não há arquivos. Adicione um currículo: um para cada tipo de vaga."
+  },
+  "resume_title_hint": {
+    "message": "O nome com que este currículo aparece na janela da extensão"
+  },
+  "confirm_delete": {
+    "message": "Excluir “$1”?"
+  },
+  "add_file_failed": {
+    "message": "Não foi possível adicionar o arquivo: $1"
+  },
+  "empty": {
+    "message": "Ainda não há nada."
+  },
+  "description": {
+    "message": "Descrição"
+  },
+  "description_hint": {
+    "message": "Mostrar o texto salvo da vaga"
+  },
+  "no_sites": {
+    "message": "Nenhum ainda. Ative na janela da extensão, no site desejado."
+  },
+  "sync_confirm": {
+    "message": "A conta do navegador já tem campos salvos.\n\nOK — carregá-los neste dispositivo (os campos atuais serão substituídos).\nCancelar — manter os campos deste dispositivo e enviá-los para a conta."
+  },
+  "reset_confirm": {
+    "message": "Substituir todos os campos pelo conjunto padrão? Seus valores serão excluídos."
+  },
+  "import_failed": {
+    "message": "Não foi possível importar o arquivo: $1"
+  },
+  "err_file_1mb": {
+    "message": "o arquivo é maior que 1 MB"
+  },
+  "err_file_5mb": {
+    "message": "o arquivo é maior que 5 MB"
+  },
+  "err_file_type": {
+    "message": "são aceitos apenas arquivos PDF, DOC, DOCX, ODT, RTF e TXT"
+  },
+  "err_file_empty": {
+    "message": "o arquivo está vazio"
+  },
+  "err_max_resumes": {
+    "message": "não é possível armazenar mais de 10 currículos"
+  },
+  "err_sync_size": {
+    "message": "dados demais para sincronizar"
+  },
+  "err_fields_list": {
+    "message": "Era esperada uma lista de campos"
+  },
+  "err_no_value": {
+    "message": "digite um valor"
+  },
+  "err_no_label": {
+    "message": "o campo não tem nome"
+  },
+  "err_too_many_fields": {
+    "message": "campos demais"
+  },
+  "err_service_page": {
+    "message": "página do navegador"
+  },
+  "status_sent": {
+    "message": "Enviada"
+  },
+  "status_interview": {
+    "message": "Entrevista"
+  },
+  "status_offer": {
+    "message": "Proposta"
+  },
+  "status_rejected": {
+    "message": "Recusada"
+  },
+  "status_not_sent": {
+    "message": "Não enviada"
+  }
+}

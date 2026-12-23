@@ -7,7 +7,7 @@ async function afSyncPush(fields) {
   const json = JSON.stringify(afCleanFields(fields));
   const parts = [];
   for (let i = 0; i < json.length; i += AF_SYNC_CHUNK) parts.push(json.slice(i, i + AF_SYNC_CHUNK));
-  if (parts.length > AF_SYNC_MAX_CHUNKS) throw new Error('слишком много данных для синхронизации');
+  if (parts.length > AF_SYNC_MAX_CHUNKS) throw new Error(afT('err_sync_size'));
   const { af_meta } = await chrome.storage.sync.get('af_meta');
   const oldCount = af_meta && Number.isInteger(af_meta.n) ? af_meta.n : 0;
   const data = { af_meta: { n: parts.length, ts: Date.now() } };

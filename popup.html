@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <link rel="stylesheet" href="tokens.css">
@@ -13,32 +13,33 @@
   </div>
   <p id="site" class="site"></p>
   <label id="resumeRow" class="field" hidden>
-    <span>Резюме</span>
+    <span data-i18n="resume"></span>
     <select id="resume"></select>
   </label>
-  <button id="fill" class="btn btn-primary">Заполнить форму</button>
+  <button id="fill" class="btn btn-primary" data-i18n="fill_form"></button>
   <label id="autoRow" class="auto" hidden>
-    <span>Заполнять на этом сайте автоматически</span>
+    <span data-i18n="auto_site"></span>
     <input type="checkbox" id="auto">
   </label>
   <div class="pair">
-    <button id="log" class="btn">Добавить отклик</button>
-    <button id="options" class="btn">Настройки</button>
+    <button id="log" class="btn" data-i18n="add_application"></button>
+    <button id="options" class="btn" data-i18n="settings"></button>
   </div>
-  <button id="learn" class="btn btn-ghost">Запомнить заполненное на странице</button>
+  <button id="learn" class="btn btn-ghost" data-i18n="learn_page"></button>
   <p id="result" aria-live="polite"></p>
   <p id="logNote" aria-live="polite" hidden></p>
   <section id="learned" hidden>
-    <h2>Заполнено вами</h2>
-    <p class="hint">Отметьте, что запомнить. В следующий раз эти поля заполнятся сами.</p>
+    <h2 data-i18n="learned_title"></h2>
+    <p class="hint" data-i18n="learned_hint"></p>
     <ul id="learnedList"></ul>
-    <button id="learnSave" class="btn btn-primary">Сохранить выбранные</button>
+    <button id="learnSave" class="btn btn-primary" data-i18n="save_selected"></button>
   </section>
   <section id="missing" hidden>
-    <h2>Остались пустыми</h2>
-    <p class="hint">Впишите значение — поле заполнится и запомнится на будущее.</p>
+    <h2 data-i18n="missing_title"></h2>
+    <p class="hint" data-i18n="missing_hint"></p>
     <ul id="missingList"></ul>
   </section>
+  <script src="i18n.js"></script>
   <script src="resumes.js"></script>
   <script src="trigger.js"></script>
   <script src="sync.js"></script>

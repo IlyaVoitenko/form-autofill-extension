@@ -1,0 +1,401 @@
+{
+  "ext_description": {
+    "message": "Füllt Bewerbungsformulare mit Ihren gespeicherten Daten per Klick aus. Ihre Daten bleiben im Browser."
+  },
+  "cmd_fill": {
+    "message": "Formular auf der aktuellen Seite ausfüllen"
+  },
+  "resume": {
+    "message": "Lebenslauf"
+  },
+  "resumes": {
+    "message": "Lebensläufe"
+  },
+  "fields": {
+    "message": "Felder"
+  },
+  "applications": {
+    "message": "Bewerbungen"
+  },
+  "behavior": {
+    "message": "Verhalten"
+  },
+  "settings": {
+    "message": "Einstellungen"
+  },
+  "value": {
+    "message": "Wert"
+  },
+  "keywords": {
+    "message": "Schlüsselwörter"
+  },
+  "save": {
+    "message": "Speichern"
+  },
+  "close": {
+    "message": "Schließen"
+  },
+  "fill_form": {
+    "message": "Formular ausfüllen"
+  },
+  "auto_site": {
+    "message": "Auf dieser Website automatisch ausfüllen"
+  },
+  "add_application": {
+    "message": "Bewerbung hinzufügen"
+  },
+  "learn_page": {
+    "message": "Auf der Seite Ausgefülltes merken"
+  },
+  "learned_title": {
+    "message": "Von Ihnen ausgefüllt"
+  },
+  "learned_hint": {
+    "message": "Wählen Sie aus, was gemerkt werden soll. Beim nächsten Mal werden diese Felder automatisch ausgefüllt."
+  },
+  "save_selected": {
+    "message": "Ausgewählte speichern"
+  },
+  "missing_title": {
+    "message": "Leer geblieben"
+  },
+  "missing_hint": {
+    "message": "Geben Sie einen Wert ein — das Feld wird ausgefüllt und für später gemerkt."
+  },
+  "log_added": {
+    "message": "Bewerbung zur Liste hinzugefügt"
+  },
+  "log_linked": {
+    "message": "Bewerbung mit der gespeicherten Stelle verknüpft"
+  },
+  "field_saved": {
+    "message": "Feld „$1“ gespeichert"
+  },
+  "field_saved_filled": {
+    "message": "Feld „$1“ gespeichert und ausgefüllt"
+  },
+  "save_failed": {
+    "message": "Speichern fehlgeschlagen: $1"
+  },
+  "save_named": {
+    "message": "„$1“ speichern"
+  },
+  "filling": {
+    "message": "Wird ausgefüllt…"
+  },
+  "no_empty_fields": {
+    "message": "Keine passenden leeren Felder"
+  },
+  "no_values_below": {
+    "message": "Noch keine Werte — geben Sie sie unten oder in den Einstellungen ein"
+  },
+  "no_values": {
+    "message": "Geben Sie zuerst Ihre Werte in den Einstellungen ein"
+  },
+  "page_unsupported": {
+    "message": "Auf dieser Seite funktioniert die Erweiterung nicht"
+  },
+  "remember_named": {
+    "message": "„$1“ merken"
+  },
+  "nothing_new": {
+    "message": "Keine neuen ausgefüllten Felder auf der Seite"
+  },
+  "remembered_count": {
+    "message": "Gemerkte Felder: $1"
+  },
+  "nothing_selected": {
+    "message": "Nichts ausgewählt"
+  },
+  "app_added": {
+    "message": "Bewerbung hinzugefügt"
+  },
+  "app_updated": {
+    "message": "Bewerbung aktualisiert"
+  },
+  "app_failed": {
+    "message": "Bewerbung konnte nicht hinzugefügt werden"
+  },
+  "no_resume": {
+    "message": "Nicht anhängen"
+  },
+  "service_page": {
+    "message": "Auf Browser-Seiten funktioniert die Erweiterung nicht"
+  },
+  "insecure": {
+    "message": "$1 — die Verbindung ist nicht verschlüsselt, Daten können abgefangen werden"
+  },
+  "result_filled": {
+    "message": "ausgefüllt — $1"
+  },
+  "result_resume": {
+    "message": "Lebenslauf „$1“ angehängt"
+  },
+  "toast_logged": {
+    "message": "Bewerbung hinzugefügt"
+  },
+  "toast_nothing": {
+    "message": "keine passenden leeren Felder gefunden"
+  },
+  "options_title": {
+    "message": "Form Autofill — Einstellungen"
+  },
+  "your_data": {
+    "message": "Ihre Daten für Formulare"
+  },
+  "lead": {
+    "message": "Geben Sie Ihre Werte einmal ein. Ein neues Feld besteht aus einem Namen, so wie es in Formularen üblicherweise beschriftet ist, und dem, was dort eingesetzt werden soll. Änderungen werden automatisch gespeichert."
+  },
+  "col_name": {
+    "message": "Name"
+  },
+  "col_date": {
+    "message": "Datum"
+  },
+  "col_vacancy": {
+    "message": "Stelle"
+  },
+  "col_status": {
+    "message": "Status"
+  },
+  "csv_site": {
+    "message": "Website"
+  },
+  "csv_link": {
+    "message": "Link"
+  },
+  "add_field": {
+    "message": "Feld hinzufügen"
+  },
+  "export": {
+    "message": "Exportieren"
+  },
+  "import": {
+    "message": "Importieren"
+  },
+  "reset": {
+    "message": "Zurücksetzen"
+  },
+  "add_file": {
+    "message": "Datei hinzufügen"
+  },
+  "export_csv": {
+    "message": "Als CSV exportieren"
+  },
+  "resumes_note": {
+    "message": "Den passenden Lebenslauf wählen Sie vor dem Ausfüllen im Fenster der Erweiterung. Bis zu 10 Dateien mit je 5 MB, nur auf diesem Gerät gespeichert."
+  },
+  "apps_note": {
+    "message": "Eine Bewerbung wird automatisch hinzugefügt, wenn Sie ein Formular ausfüllen, oder über „Bewerbung hinzufügen“ im Fenster der Erweiterung auf der Seite der Stelle. Der Text der Stellenanzeige wird mitgespeichert, falls die Seite später entfernt wird."
+  },
+  "opt_language": {
+    "message": "Sprache"
+  },
+  "opt_language_hint": {
+    "message": "„Automatisch“ richtet sich nach Ihrem Browser."
+  },
+  "lang_auto": {
+    "message": "Automatisch (Sprache des Browsers)"
+  },
+  "opt_overwrite": {
+    "message": "Ausgefüllte Felder überschreiben"
+  },
+  "opt_overwrite_hint": {
+    "message": "Standardmäßig füllt die Erweiterung nur leere Felder aus."
+  },
+  "opt_autolog": {
+    "message": "Beim Ausfüllen eines Formulars eine Bewerbung hinzufügen"
+  },
+  "opt_autolog_hint": {
+    "message": "Wenn Sie ein Formular per Schaltfläche oder Tastenkürzel ausfüllen, wird die Stelle mit dem Status „Gesendet“ zu den Bewerbungen hinzugefügt. Anders entschieden? Ändern Sie den Status oder löschen Sie den Eintrag."
+  },
+  "opt_sync": {
+    "message": "Felder zwischen Geräten synchronisieren"
+  },
+  "opt_sync_hint": {
+    "message": "Über Ihr Browserkonto: Die Liste der Felder und ihre Werte erscheinen auf Ihren anderen Geräten, auf denen die Synchronisierung von Erweiterungen aktiviert ist. Lebensläufe, Bewerbungen und die Liste der Websites bleiben auf diesem Gerät."
+  },
+  "opt_frames": {
+    "message": "Formulare ausfüllen, die von anderen Websites eingebettet sind"
+  },
+  "opt_frames_hint": {
+    "message": "Nötig, wenn das Formular in einem Frame in die Seite eingefügt ist. Der Browser fragt nach Zugriff auf alle https-Websites; die Erweiterung startet weiterhin nur auf Ihren Befehl."
+  },
+  "opt_sites": {
+    "message": "Websites mit automatischem Ausfüllen beim Laden"
+  },
+  "opt_sites_hint": {
+    "message": "Nur hier arbeitet die Erweiterung ohne Klick. Auf allen anderen Websites tut sie nichts, bis Sie sie aufrufen. Ein Lebenslauf wird nie automatisch angehängt."
+  },
+  "privacy_title": {
+    "message": "Datenschutz und Sicherheit"
+  },
+  "p1_t": {
+    "message": "Ihre Daten bleiben bei Ihnen"
+  },
+  "p1_d": {
+    "message": "Alles wird im Browser gespeichert. Der Erweiterung sind Netzwerkanfragen untersagt, sie enthält keine Analysetools und keine Skripte von Dritten. Wenn Sie die Synchronisierung aktivieren, überträgt der Browser selbst die Felder über Ihr Konto."
+  },
+  "p2_t": {
+    "message": "Arbeitet nur auf Ihren Befehl"
+  },
+  "p2_d": {
+    "message": "Der Zugriff auf eine Seite entsteht in dem Moment, in dem Sie die Schaltfläche oder das Tastenkürzel drücken, und nur für den aktuellen Tab."
+  },
+  "p3_t": {
+    "message": "Die Seite erhält nur das Nötigste"
+  },
+  "p3_d": {
+    "message": "Eine Website erhält nur die Werte der Felder, die ihr Formular enthält, und die Lebenslaufdatei nur, wenn die Seite ein Feld für den Lebenslauf hat."
+  },
+  "p4_t": {
+    "message": "Versteckte Felder werden übersprungen"
+  },
+  "p4_d": {
+    "message": "Unsichtbare, transparente und außerhalb des Bildschirms platzierte Felder werden nicht ausgefüllt. Passwörter und Zahlungsdaten gehören nicht hierher."
+  },
+  "how_title": {
+    "message": "So funktioniert es"
+  },
+  "h1_d": {
+    "message": "Durch Kommas getrennt. Gesucht wird in der Beschriftung des Feldes, im Platzhalter und in den Attributen <code>name</code>, <code>id</code>, <code>autocomplete</code>. Der Feldname zählt ebenfalls. Die längste Übereinstimmung gewinnt."
+  },
+  "h2_t": {
+    "message": "Ausschlusswörter"
+  },
+  "h2_d": {
+    "message": "<code>-company</code> bedeutet: Wenn die Beschriftung company enthält, ist das nicht mein Feld."
+  },
+  "h3_t": {
+    "message": "Wertvarianten"
+  },
+  "h3_d": {
+    "message": "<code>Ukraine | UA | Україна</code> — in ein Textfeld kommt die erste Variante, in einer Auswahlliste wird nach jeder gesucht."
+  },
+  "h4_t": {
+    "message": "Verweise auf andere Felder"
+  },
+  "h4_d": {
+    "message": "<code>{First name} {Last name}</code> setzt die Werte dieser Felder ein. Ein Feld mit leerem Wert füllt nichts aus."
+  },
+  "count_filled": {
+    "message": "$1 von $2 ausgefüllt"
+  },
+  "ph_label": {
+    "message": "Z. B. Salary expectations"
+  },
+  "ph_value": {
+    "message": "Ihr Wert"
+  },
+  "ph_keywords": {
+    "message": "Optional: Synonyme durch Kommas getrennt, -Ausschlusswörter"
+  },
+  "del_field": {
+    "message": "Feld löschen"
+  },
+  "del_resume": {
+    "message": "Lebenslauf löschen"
+  },
+  "del_app": {
+    "message": "Bewerbung löschen"
+  },
+  "del_site": {
+    "message": "Website entfernen"
+  },
+  "synced": {
+    "message": "Synchronisiert"
+  },
+  "sync_failed": {
+    "message": "Nicht synchronisiert: $1"
+  },
+  "saved": {
+    "message": "Gespeichert"
+  },
+  "size_mb": {
+    "message": "$1 MB"
+  },
+  "size_kb": {
+    "message": "$1 KB"
+  },
+  "no_resumes": {
+    "message": "Noch keine Dateien. Fügen Sie einen Lebenslauf hinzu — einen für jede Art von Stelle."
+  },
+  "resume_title_hint": {
+    "message": "Der Name, unter dem der Lebenslauf im Fenster der Erweiterung angezeigt wird"
+  },
+  "confirm_delete": {
+    "message": "„$1“ löschen?"
+  },
+  "add_file_failed": {
+    "message": "Datei konnte nicht hinzugefügt werden: $1"
+  },
+  "empty": {
+    "message": "Noch nichts vorhanden."
+  },
+  "description": {
+    "message": "Beschreibung"
+  },
+  "description_hint": {
+    "message": "Gespeicherten Text der Stellenanzeige anzeigen"
+  },
+  "no_sites": {
+    "message": "Noch keine. Wird im Fenster der Erweiterung auf der gewünschten Website aktiviert."
+  },
+  "sync_confirm": {
+    "message": "In Ihrem Browserkonto sind bereits Felder gespeichert.\n\nOK — sie auf dieses Gerät laden (die aktuellen Felder hier werden ersetzt).\nAbbrechen — die Felder dieses Geräts behalten und an das Konto senden."
+  },
+  "reset_confirm": {
+    "message": "Alle Felder durch den Standardsatz ersetzen? Ihre Werte werden gelöscht."
+  },
+  "import_failed": {
+    "message": "Datei konnte nicht importiert werden: $1"
+  },
+  "err_file_1mb": {
+    "message": "die Datei ist größer als 1 MB"
+  },
+  "err_file_5mb": {
+    "message": "die Datei ist größer als 5 MB"
+  },
+  "err_file_type": {
+    "message": "zulässig sind PDF-, DOC-, DOCX-, ODT-, RTF- und TXT-Dateien"
+  },
+  "err_file_empty": {
+    "message": "die Datei ist leer"
+  },
+  "err_max_resumes": {
+    "message": "es können höchstens 10 Lebensläufe gespeichert werden"
+  },
+  "err_sync_size": {
+    "message": "zu viele Daten für die Synchronisierung"
+  },
+  "err_fields_list": {
+    "message": "Eine Liste von Feldern wurde erwartet"
+  },
+  "err_no_value": {
+    "message": "geben Sie einen Wert ein"
+  },
+  "err_no_label": {
+    "message": "das Feld hat keinen Namen"
+  },
+  "err_too_many_fields": {
+    "message": "zu viele Felder"
+  },
+  "err_service_page": {
+    "message": "Browser-Seite"
+  },
+  "status_sent": {
+    "message": "Gesendet"
+  },
+  "status_interview": {
+    "message": "Vorstellungsgespräch"
+  },
+  "status_offer": {
+    "message": "Angebot"
+  },
+  "status_rejected": {
+    "message": "Absage"
+  },
+  "status_not_sent": {
+    "message": "Nicht gesendet"
+  }
+}

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Form Autofill — настройки</title>
+  <title data-i18n="options_title">Form Autofill</title>
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="options.css">
 </head>
@@ -13,172 +13,162 @@
     <span class="nav-name">Form Autofill</span>
     <span id="status" aria-live="polite"></span>
     <span class="nav-spacer"></span>
-    <a class="nav-link" href="#fields">Поля</a>
-    <a class="nav-link" href="#resumes">Резюме</a>
-    <a class="nav-link" href="#apps">Отклики</a>
-    <a class="nav-link" href="#behavior">Поведение</a>
+    <a class="nav-link" href="#fields" data-i18n="fields"></a>
+    <a class="nav-link" href="#resumes" data-i18n="resumes"></a>
+    <a class="nav-link" href="#apps" data-i18n="applications"></a>
+    <a class="nav-link" href="#behavior" data-i18n="behavior"></a>
     <span class="nav-hint"><kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>F</kbd></span>
   </nav>
 
   <main>
-    <p class="eyebrow">Настройки</p>
-    <h1>Ваши данные для форм</h1>
-    <p class="lead">
-      Впишите значения один раз. Новое поле — это название, как оно обычно подписано в формах,
-      и то, что туда подставлять. Изменения сохраняются сами.
-    </p>
+    <p class="eyebrow" data-i18n="settings"></p>
+    <h1 data-i18n="your_data"></h1>
+    <p class="lead" data-i18n="lead"></p>
 
     <section class="card" id="fields">
       <div class="card-head">
-        <h2>Поля</h2>
+        <h2 data-i18n="fields"></h2>
         <span class="badge" id="count"></span>
       </div>
       <div class="head row">
-        <span>Название</span>
-        <span>Значение</span>
-        <span>Ключевые слова</span>
+        <span data-i18n="col_name"></span>
+        <span data-i18n="value"></span>
+        <span data-i18n="keywords"></span>
         <span></span>
       </div>
       <div id="rows"></div>
       <div class="table-foot">
-        <button id="add" class="btn btn-primary">Добавить поле</button>
+        <button id="add" class="btn btn-primary" data-i18n="add_field"></button>
         <span class="spacer"></span>
-        <button id="export" class="btn">Экспорт</button>
-        <button id="import" class="btn">Импорт</button>
-        <button id="reset" class="btn btn-ghost">Сбросить</button>
+        <button id="export" class="btn" data-i18n="export"></button>
+        <button id="import" class="btn" data-i18n="import"></button>
+        <button id="reset" class="btn btn-ghost" data-i18n="reset"></button>
         <input id="file" type="file" accept="application/json,.json" hidden>
       </div>
     </section>
 
     <section class="card" id="resumes">
       <div class="card-head">
-        <h2>Резюме</h2>
+        <h2 data-i18n="resumes"></h2>
         <span class="badge" id="resumeCount"></span>
       </div>
       <ul id="resumeList" class="list"></ul>
       <div class="table-foot">
-        <button id="addResume" class="btn btn-primary">Добавить файл</button>
-        <span class="foot-note">Нужное резюме выбирается в окне расширения перед заполнением. До 10 файлов по 5 МБ,
-          хранятся только на этом устройстве.</span>
+        <button id="addResume" class="btn btn-primary" data-i18n="add_file"></button>
+        <span class="foot-note" data-i18n="resumes_note"></span>
         <input id="resumeFile" type="file" accept=".pdf,.doc,.docx,.odt,.rtf,.txt" hidden>
       </div>
     </section>
 
     <section class="card" id="apps">
       <div class="card-head">
-        <h2>Отклики</h2>
+        <h2 data-i18n="applications"></h2>
         <span class="badge" id="appCount"></span>
       </div>
       <div class="head app-row">
-        <span>Дата</span>
-        <span>Вакансия</span>
-        <span>Резюме</span>
-        <span>Статус</span>
+        <span data-i18n="col_date"></span>
+        <span data-i18n="col_vacancy"></span>
+        <span data-i18n="resume"></span>
+        <span data-i18n="col_status"></span>
         <span></span>
       </div>
       <div id="appRows"></div>
       <div class="table-foot">
-        <span class="foot-note">Отклик добавляется сам, когда вы заполняете форму, или кнопкой «Добавить отклик»
-          в окне расширения на странице вакансии. Текст вакансии сохраняется вместе с ним — на случай, если страницу удалят.</span>
+        <span class="foot-note" data-i18n="apps_note"></span>
         <span class="spacer"></span>
-        <button id="exportApps" class="btn">Экспорт в CSV</button>
+        <button id="exportApps" class="btn" data-i18n="export_csv"></button>
       </div>
     </section>
 
     <section class="card" id="behavior">
-      <div class="card-head"><h2>Поведение</h2></div>
+      <div class="card-head"><h2 data-i18n="behavior"></h2></div>
       <label class="setting">
         <span class="setting-text">
-          Перезаписывать заполненные поля
-          <small>По умолчанию расширение трогает только пустые поля.</small>
+          <span data-i18n="opt_language"></span>
+          <small data-i18n="opt_language_hint"></small>
+        </span>
+        <select id="lang"></select>
+      </label>
+      <label class="setting">
+        <span class="setting-text">
+          <span data-i18n="opt_overwrite"></span>
+          <small data-i18n="opt_overwrite_hint"></small>
         </span>
         <input type="checkbox" id="overwrite">
       </label>
       <label class="setting">
         <span class="setting-text">
-          Добавлять отклик при заполнении формы
-          <small>Когда вы заполняете форму кнопкой или горячей клавишей, вакансия попадает в отклики
-            со статусом «Отправлено». Если передумали — смените статус или удалите запись.</small>
+          <span data-i18n="opt_autolog"></span>
+          <small data-i18n="opt_autolog_hint"></small>
         </span>
         <input type="checkbox" id="autoLog">
       </label>
       <label class="setting">
         <span class="setting-text">
-          Синхронизировать поля между устройствами
-          <small>Через аккаунт браузера: список полей и значения появятся на других ваших устройствах,
-            где включена синхронизация расширений. Резюме, отклики и список сайтов остаются на этом устройстве.</small>
+          <span data-i18n="opt_sync"></span>
+          <small data-i18n="opt_sync_hint"></small>
         </span>
         <input type="checkbox" id="sync">
       </label>
       <label class="setting">
         <span class="setting-text">
-          Заполнять формы, встроенные с других сайтов
-          <small>Нужно, когда анкета вставлена на страницу во фрейме. Браузер попросит доступ ко всем
-            https-сайтам; расширение по-прежнему запускается только по вашему нажатию.</small>
+          <span data-i18n="opt_frames"></span>
+          <small data-i18n="opt_frames_hint"></small>
         </span>
         <input type="checkbox" id="frames">
       </label>
       <div class="setting sites">
         <span class="setting-text">
-          Сайты с автозаполнением при загрузке
-          <small>Только здесь расширение работает без нажатия. На остальных сайтах оно ничего не делает,
-            пока вы его не вызовете. Резюме автоматически не прикрепляется никогда.</small>
+          <span data-i18n="opt_sites"></span>
+          <small data-i18n="opt_sites_hint"></small>
           <ul id="sites"></ul>
         </span>
       </div>
     </section>
 
     <section class="card">
-      <div class="card-head"><h2>Приватность и безопасность</h2></div>
+      <div class="card-head"><h2 data-i18n="privacy_title"></h2></div>
       <div class="card-body">
         <dl class="help">
           <div>
-            <dt>Данные остаются у вас</dt>
-            <dd>Всё хранится в браузере. Расширению запрещены сетевые запросы, в нём нет аналитики
-              и сторонних скриптов. Если включить синхронизацию, поля передаёт сам браузер через ваш аккаунт.</dd>
+            <dt data-i18n="p1_t"></dt>
+            <dd data-i18n="p1_d"></dd>
           </div>
           <div>
-            <dt>Работает только по вашей команде</dt>
-            <dd>Доступ к странице появляется на момент нажатия кнопки или горячей клавиши и только
-              для текущей вкладки.</dd>
+            <dt data-i18n="p2_t"></dt>
+            <dd data-i18n="p2_d"></dd>
           </div>
           <div>
-            <dt>Страница получает минимум</dt>
-            <dd>Сайту передаются значения лишь тех полей, что есть в его форме, а файл резюме — только
-              если на странице есть поле для резюме.</dd>
+            <dt data-i18n="p3_t"></dt>
+            <dd data-i18n="p3_d"></dd>
           </div>
           <div>
-            <dt>Скрытые поля пропускаются</dt>
-            <dd>Невидимые, прозрачные и вынесенные за экран поля не заполняются. Пароли и платёжные
-              данные хранить здесь не нужно.</dd>
+            <dt data-i18n="p4_t"></dt>
+            <dd data-i18n="p4_d"></dd>
           </div>
         </dl>
       </div>
     </section>
 
     <section class="card">
-      <div class="card-head"><h2>Как это работает</h2></div>
+      <div class="card-head"><h2 data-i18n="how_title"></h2></div>
       <div class="card-body">
         <dl class="help">
           <div>
-            <dt>Ключевые слова</dt>
-            <dd>Через запятую. Ищутся в подписи поля, placeholder и атрибутах <code>name</code>,
-              <code>id</code>, <code>autocomplete</code>. Название поля тоже считается. Побеждает самое
-              длинное совпадение.</dd>
+            <dt data-i18n="keywords"></dt>
+            <dd data-i18n="h1_d"></dd>
           </div>
           <div>
-            <dt>Минус-слова</dt>
-            <dd><code>-company</code> значит: если в подписи есть company, это не моё поле.</dd>
+            <dt data-i18n="h2_t"></dt>
+            <dd data-i18n="h2_d"></dd>
           </div>
           <div>
-            <dt>Варианты значения</dt>
-            <dd><code>Ukraine | UA | Україна</code> — в текстовое поле пойдёт первый вариант,
-              в выпадающем списке ищется любой.</dd>
+            <dt data-i18n="h3_t"></dt>
+            <dd data-i18n="h3_d"></dd>
           </div>
           <div>
-            <dt>Ссылки на другие поля</dt>
-            <dd><code>{First name} {Last name}</code> подставит значения этих полей.
-              Поле с пустым значением ничего не заполняет.</dd>
+            <dt data-i18n="h4_t"></dt>
+            <dd data-i18n="h4_d"></dd>
           </div>
         </dl>
       </div>
@@ -189,9 +179,10 @@
     <h2 id="vacancyTitle"></h2>
     <a id="vacancyLink" target="_blank" rel="noopener noreferrer"></a>
     <p id="vacancyText"></p>
-    <div class="dialog-foot"><button id="vacancyClose" class="btn btn-primary">Закрыть</button></div>
+    <div class="dialog-foot"><button id="vacancyClose" class="btn btn-primary" data-i18n="close"></button></div>
   </dialog>
 
+  <script src="i18n.js"></script>
   <script src="defaults.js"></script>
   <script src="resumes.js"></script>
   <script src="trigger.js"></script>
