@@ -78,7 +78,8 @@
       </div>
       <div id="appRows"></div>
       <div class="table-foot">
-        <span class="foot-note">Отклик добавляется кнопкой «Отметить отклик» в окне расширения на странице вакансии.</span>
+        <span class="foot-note">Отклик добавляется сам, когда вы заполняете форму, или кнопкой «Добавить отклик»
+          в окне расширения на странице вакансии. Текст вакансии сохраняется вместе с ним — на случай, если страницу удалят.</span>
         <span class="spacer"></span>
         <button id="exportApps" class="btn">Экспорт в CSV</button>
       </div>
@@ -92,6 +93,14 @@
           <small>По умолчанию расширение трогает только пустые поля.</small>
         </span>
         <input type="checkbox" id="overwrite">
+      </label>
+      <label class="setting">
+        <span class="setting-text">
+          Добавлять отклик при заполнении формы
+          <small>Когда вы заполняете форму кнопкой или горячей клавишей, вакансия попадает в отклики
+            со статусом «Отправлено». Если передумали — смените статус или удалите запись.</small>
+        </span>
+        <input type="checkbox" id="autoLog">
       </label>
       <label class="setting">
         <span class="setting-text">
@@ -175,6 +184,13 @@
       </div>
     </section>
   </main>
+
+  <dialog id="vacancy" aria-labelledby="vacancyTitle">
+    <h2 id="vacancyTitle"></h2>
+    <a id="vacancyLink" target="_blank" rel="noopener noreferrer"></a>
+    <p id="vacancyText"></p>
+    <div class="dialog-foot"><button id="vacancyClose" class="btn btn-primary">Закрыть</button></div>
+  </dialog>
 
   <script src="defaults.js"></script>
   <script src="resumes.js"></script>

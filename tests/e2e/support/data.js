@@ -28,8 +28,10 @@ export const SITE = {
   frames: 'https://jobs.test/frames.html',
   plain: 'https://jobs.test/plain.html',
   shadow: 'https://jobs.test/shadow.html',
+  steps: 'https://jobs.test/steps.html',
   traps: 'https://jobs.test/traps.html',
   upload: 'https://jobs.test/upload.html',
+  vacancy: 'https://jobs.test/vacancy.html',
 };
 
 /**

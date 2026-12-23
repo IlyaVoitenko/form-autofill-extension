@@ -22,10 +22,18 @@
     <input type="checkbox" id="auto">
   </label>
   <div class="pair">
-    <button id="log" class="btn">Отметить отклик</button>
+    <button id="log" class="btn">Добавить отклик</button>
     <button id="options" class="btn">Настройки</button>
   </div>
+  <button id="learn" class="btn btn-ghost">Запомнить заполненное на странице</button>
   <p id="result" aria-live="polite"></p>
+  <p id="logNote" aria-live="polite" hidden></p>
+  <section id="learned" hidden>
+    <h2>Заполнено вами</h2>
+    <p class="hint">Отметьте, что запомнить. В следующий раз эти поля заполнятся сами.</p>
+    <ul id="learnedList"></ul>
+    <button id="learnSave" class="btn btn-primary">Сохранить выбранные</button>
+  </section>
   <section id="missing" hidden>
     <h2>Остались пустыми</h2>
     <p class="hint">Впишите значение — поле заполнится и запомнится на будущее.</p>

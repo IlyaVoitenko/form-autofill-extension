@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Application in steps</title>
+<!-- Анкета из шагов: следующие поля появляются без перезагрузки страницы. -->
+<style>label { display: block; margin: 8px 0; }</style>
+<form id="form">
+  <label>First name <input id="first"></label>
+</form>
+<button id="more" type="button">Add phone</button>
+<button id="next" type="button">Next step</button>
+<script>
+  const form = document.getElementById('form');
+  const add = (text) => {
+    const label = document.createElement('label');
+    label.append(text + ' ', document.createElement('input'));
+    form.append(label);
+  };
+  document.getElementById('more').addEventListener('click', () => add('Phone'));
+  document.getElementById('next').addEventListener('click', () => {
+    form.textContent = '';
+    add('Email');
+    add('City');
+  });
+</script>

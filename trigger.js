@@ -150,6 +150,30 @@ async function afRemember(item, value) {
   return { fields, index };
 }
 
+// Поля, которые человек заполнил на странице сам. Значения приходят со страницы — чистим.
+async function afTyped(tabId) {
+  const { defs } = await afLoad();
+  const target = { tabId, allFrames: true };
+  await chrome.scripting.executeScript({ target, files: ['content.js'] });
+  const found = await chrome.scripting.executeScript({
+    target,
+    func: (d) => (window.__formAutofill ? window.__formAutofill.typed(d) : []),
+    args: [defs],
+  });
+  const out = [];
+  const seen = new Set();
+  for (const frame of found.sort((a, b) => a.frameId - b.frameId)) {
+    for (const raw of Array.isArray(frame.result) ? frame.result.slice(0, 12) : []) {
+      const [item] = afCleanMissing(frame.frameId, [{ ...(raw && typeof raw === 'object' ? raw : {}), id: 0 }]);
+      const value = String((raw && raw.value) || '').replace(/\s+/g, ' ').trim().slice(0, 300);
+      if (!item || !value || seen.has(item.label.toLowerCase())) continue;
+      seen.add(item.label.toLowerCase());
+      out.push({ index: item.index, label: item.label, keywords: item.keywords, value });
+    }
+  }
+  return out.slice(0, 12);
+}
+
 // Вписывает только что сохранённое значение в поле на странице.
 async function afFillMissing(tabId, item, values) {
   const [r] = await chrome.scripting.executeScript({
@@ -262,7 +286,15 @@ async function afSetSite(host, enabled) {
 // ---------- отклики ----------
 
 const AF_MAX_APPS = 500;
-const AF_STATUSES = { sent: 'Отправлено', interview: 'Интервью', offer: 'Оффер', rejected: 'Отказ' };
+const AF_MAX_DESCRIPTION = 5000;
+const AF_LINK_WINDOW = 24 * 60 * 60 * 1000;
+const AF_STATUSES = {
+  sent: 'Отправлено',
+  interview: 'Интервью',
+  offer: 'Оффер',
+  rejected: 'Отказ',
+  not_sent: 'Не отправлено',
+};
 
 function afCleanApps(list) {
   if (!Array.isArray(list)) return [];
@@ -274,9 +306,12 @@ function afCleanApps(list) {
       ts: Number(a.ts) || 0,
       title: String(a.title || '').slice(0, 200),
       url: String(a.url).slice(0, 500),
+      // Адрес страницы с формой, если она отдельная от страницы вакансии.
+      form: /^https?:\/\//.test(String(a.form || '')) ? String(a.form).slice(0, 500) : '',
       host: String(a.host || '').slice(0, 200),
       resume: String(a.resume || '').slice(0, 100),
       status: Object.hasOwn(AF_STATUSES, a.status) ? a.status : 'sent',
+      description: String(a.description || '').slice(0, AF_MAX_DESCRIPTION),
     }));
 }
 
@@ -285,20 +320,86 @@ async function afApps() {
   return afCleanApps(apps);
 }
 
-// Адрес сохраняется без параметров и якоря: в них бывают личные токены.
-async function afLogApp(tab, resumeTitle) {
+// Текст вакансии с открытой страницы. Берётся только из основного окна страницы.
+async function afPageText(tabId) {
+  await chrome.scripting.executeScript({ target: { tabId }, files: ['content.js'] });
+  const [r] = await chrome.scripting.executeScript({
+    target: { tabId },
+    func: () => (window.__formAutofill ? window.__formAutofill.pageText() : ''),
+  });
+  return String((r && r.result) || '').slice(0, AF_MAX_DESCRIPTION);
+}
+
+// Записывает отклик. Адрес сохраняется без параметров и якоря: в них бывают личные токены.
+//   opts.description — текст вакансии;
+//   opts.auto — запись сделана при заполнении формы, а не кнопкой «Добавить отклик».
+// Возвращает 'added' (новая запись), 'linked' (форма привязана к сохранённой вакансии)
+// или 'updated' (запись уже была).
+async function afLogApp(tab, resumeTitle, opts) {
+  const auto = !!(opts && opts.auto);
+  const description = String((opts && opts.description) || '').slice(0, AF_MAX_DESCRIPTION);
   const url = new URL(tab.url);
   if (!/^https?:$/.test(url.protocol)) throw new Error('служебная страница');
   const clean = url.origin + url.pathname;
-  const apps = (await afApps()).filter((a) => a.url !== clean);
-  apps.unshift({
-    id: crypto.randomUUID(),
-    ts: Date.now(),
-    title: String(tab.title || url.hostname).slice(0, 200),
-    url: clean,
-    host: url.hostname,
-    resume: String(resumeTitle || '').slice(0, 100),
-    status: 'sent',
-  });
+  const title = String(tab.title || url.hostname).slice(0, 200);
+  const resume = String(resumeTitle || '').slice(0, 100);
+  const apps = await afApps();
+
+  let outcome = 'updated';
+  let app = apps.find((a) => a.url === clean || a.form === clean);
+  if (!app && auto) {
+    // Форма на отдельной странице: ищем вакансию, которую человек недавно сохранил
+    // на этом же сайте и к которой форма ещё не привязана.
+    app = apps.find((a) => !a.form && a.host === url.hostname && Date.now() - a.ts < AF_LINK_WINDOW);
+    if (app) outcome = 'linked';
+  }
+
+  if (app) {
+    if (resume) app.resume = resume;
+    if (auto) {
+      if (!app.form) app.form = clean;
+      if (!app.description) app.description = description;
+    } else {
+      app.title = title;
+      if (description) app.description = description;
+    }
+  } else {
+    outcome = 'added';
+    apps.unshift({
+      id: crypto.randomUUID(),
+      ts: Date.now(),
+      title,
+      url: clean,
+      form: auto ? clean : '',
+      host: url.hostname,
+      resume,
+      status: 'sent',
+      description,
+    });
+  }
   await chrome.storage.local.set({ apps: apps.slice(0, AF_MAX_APPS) });
+  return outcome;
+}
+
+// Заполнение по команде пользователя (кнопка или горячая клавиша) вместе с записью отклика.
+// Автозаполнение при загрузке страницы отклик не записывает: открыть страницу — не значит податься.
+async function afFillAndLog(tab, opts) {
+  const result = await triggerFill(tab.id, opts);
+  result.logged = null;
+  if (!result.count && !result.resume) return result;
+  try {
+    const { settings } = await afLoad();
+    if (settings.autoLog === false) return result;
+    let resume = result.resume || '';
+    if (!resume) {
+      const id = opts && typeof opts.resumeId === 'string' ? opts.resumeId : settings.resumeId || '';
+      const record = id ? await afResumes.get(id) : null;
+      resume = record ? record.title : '';
+    }
+    const description = await afPageText(tab.id).catch(() => '');
+    result.logged = await afLogApp(tab, resume, { auto: true, description });
+  } catch (e) {
+    result.logged = null; // служебная страница или адрес вкладки недоступен
+  }
+  return result;
 }

@@ -16,7 +16,8 @@ The field list is editable: add any field of your own and the extension finds it
 - Fields the extension did not recognize are listed in the popup: type a value and the field is saved for next time, with no keywords to think up.
 - Runs from a button, a keyboard shortcut, or automatically on sites you choose.
 - Attaches a resume: keep several files and pick the right one for each vacancy.
-- Application tracker: where you applied, when, with which resume and at what stage.
+- Application tracker: filling a form adds the vacancy to your list automatically, together with the text of the job description.
+- Remembers what you typed by hand: fill a form yourself once and save those fields in one click.
 - Optional sync of fields between devices through the browser account.
 - Export and import of fields as JSON, export of applications as CSV.
 - Data stays in the browser; the extension is not allowed to make network requests.
@@ -52,7 +53,17 @@ In the **Резюме** (Resumes) section of the settings, add files (PDF, DOC, 
 
 ### Applications
 
-On a vacancy page, click **Отметить отклик** (Log application) in the popup. A record appears in the **Отклики** (Applications) section of the settings: date, page title, site and resume. There you can change the status (Sent, Interview, Offer, Rejected) and export everything as CSV. The address is saved without query parameters.
+When you fill a form with the button or the keyboard shortcut, the vacancy is added to **Отклики** (Applications) in the settings with the status Sent: date, page title, site and resume. If you changed your mind, set the status to **Не отправлено** (Not sent) or delete the record. Statuses: Sent, Interview, Offer, Rejected, Not sent. Automatic adding can be turned off in the settings; autofill on page load never adds an application.
+
+The text of the job description is saved with the record, in case the page is removed later. Press **Описание** (Description) next to a vacancy to read it. Menus, footers, forms and hidden blocks are left out, and the text is limited to 5,000 characters.
+
+If the description and the form are on different pages, open the description first and press **Добавить отклик** (Add application) in the popup, then go to the form and fill it. The form is attached to the saved vacancy instead of creating a second record. This works for a vacancy saved on the same site within the last 24 hours.
+
+Everything is stored in the browser only. The address is saved without query parameters. The list can be exported as CSV.
+
+### Remembering what you typed
+
+Fill the fields on the page by hand, open the popup and press **Запомнить заполненное на странице** (Remember what is filled on the page). The popup lists the filled fields the extension does not know yet, with your values. Switch off the ones you do not need, correct a value if necessary and press **Сохранить выбранные** (Save selected). Passwords, hidden fields and long free-text answers are never read.
 
 ### Sync
 
@@ -62,7 +73,7 @@ An extension installed from a folder gets an ID that depends on the folder path,
 
 ### Autofill on a site
 
-To have a form filled as soon as the page loads, open the popup on that site and turn on **Заполнять на этом сайте автоматически** (Fill automatically on this site). The browser asks for access to that site. It works only over https and only in the main frame of the page. The list of such sites is shown in the settings, where a site can also be removed.
+To have a form filled as soon as the page loads, open the popup on that site and turn on **Заполнять на этом сайте автоматически** (Fill automatically on this site). The browser asks for access to that site. It works only over https and only in the main frame of the page. In forms split into steps, the fields of the next step are filled as they appear, without a page reload; a field you cleared yourself is not filled again. The list of such sites is shown in the settings, where a site can also be removed.
 
 ### Embedded forms
 

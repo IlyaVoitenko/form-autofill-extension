@@ -9,6 +9,16 @@ const resumeRow = $('resumeRow');
 const resumeEl = $('resume');
 const missingEl = $('missing');
 const missingList = $('missingList');
+const learnBtn = $('learn');
+const learnedEl = $('learned');
+const learnedList = $('learnedList');
+const logNote = $('logNote');
+
+const LOG_NOTES = { added: 'Отклик добавлен в список', linked: 'Отклик привязан к сохранённой вакансии' };
+function note(outcome) {
+  logNote.textContent = LOG_NOTES[outcome] || '';
+  logNote.hidden = !LOG_NOTES[outcome];
+}
 
 let tab = null;
 let host = null;
@@ -80,25 +90,88 @@ fillBtn.addEventListener('click', async () => {
   fillBtn.disabled = true;
   say('Заполняю…');
   try {
-    const result = await triggerFill(tab.id, { resumeId: resumeEl.value, missing: true });
+    learnedEl.hidden = true;
+    const result = await afFillAndLog(tab, { resumeId: resumeEl.value, missing: true });
     const text = afResultText(result);
     renderMissing(result.missing);
+    note(result.logged);
     if (text) say(text[0].toUpperCase() + text.slice(1), true);
     else if (hasValues) say('Подходящих пустых полей нет');
     else say(result.missing.length ? 'Значений пока нет — впишите их ниже или в настройках' : 'Сначала впишите значения в настройках');
   } catch (e) {
     renderMissing([]);
+    note(null);
     say('На этой странице расширение не работает');
   }
   fillBtn.disabled = false;
 });
 
+// ---------- запомнить то, что человек заполнил сам ----------
+
+learnBtn.addEventListener('click', async () => {
+  learnBtn.disabled = true;
+  note(null);
+  try {
+    const items = await afTyped(tab.id);
+    renderMissing([]);
+    learnedList.textContent = '';
+    for (const item of items) {
+      const row = document.createElement('li');
+      const label = document.createElement('label');
+      const name = document.createElement('span');
+      name.textContent = item.label; // подпись и значение пришли со страницы — только как текст
+      name.title = item.label;
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.maxLength = AF_MAX_LEN;
+      input.value = item.value;
+      label.append(name, input);
+      const pick = document.createElement('input');
+      pick.type = 'checkbox';
+      pick.checked = true;
+      pick.setAttribute('aria-label', 'Запомнить «' + item.label + '»');
+      row.append(label, pick);
+      row.item = item;
+      learnedList.append(row);
+    }
+    learnedEl.hidden = !items.length;
+    say(items.length ? '' : 'Новых заполненных полей на странице нет');
+  } catch (e) {
+    learnedEl.hidden = true;
+    say('На этой странице расширение не работает');
+  }
+  learnBtn.disabled = false;
+});
+
+$('learnSave').addEventListener('click', async () => {
+  let saved = 0;
+  let fields = null;
+  try {
+    for (const row of learnedList.children) {
+      if (!row.querySelector('input[type="checkbox"]').checked) continue;
+      const value = row.querySelector('input[type="text"]').value;
+      if (!value.trim()) continue;
+      ({ fields } = await afRemember(row.item, value));
+      saved++;
+    }
+    const { settings } = await afLoad();
+    if (fields && settings.sync) await afSyncPush(fields).catch(() => {});
+    learnedEl.hidden = true;
+    say(saved ? 'Запомнено полей: ' + saved : 'Ничего не выбрано', !!saved);
+  } catch (e) {
+    say('Не удалось сохранить: ' + e.message);
+  }
+});
+
 logBtn.addEventListener('click', async () => {
   try {
-    await afLogApp(tab, resumeTitle());
-    say('Отклик записан', true);
+    note(null);
+    // Текст вакансии берётся с открытой страницы; не получилось — отклик запишется без него.
+    const description = await afPageText(tab.id).catch(() => '');
+    const outcome = await afLogApp(tab, resumeTitle(), { description });
+    say(outcome === 'added' ? 'Отклик добавлен' : 'Отклик обновлён', true);
   } catch (e) {
-    say('Не удалось записать отклик');
+    say('Не удалось добавить отклик');
   }
 });
 
@@ -151,6 +224,7 @@ async function initResumes(settings) {
     siteEl.textContent = 'На служебных страницах расширение не работает';
     fillBtn.disabled = true;
     logBtn.disabled = true;
+    learnBtn.disabled = true;
     return;
   }
   host = url.hostname;

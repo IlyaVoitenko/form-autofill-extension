@@ -89,3 +89,30 @@ test.describe('Автозаполнение на выбранных сайтах
     await expect(page.getByLabel('Notice period')).toHaveValue('Already answered');
   });
 });
+
+test.describe('Автозаполнение анкеты из нескольких шагов', () => {
+  test.beforeEach(async ({ extension, page }) => {
+    await extension.setProfile(PROFILE);
+    await extension.setSettings({ autoSites: ['jobs.test'] });
+    await extension.expectAutoFillSites(['jobs.test']);
+    await page.goto(SITE.steps);
+    await expect(page.getByLabel('First name')).toHaveValue('Ada');
+  });
+
+  test('поля следующего шага заполняются без перезагрузки страницы', async ({ page }) => {
+    await page.getByRole('button', { name: 'Next step' }).click();
+
+    await expect(page.getByLabel('Email')).toHaveValue('ada@example.com');
+    await expect(page.getByLabel('City')).toHaveValue('Kyiv');
+  });
+
+  test('поле, которое человек очистил, заново не заполняется', async ({ page }) => {
+    await page.getByLabel('First name').fill('');
+
+    await page.getByRole('button', { name: 'Add phone' }).click();
+
+    // Новое поле заполнилось — значит, расширение отработало, а очищенное не тронуло.
+    await expect(page.getByLabel('Phone')).toHaveValue('+380 50 123 45 67');
+    await expect(page.getByLabel('First name')).toHaveValue('');
+  });
+});

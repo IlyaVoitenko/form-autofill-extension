@@ -45,14 +45,14 @@ test.describe('Окно расширения', () => {
   });
 });
 
-test.describe('Отметка отклика', () => {
+test.describe('Кнопка «Добавить отклик»', () => {
   test('записывает страницу вакансии без параметров адреса', async ({ extension, page }) => {
     await page.goto(SITE.upload + '?token=SECRET&utm_source=mail#apply');
     const popup = await extension.openPopup(page);
 
     await popup.logButton.click();
 
-    await expect(popup.result).toHaveText('Отклик записан');
+    await expect(popup.result).toHaveText('Отклик добавлен');
     const { apps } = await extension.readStorage();
     expect(apps).toEqual([
       {
@@ -60,9 +60,11 @@ test.describe('Отметка отклика', () => {
         ts: expect.any(Number),
         title: 'Backend Engineer — Globex',
         url: SITE.upload,
+        form: '',
         host: 'jobs.test',
         resume: '',
         status: 'sent',
+        description: '',
       },
     ]);
   });
@@ -75,22 +77,19 @@ test.describe('Отметка отклика', () => {
 
     await popup.logButton.click();
 
-    await expect(popup.result).toHaveText('Отклик записан');
+    await expect(popup.result).toHaveText('Отклик добавлен');
     expect((await extension.readStorage()).apps[0].resume).toBe('CV Backend');
   });
 
-  test('повторная отметка той же вакансии не создаёт вторую запись', async ({ extension, page }) => {
-    await extension.setProfile(PROFILE);
+  test('повторное нажатие обновляет запись, а не создаёт вторую', async ({ extension, page }) => {
     await page.goto(SITE.upload);
     const popup = await extension.openPopup(page);
+    await popup.logButton.click();
+    await expect(popup.result).toHaveText('Отклик добавлен');
 
     await popup.logButton.click();
-    await expect(popup.result).toHaveText('Отклик записан');
-    await popup.fill();
-    await expect(popup.result).toHaveText(/^Заполнено/);
-    await popup.logButton.click();
-    await expect(popup.result).toHaveText('Отклик записан');
 
+    await expect(popup.result).toHaveText('Отклик обновлён');
     expect((await extension.readStorage()).apps).toHaveLength(1);
   });
 });

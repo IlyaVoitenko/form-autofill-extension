@@ -80,8 +80,10 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
 chrome.commands.onCommand.addListener(async (command, tab) => {
   if (command !== 'fill-form' || !tab || !tab.id) return;
   try {
-    const text = afResultText(await triggerFill(tab.id));
-    const message = 'Form Autofill: ' + (text || 'подходящих пустых полей не найдено');
+    const result = await afFillAndLog(tab);
+    const text = afResultText(result);
+    const note = result.logged === 'added' || result.logged === 'linked' ? '; отклик добавлен' : '';
+    const message = 'Form Autofill: ' + (text ? text + note : 'подходящих пустых полей не найдено');
     await chrome.scripting.executeScript({
       target: { tabId: tab.id },
       func: (text) => window.__formAutofill && window.__formAutofill.toast(text),

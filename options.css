@@ -288,3 +288,37 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }
   .app-row > * { grid-column: 1; }
   .app-row > .del { grid-column: 2; grid-row: 1; }
 }
+
+/* ---------- описание вакансии ---------- */
+.app-title { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s-sm); align-items: center; }
+.app-title small { grid-column: 1; }
+.app-title .more {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  padding: 3px 8px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--ink-subtle);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.app-title .more:hover { color: var(--ink); border-color: var(--hairline-strong); background: var(--surface-3); }
+.app-title .more:focus-visible { outline: 2px solid var(--focus-ring); }
+
+dialog#vacancy {
+  width: min(720px, calc(100vw - 32px));
+  max-height: min(80vh, 760px);
+  padding: var(--s-lg);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-lg);
+  background: var(--surface-2);
+  color: var(--ink);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, .6);
+}
+dialog#vacancy::backdrop { background: rgba(0, 0, 0, .6); }
+#vacancyTitle { margin: 0 0 var(--s-xxs); font-size: 18px; font-weight: 500; }
+#vacancyLink { color: var(--primary-hover); font-size: 13px; word-break: break-all; }
+#vacancyText { margin: var(--s-md) 0; color: var(--ink-muted); font-size: 14px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.dialog-foot { position: sticky; bottom: calc(-1 * var(--s-lg)); margin: 0 calc(-1 * var(--s-lg)) calc(-1 * var(--s-lg)); padding: var(--s-sm) var(--s-lg); background: var(--surface-2); border-top: 1px solid var(--hairline); text-align: right; }

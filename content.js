@@ -10,6 +10,8 @@
   const MAX_CONTROLS = 400;
   const MAX_DEFS = 300;
   const MAX_MISSING = 8;
+  const MAX_TYPED = 12;
+  const MAX_PAGE_TEXT = 5000;
 
   // "firstName", "first_name", "First Name*" -> "first name"
   const norm = (s) =>
@@ -346,6 +348,9 @@
   // Видимые пустые поля, для которых значения не нашлось: либо поля нет в настройках
   // (index === null), либо оно есть, но пустое.
   let missing = [];
+  // Поля, которые расширение уже заполняло на этой странице. В автоматическом режиме
+  // второй раз их не трогаем: если человек стёр значение, значит, оно ему не нужно.
+  const filledOnce = new WeakSet();
 
   // Шаг 1. Возвращает индексы полей из настроек, для которых нашлось место на странице.
   function scan(defs, opts) {
@@ -355,12 +360,14 @@
     // Крошечный встроенный фрейм — типичный способ спрятать форму.
     if (window !== window.top && (window.innerWidth < 200 || window.innerHeight < 100)) return [];
     const overwrite = !!(opts && opts.overwrite);
+    const once = !!(opts && opts.once);
     const prepared = prepare(defs);
     const need = new Set();
     const seen = new Set();
     for (const el of collect(document)) {
       if (!usable(el)) continue;
       if (!overwrite && !isEmpty(el)) continue;
+      if (once && filledOnce.has(el)) continue;
       const index = match(el, prepared);
       if (index >= 0 && prepared[index].hasValue) {
         pending.push({ el, index });
@@ -426,10 +433,89 @@
       if (ok) {
         count++;
         done.add(index);
+        filledOnce.add(el);
         flash(el);
       }
     }
     return { count, done: [...done] };
+  }
+
+  // ---------- то, что человек заполнил сам ----------
+
+  // Поля, которые человек заполнил на странице вручную и которых расширение ещё не знает.
+  // Вызывается только по кнопке «Запомнить заполненное».
+  function typed(defs) {
+    if (window !== window.top && (window.innerWidth < 200 || window.innerHeight < 100)) return [];
+    const prepared = prepare(Array.isArray(defs) ? defs : []);
+    const seen = new Set();
+    const out = [];
+    for (const el of collect(document)) {
+      if (out.length >= MAX_TYPED) break;
+      if (!usable(el) || isEmpty(el) || el.type === 'search') continue;
+      const option = el.tagName === 'SELECT' ? el.selectedOptions[0] : null;
+      const value = String(option ? option.textContent : el.value)
+        .replace(/\s+/g, ' ')
+        .trim();
+      if (!value || value.length > 300) continue; // длинные ответы — не анкетные данные
+      const index = match(el, prepared);
+      if (index >= 0 && prepared[index].hasValue) continue; // это поле расширение уже знает
+      const info = index >= 0 ? { label: String((defs[index] && defs[index].label) || ''), keywords: [] } : describe(el);
+      if (!info || !info.label) continue;
+      const key = index >= 0 ? index : norm(info.label);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push({ index: index >= 0 ? index : null, label: info.label, keywords: info.keywords, value });
+    }
+    return out;
+  }
+
+  // ---------- текст вакансии ----------
+
+  const NOT_CONTENT =
+    'nav,footer,form,aside,script,style,noscript,template,button,select,textarea,svg,iframe,dialog,' +
+    '[role="navigation"],[role="contentinfo"],[role="dialog"],[aria-hidden="true"]';
+  const BLOCK = 'p,li,h1,h2,h3,h4,h5,h6,tr,dt,dd,blockquote,pre,div,section,article,main';
+
+  // Основной текст страницы — описание вакансии для списка откликов. Меню, подвал,
+  // формы и скрытые блоки пропускаются. Вызывается только по действию пользователя.
+  function pageText() {
+    let root = document.body;
+    let best = 0;
+    for (const node of [...document.querySelectorAll('main,article,[role="main"]')].slice(0, 20)) {
+      const size = (node.textContent || '').length;
+      if (size >= 200 && size > best && !node.closest(NOT_CONTENT)) {
+        root = node;
+        best = size;
+      }
+    }
+    if (!root) return '';
+    const lines = [];
+    let block = null;
+    let total = 0;
+    let steps = 0;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode()) && total < MAX_PAGE_TEXT && steps++ < 20000) {
+      const text = node.nodeValue.replace(/\s+/g, ' ');
+      if (!text.trim()) continue;
+      const parent = node.parentElement;
+      if (!parent || parent.closest(NOT_CONTENT)) continue;
+      if (parent.checkVisibility && !parent.checkVisibility({ checkVisibilityCSS: true })) continue;
+      const owner = parent.closest(BLOCK);
+      if (owner !== block || !lines.length) {
+        lines.push(text);
+        block = owner;
+      } else {
+        lines[lines.length - 1] += text;
+      }
+      total += text.length;
+    }
+    const out = lines
+      .map((line) => line.trim())
+      .filter(Boolean)
+      .join('\n')
+      .slice(0, MAX_PAGE_TEXT);
+    return out.length >= 200 ? out : ''; // обрывок вроде «Apply now» — не описание
   }
 
   // ---------- резюме ----------
@@ -472,5 +558,5 @@
     return el.files.length === 1;
   }
 
-  window.__formAutofill = { scan, fill, unfilled, fillMissing, toast, findResume, attach };
+  window.__formAutofill = { scan, fill, unfilled, fillMissing, typed, pageText, toast, findResume, attach };
 })();

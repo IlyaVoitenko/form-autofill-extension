@@ -3,6 +3,8 @@ const rowsEl = $('rows');
 const statusEl = $('status');
 const overwriteEl = $('overwrite');
 const syncEl = $('sync');
+const autoLogEl = $('autoLog');
+const vacancyEl = $('vacancy');
 const framesEl = $('frames');
 const sitesEl = $('sites');
 const fileEl = $('file');
@@ -113,6 +115,7 @@ async function save() {
       ...current,
       overwrite: overwriteEl.checked,
       sync: syncEl.checked,
+      autoLog: autoLogEl.checked,
       defaultsVersion: DEFAULTS_VERSION,
     },
   });
@@ -211,6 +214,14 @@ async function renderApps() {
     const host = document.createElement('small');
     host.textContent = app.host;
     title.append(link, host);
+    if (app.description) {
+      const more = document.createElement('button');
+      more.className = 'more';
+      more.textContent = 'Описание';
+      more.title = 'Показать сохранённый текст вакансии';
+      more.addEventListener('click', () => showVacancy(app));
+      title.append(more);
+    }
 
     const resume = document.createElement('span');
     resume.className = 'app-resume';
@@ -239,6 +250,21 @@ async function renderApps() {
     appRowsEl.append(row);
   }
 }
+
+// Сохранённый текст вакансии. Он пришёл с чужой страницы — показываем только как текст.
+function showVacancy(app) {
+  $('vacancyTitle').textContent = app.title || app.host;
+  $('vacancyLink').textContent = app.url;
+  $('vacancyLink').href = app.url;
+  $('vacancyText').textContent = app.description;
+  vacancyEl.showModal();
+  vacancyEl.scrollTop = 0;
+}
+$('vacancyClose').addEventListener('click', () => vacancyEl.close());
+// Клик по затемнению вокруг окна закрывает его.
+vacancyEl.addEventListener('click', (e) => {
+  if (e.target === vacancyEl) vacancyEl.close();
+});
 
 // Ячейки, начинающиеся с = + - @, в таблицах исполняются как формулы — обезвреживаем.
 function csvCell(value) {
@@ -317,6 +343,7 @@ syncEl.addEventListener('change', async () => {
 });
 
 overwriteEl.addEventListener('change', save);
+autoLogEl.addEventListener('change', save);
 
 rowsEl.addEventListener('input', () => {
   updateCount();
@@ -369,6 +396,7 @@ chrome.storage.onChanged.addListener((changes, area) => {
   const settings = data.settings || {};
   overwriteEl.checked = !!settings.overwrite;
   syncEl.checked = !!settings.sync;
+  autoLogEl.checked = settings.autoLog !== false;
   framesEl.checked = await chrome.permissions.contains(ALL_HTTPS);
   if (Array.isArray(data.fields)) {
     const fields = afCleanFields(data.fields);
