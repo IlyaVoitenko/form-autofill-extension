@@ -169,5 +169,16 @@ Unit tests cover the logic without a browser; end-to-end tests run the extension
 | `tokens.css` | Colors, spacing and shared styles. |
 | `tests/` | Unit and end-to-end tests. |
 | `package.json`, `playwright.config.js` | Test tooling only; not part of the extension. |
+| `scripts/` | Builds the archive for the Chrome Web Store (`npm run package`). |
+| `store/` | Store listing texts, screenshots and the promo tile. |
+| `PRIVACY.md` | Privacy policy. |
 
 The extension has no build step and no dependencies: it is plain HTML, CSS and JavaScript.
+
+## Publishing
+
+`npm run package` builds `dist/form-autofill-<version>.zip` with the extension files only — no tests, dependencies or documentation. What to enter in the Chrome Web Store listing, the permission justifications and the images are in [store/](store/listing.md) (in Russian). The privacy policy is in [PRIVACY.md](PRIVACY.md).
+
+## License
+
+[MIT](LICENSE)

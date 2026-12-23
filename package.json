@@ -2,7 +2,8 @@
   "name": "form-autofill-extension",
   "version": "1.6.0",
   "private": true,
-  "description": "Tests for the Form Autofill browser extension. The extension itself has no dependencies and no build step.",
+  "description": "Tests and packaging for the Form Autofill browser extension. The extension itself has no dependencies and no build step.",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "test": "npm run test:unit && npm run test:e2e",
@@ -11,7 +12,8 @@
     "test:e2e:headed": "playwright test --headed",
     "test:e2e:ui": "playwright test --ui",
     "test:e2e:debug": "playwright test --debug",
-    "test:report": "playwright show-report"
+    "test:report": "playwright show-report",
+    "package": "node scripts/package.js"
   },
   "engines": {
     "node": ">=22"
