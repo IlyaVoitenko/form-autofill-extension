@@ -59,6 +59,8 @@ The text of the job description is saved with the record, in case the page is re
 
 If the description and the form are on different pages, open the description first and press **Добавить отклик** (Add application) in the popup, then go to the form and fill it. The form is attached to the saved vacancy instead of creating a second record. This works for a vacancy saved on the same site within the last 24 hours.
 
+A short video (71 seconds, no sound, captions in Russian) shows the whole flow: [docs/how-to-add-vacancies.webm](docs/how-to-add-vacancies.webm).
+
 Everything is stored in the browser only. The address is saved without query parameters. The list can be exported as CSV.
 
 ### Remembering what you typed
