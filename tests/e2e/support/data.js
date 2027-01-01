@@ -26,6 +26,7 @@ export const SITE = {
   events: 'https://jobs.test/events.html',
   extra: 'https://jobs.test/extra.html',
   frames: 'https://jobs.test/frames.html',
+  phone: 'https://jobs.test/phone.html',
   plain: 'https://jobs.test/plain.html',
   shadow: 'https://jobs.test/shadow.html',
   steps: 'https://jobs.test/steps.html',

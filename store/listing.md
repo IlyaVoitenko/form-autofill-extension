@@ -14,7 +14,7 @@
 
 > Fills in job application forms with your saved details in one click. Your data stays in your browser.
 
-**Категория:** Productivity → Workflow & Planning (если такой нет в списке — Productivity → Tools).
+**Категория:** Workflow & Planning (запасной вариант — Tools). Категории в магазине идут одним списком, раздела Productivity больше нет.
 
 **Язык по умолчанию:** English.
 

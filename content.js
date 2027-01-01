@@ -231,9 +231,13 @@
     return visible(el);
   }
 
+  // Поле телефона, в которое сайт сам подставил код страны («+49 »), номера ещё не содержит.
+  const DIAL_PREFIX = /^\+\d{1,4}[\s()-]*$/;
+
   function isEmpty(el) {
     if (el.tagName === 'SELECT') return !el.value || el.selectedIndex <= 0;
-    return !el.value.trim();
+    const value = el.value.trim();
+    return !value || DIAL_PREFIX.test(value);
   }
 
   // ---------- заполнение ----------
